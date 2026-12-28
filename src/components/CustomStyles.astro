@@ -1,39 +1,43 @@
 ---
 // Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-red-hat-*`.
 // To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-font-sans: var(--font-red-hat-text);
+    --aw-font-serif: var(--font-red-hat-text);
+    --aw-font-heading: var(--font-red-hat-display);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(18 39 109);
+    --aw-color-secondary: rgb(11 25 74);
+    --aw-color-accent: rgb(52 116 38);
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
+    --aw-color-link: rgb(10 107 125);
+    --aw-color-brand-teal: rgb(127 209 222);
+    --aw-color-bg-tint: rgb(232 245 247);
+
+    --aw-color-text-heading: rgb(18 39 109);
+    --aw-color-text-default: rgb(38 46 70);
+    --aw-color-text-muted: rgb(70 80 105);
     --aw-color-bg-page: rgb(255 255 255);
 
     --aw-color-bg-page-dark: rgb(8 9 10);
 
     ::selection {
-      background-color: lavender;
+      background-color: rgb(127 209 222);
     }
   }
 
   .dark {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-font-sans: var(--font-red-hat-text);
+    --aw-font-serif: var(--font-red-hat-text);
+    --aw-font-heading: var(--font-red-hat-display);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(18 39 109);
+    --aw-color-secondary: rgb(11 25 74);
+    --aw-color-accent: rgb(52 116 38);
 
     --aw-color-text-heading: rgb(247, 248, 248);
     --aw-color-text-default: rgb(229 236 246);

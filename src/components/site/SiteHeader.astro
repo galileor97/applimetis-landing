@@ -1,0 +1,135 @@
+---
+import Image from '~/components/common/Image.astro';
+import { CONTENT, whatsappUrl } from '~/site/content';
+import type { Lang } from '~/site/content';
+import { getPermalink } from '~/utils/permalinks';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = CONTENT[lang];
+const other: Lang = lang === 'en' ? 'id' : 'en';
+const home = getPermalink(t.path);
+---
+
+<site-header>
+  <header class="sticky top-0 z-40 bg-page border-b border-primary/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 h-[72px]">
+      <a href={home} class="flex items-center gap-2.5 min-h-11 font-heading font-bold text-primary leading-tight">
+        <Image
+          src="~/assets/images/brand/applimetis-mark.png"
+          alt=""
+          width={57}
+          height={53}
+          layout="none"
+          class="w-9 h-auto"
+          loading="eager"
+        />
+        <span>Applimetis <span class="block sm:inline font-medium">Parama Solusi</span></span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label={t.ui.mainNav}>
+        <ul class="flex flex-col lg:flex-row lg:items-center">
+          {
+            t.nav.map(({ text, href }) => (
+              <li>
+                <a href={href} class="flex items-center min-h-11 px-3 text-lg lg:text-base font-medium hover:text-link">
+                  {text}
+                </a>
+              </li>
+            ))
+          }
+          <li class="lg:ml-2">
+            <a
+              href={getPermalink(CONTENT[other].path)}
+              hreflang={other}
+              lang={other}
+              aria-label={t.ui.switchTo}
+              class="flex items-center min-h-11 px-3 text-lg lg:text-base font-medium text-link hover:underline"
+            >
+              {other === 'id' ? 'Indonesia' : 'English'}
+            </a>
+          </li>
+          <li class="mt-3 lg:mt-0 lg:ml-3">
+            <a
+              href={whatsappUrl(t.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full lg:w-auto py-2.5 px-5 md:px-5"
+            >
+              {t.ui.whatsapp}
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        data-menu
+        class="lg:hidden min-h-11 px-3 font-semibold text-primary"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        {t.ui.menu}
+      </button>
+    </div>
+  </header>
+</site-header>
+
+<style>
+  site-header {
+    display: contents;
+  }
+  @media (width < 64rem) {
+    .site-nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: 0.75rem 1rem 1.25rem;
+      max-height: calc(100dvh - 72px);
+      overflow-y: auto;
+      background: var(--aw-color-bg-page);
+      border-bottom: 1px solid color-mix(in srgb, var(--aw-color-primary) 15%, transparent);
+    }
+    .site-nav.open {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  class SiteHeader extends HTMLElement {
+    private onKey?: (e: KeyboardEvent) => void;
+
+    connectedCallback() {
+      const button = this.querySelector<HTMLButtonElement>('[data-menu]');
+      const nav = this.querySelector<HTMLElement>('#site-nav');
+      if (!button || !nav) return;
+
+      const setOpen = (open: boolean) => {
+        nav.classList.toggle('open', open);
+        button.setAttribute('aria-expanded', String(open));
+      };
+
+      button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+      nav.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) setOpen(false);
+      });
+      this.onKey = (e) => {
+        if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+          button.focus();
+        }
+      };
+      document.addEventListener('keydown', this.onKey);
+    }
+
+    disconnectedCallback() {
+      if (this.onKey) document.removeEventListener('keydown', this.onKey);
+    }
+  }
+
+  if (!customElements.get('site-header')) customElements.define('site-header', SiteHeader);
+</script>

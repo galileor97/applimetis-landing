@@ -16,6 +16,8 @@
   --color-heading: var(--aw-color-text-heading);
   --color-default: var(--aw-color-text-default);
   --color-muted: var(--aw-color-text-muted);
+  --color-brand-teal: var(--aw-color-brand-teal);
+  --color-tint: var(--aw-color-bg-tint);
   --color-link: var(--aw-color-link, var(--aw-color-primary));
 
   --font-sans:
@@ -55,7 +57,7 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-lg border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
 }
 
 @utility btn-primary {
@@ -64,6 +66,15 @@
 
 @utility btn-secondary {
   @apply btn;
+}
+
+@utility btn-outline {
+  @apply btn font-semibold text-primary border-primary hover:bg-primary hover:text-white hover:border-primary;
+}
+
+/* Green is reserved for the one action that starts a conversation. */
+@utility btn-contact {
+  @apply btn font-semibold bg-accent text-white border-accent hover:bg-primary hover:text-white hover:border-primary;
 }
 
 @utility btn-tertiary {
