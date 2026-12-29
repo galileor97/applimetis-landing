@@ -1,13 +1,9 @@
-// Cloudflare Workers configuration for the "Deploy to Cloudflare" button in the
-// README. The site is fully static, so the
-// Worker only serves the `dist/` folder as assets; no adapter is needed.
-// Docs: https://developers.cloudflare.com/workers/static-assets/
+// Cloudflare Pages configuration. The site is fully static, so Cloudflare
+// serves the `dist/` folder as is; no adapter is needed.
+// Deploy: npm run build && npx wrangler@4 pages deploy --branch main
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "astrowind",
+  "name": "medqaps",
   "compatibility_date": "2026-09-01",
-  "assets": {
-    "directory": "./dist",
-    "not_found_handling": "404-page",
-  },
+  "pages_build_output_dir": "./dist",
 }

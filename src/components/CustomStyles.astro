@@ -3,8 +3,9 @@
 // To switch typefaces, change those imports and repoint `--aw-font-*` below.
 //
 // Colours are the MedQAps palette. The layout follows a large data-platform
-// site: deep navy bands, navy cards, a pale blue tint for light sections and
-// green for the one action that starts a conversation.
+// site: deep navy bands, navy cards and a pale blue tint for light sections.
+// Brand blue #007CC3 is the main colour (main buttons, hero, artwork) and brand
+// green #0B945E the second one.
 ---
 
 <style is:inline>
@@ -16,15 +17,18 @@
 
     --aw-color-primary: rgb(18 39 109);
     --aw-color-secondary: rgb(11 25 74);
-    /* Exact logo colours: large text and artwork only, too light for small text */
-    --aw-color-brand-blue: rgb(2 132 199);
-    --aw-color-brand-green: rgb(13 155 109);
+    /* Exact brand colours. Green is too light for small text or white labels */
+    --aw-color-brand-blue: #007cc3;
+    --aw-color-brand-green: #0b945e;
 
-    /* Deeper shades of the same hues, readable for buttons and links */
-    --aw-color-accent: rgb(10 122 86);
-    --aw-color-accent-hover: rgb(8 98 69);
+    --aw-color-accent: var(--aw-color-brand-blue);
+    --aw-color-accent-hover: #00629b;
 
-    --aw-color-link: rgb(3 105 161);
+    /* Deeper shades of the same hues, readable as small text or behind white labels */
+    --aw-color-green-deep: #097c4f;
+    --aw-color-green-deep-hover: #07633f;
+
+    --aw-color-link: #00669f;
     --aw-color-brand-sky: rgb(125 205 245);
     --aw-color-bg-tint: rgb(230 243 251);
     --aw-color-bg-soft: rgb(245 250 253);

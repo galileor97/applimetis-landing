@@ -159,11 +159,11 @@ body {
   background: var(--aw-color-accent-hover);
 }
 .b-ink {
-  background: var(--aw-color-primary);
+  background: var(--aw-color-green-deep);
   color: #fff;
 }
 .b-ink:hover {
-  background: var(--aw-color-secondary);
+  background: var(--aw-color-green-deep-hover);
 }
 .b-line {
   border-color: rgb(255 255 255 / 70%);

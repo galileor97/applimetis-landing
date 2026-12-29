@@ -235,6 +235,10 @@ const { items, pauseLabel = 'Pause', id = 'stories' } = Astro.props;
     line-height: 24px;
     color: var(--aw-color-text-muted);
   }
+  /* White panel, so keep the dark link colour even inside a dark section */
+  :global(.on-dark) .ct-link {
+    color: var(--aw-color-link);
+  }
   .ct-link {
     margin-top: 24px;
   }
