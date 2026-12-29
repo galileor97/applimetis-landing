@@ -1,0 +1,21 @@
+---
+import Image from '~/components/common/Image.astro';
+
+/** Fills an `.art` block with a stock photo. Sources are listed in assets/images/photos/CREDITS.md. */
+export interface Props {
+  name: string;
+  sizes?: string;
+}
+const { name, sizes = '(min-width: 1024px) 420px, 100vw' } = Astro.props;
+---
+
+<Image
+  src={`~/assets/images/photos/${name}.jpg`}
+  alt=""
+  width={1400}
+  height={1000}
+  widths={[480, 800, 1400]}
+  sizes={sizes}
+  layout="none"
+  class="art-photo"
+/>

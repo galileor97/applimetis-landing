@@ -42,9 +42,14 @@ export interface HomeContent {
     title: string;
     more: string;
     stats: Array<{ value: string; text: string }>;
-    cards: Array<{ label: string; text: string; extra?: string; art: string }>;
+    cards: Array<{ label: string; text: string; extra?: string; art: string; photo: string }>;
   };
-  services: { title: string; tag: string; ask: string; items: Array<{ title: string; text: string; art: string }> };
+  services: {
+    title: string;
+    tag: string;
+    ask: string;
+    items: Array<{ title: string; text: string; art: string; photo: string }>;
+  };
   contact: { title: string; whatsapp: string; email: string };
   faq: { title: string; expand: string; collapse: string; items: Array<{ q: string; a: string }> };
 }
@@ -60,6 +65,17 @@ export function getHome(lang: Lang): HomeContent {
     en ? 'Hello MedQAps, I would like a MedQLab presentation.' : 'Halo MedQAps, saya ingin presentasi MedQLab.'
   );
   const uses = (name: string) => (en ? `${name} uses MedQLab` : `${name} menggunakan MedQLab`);
+  /** Client photos come from Wikimedia Commons; each licence requires the author and licence to be shown. */
+  const photo = (hospital: string, file: string, author: string, license: string) => {
+    const [, type, version] = license.split(' ');
+    return {
+      alt: en ? `Outside ${hospital}` : `Tampak depan ${hospital}`,
+      credit: en ? `Photo: ${author} (cropped)` : `Foto: ${author} (dipotong)`,
+      source: `https://commons.wikimedia.org/wiki/File:${file}`,
+      license,
+      licenseUrl: `https://creativecommons.org/licenses/${type.toLowerCase()}/${version}/`,
+    };
+  };
 
   return {
     hero: en
@@ -213,66 +229,61 @@ export function getHome(lang: Lang): HomeContent {
           statText: en
             ? 'clients use MedQLab across Indonesia and Malaysia'
             : 'klien menggunakan MedQLab di Indonesia dan Malaysia',
-          title: uses('RS Cipto Mangunkusumo'),
           text: t.clients.text,
-          link: storyLink,
-          href: demo,
-          external: true,
-          focus: '42% 70%',
-        },
-        {
-          logo: 'rs-universitas-indonesia',
-          name: 'Rumah Sakit Universitas Indonesia',
-          stat: '20+',
-          statText: en ? 'cities with a MedQLab laboratory' : 'kota dengan laboratorium MedQLab',
-          title: uses('Rumah Sakit Universitas Indonesia'),
-          text: en
-            ? 'From Aceh to Sulawesi, laboratories in more than twenty cities follow their samples in MedQLab.'
-            : 'Dari Aceh hingga Sulawesi, laboratorium di lebih dari dua puluh kota memantau sampelnya di MedQLab.',
-          link: storyLink,
-          href: demo,
-          external: true,
-          focus: '38% 75%',
-        },
-        {
-          logo: 'rs-nasional-diponegoro',
-          name: 'Rumah Sakit Nasional Diponegoro',
-          stat: '700+',
-          statText: en ? 'instruments connected to MedQLab' : 'alat laboratorium terhubung ke MedQLab',
-          title: uses('Rumah Sakit Nasional Diponegoro'),
-          text: en
-            ? 'Instruments send their data straight into MedQLab, so staff work from one list instead of copying results by hand.'
-            : 'Alat mengirim datanya langsung ke MedQLab, jadi petugas bekerja dari satu daftar tanpa menyalin hasil secara manual.',
-          link: storyLink,
-          href: demo,
-          external: true,
-          focus: '48% 80%',
-        },
-        {
-          logo: 'rs-otak-bukittinggi',
-          name: 'RS Otak Dr. Drs. M. Hatta Bukittinggi',
-          stat: '5M+',
-          statText: en ? 'patients with results in MedQLab' : 'pasien dengan hasil di MedQLab',
-          title: uses('RS Otak Dr. Drs. M. Hatta Bukittinggi'),
-          text: t.medqlab.text,
-          link: storyLink,
-          href: demo,
-          external: true,
-          focus: '12% 40%',
+          photo: photo('RS Cipto Mangunkusumo', 'Ciptomangun-hospital.jpg', 'Rochelimit', 'CC BY-SA 3.0'),
         },
         {
           logo: 'rsud-jusuf-sk',
           name: 'RSUD dr. H. Jusuf SK',
           stat: '3',
           statText: en ? 'mobile apps: doctors, analysts and patients' : 'aplikasi mobile: dokter, analis, dan pasien',
-          title: uses('RSUD dr. H. Jusuf SK'),
           text: t.medqlab.mobile.text,
-          link: storyLink,
-          href: demo,
-          external: true,
-          focus: '62% 30%',
+          photo: photo('RSUD dr. H. Jusuf SK', 'RSUD_Tarakan.JPG', 'Ezagren', 'CC BY-SA 4.0'),
         },
-      ],
+        {
+          logo: 'rsud-margono-soekarjo',
+          name: 'RSUD Prof. Dr. Margono Soekarjo',
+          stat: '5M+',
+          statText: en ? 'patients with results in MedQLab' : 'pasien dengan hasil di MedQLab',
+          text: t.medqlab.text,
+          photo: photo(
+            'RSUD Prof. Dr. Margono Soekarjo',
+            'RSUD_Prof._Dr._Margono_Soekarjo_(2026)_01.jpg',
+            'Medelam',
+            'CC BY-SA 4.0'
+          ),
+        },
+        {
+          logo: 'rs-pelabuhan-jakarta',
+          name: 'RS Pelabuhan Jakarta',
+          stat: String(groups.flatMap((g) => g.items).length),
+          statText: en ? 'modules in one laboratory system' : 'modul dalam satu sistem laboratorium',
+          text: en
+            ? 'The worklist, quality control, billing and SATUSEHAT reporting all work from the same patient and sample records.'
+            : 'Worklist, kontrol mutu, billing, dan pelaporan SATUSEHAT memakai data pasien dan sampel yang sama.',
+          photo: photo('RS Pelabuhan Jakarta', 'RS_Pelabuhan_Jakarta_-_panoramio.jpg', 'Akhmad Fauzi', 'CC BY 3.0'),
+        },
+        {
+          logo: 'rsud-puruk-cahu',
+          name: 'RSUD Puruk Cahu',
+          stat: '20+',
+          statText: en ? 'cities with a MedQLab laboratory' : 'kota dengan laboratorium MedQLab',
+          text: en
+            ? 'From Aceh to Sulawesi, laboratories in more than twenty cities follow their samples in MedQLab.'
+            : 'Dari Aceh hingga Sulawesi, laboratorium di lebih dari dua puluh kota memantau sampelnya di MedQLab.',
+          photo: photo('RSUD Puruk Cahu', 'RSUD_Puruk_Cahu.jpg', 'Ezagren', 'CC BY-SA 3.0'),
+        },
+        {
+          logo: 'rs-ridwan-meuraksa',
+          name: 'RS Moh Ridwan Meuraksa',
+          stat: '700+',
+          statText: en ? 'instruments connected to MedQLab' : 'alat laboratorium terhubung ke MedQLab',
+          text: en
+            ? 'Instruments send their data straight into MedQLab, so staff work from one list instead of copying results by hand.'
+            : 'Alat mengirim datanya langsung ke MedQLab, jadi petugas bekerja dari satu daftar tanpa menyalin hasil secara manual.',
+          photo: photo('RS Moh Ridwan Meuraksa', 'RS_Moh_Ridwan_Meuraksa_-_panoramio.jpg', 'Akhmad Fauzi', 'CC BY 3.0'),
+        },
+      ].map((story) => ({ ...story, title: uses(story.name), link: storyLink, href: demo, external: true })),
     },
     about: {
       eyebrow: t.about.title,
@@ -287,12 +298,19 @@ export function getHome(lang: Lang): HomeContent {
         { value: '700+', text: en ? 'Lab instruments connected' : 'Alat laboratorium terhubung' },
       ],
       cards: [
-        { label: t.about.values[0].name, text: t.about.values[0].text, extra: t.about.text[1], art: 'art-blue' },
+        {
+          label: t.about.values[0].name,
+          text: t.about.values[0].text,
+          extra: t.about.text[1],
+          art: 'art-blue',
+          photo: 'hospital-corridor',
+        },
         {
           label: t.about.values[1].name,
           text: t.about.values[1].text,
           extra: `${t.about.values[2].name}: ${t.about.values[2].text}`,
           art: 'art',
+          photo: 'sample-track',
         },
       ],
     },
@@ -305,14 +323,16 @@ export function getHome(lang: Lang): HomeContent {
           title: en ? 'Web development and design' : 'Pengembangan dan desain web',
           text: `${t.services.items[0].text} ${t.services.items[3].text}`,
           art: 'art',
+          photo: 'code',
         },
         {
           title: en ? 'Android and iOS apps' : 'Aplikasi Android dan iOS',
           text: `${t.services.items[1].text} ${t.services.items[2].text}`,
           art: 'art-blue',
+          photo: 'phone-app',
         },
-        { title: t.services.items[4].name, text: t.services.items[4].text, art: 'art-green' },
-        { title: t.services.items[5].name, text: t.services.items[5].text, art: 'art-light' },
+        { title: t.services.items[4].name, text: t.services.items[4].text, art: 'art-green', photo: 'wireframes' },
+        { title: t.services.items[5].name, text: t.services.items[5].text, art: 'art-light', photo: 'network' },
       ],
     },
     contact: {

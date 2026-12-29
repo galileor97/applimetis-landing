@@ -1,6 +1,7 @@
 ---
 import mark from '~/assets/images/brand/medqaps-mark.svg';
 import Image from '~/components/common/Image.astro';
+import Photo from '~/components/site/Photo.astro';
 import type { PlatformTab } from '~/site/home';
 
 export interface Props {
@@ -102,7 +103,11 @@ const { tabs, imageAlt, mobileAlt, id = 'platform' } = Astro.props;
               class="pt-img pt-img-contain"
             />
           )}
-          {tab.image === 'art' && <div class="art pt-art" aria-hidden="true" />}
+          {tab.image === 'art' && (
+            <div class="art pt-art" aria-hidden="true">
+              <Photo name="wireframes" sizes="(min-width: 1024px) 656px, 100vw" />
+            </div>
+          )}
         </div>
       </div>
     ))

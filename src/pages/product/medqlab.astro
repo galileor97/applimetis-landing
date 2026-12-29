@@ -4,6 +4,7 @@ import { Icon } from 'astro-icon/components';
 import Image from '~/components/common/Image.astro';
 import SitePage from '~/layouts/SitePage.astro';
 import ClientGrid from '~/components/site/ClientGrid.astro';
+import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import CtaBand from '~/components/site/CtaBand.astro';
 import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
@@ -145,7 +146,9 @@ const faq = [
   <section class="lh-row">
     <div class="wrap lh-split lh-flip">
       <div class="lh-figure">
-        <div class="art lh-art" aria-hidden="true"></div>
+        <div class="art lh-art" aria-hidden="true">
+          <Photo name="analyzer" sizes="(min-width: 1024px) 640px, 100vw" />
+        </div>
       </div>
       <div class="lh-copy">
         <h3 class="lh-h3">Connected to instruments and SATUSEHAT</h3>

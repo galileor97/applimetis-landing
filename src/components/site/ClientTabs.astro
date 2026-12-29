@@ -13,6 +13,8 @@ export interface ClientStory {
   external?: boolean;
   /** CSS object-position for the map picture on the right. */
   focus?: string;
+  /** A real photo of this client, shown in place of the map. */
+  photo?: { alt: string; credit: string; source: string; license: string; licenseUrl: string };
 }
 
 export interface Props {
@@ -67,13 +69,7 @@ const { items, pauseLabel = 'Pause', id = 'stories' } = Astro.props;
         data-panel={i}
       >
         <div class="ct-copy">
-          <Image
-            src={`~/assets/images/clients/${item.logo}.png`}
-            alt=""
-            height={144}
-            layout="none"
-            class="ct-logo"
-          />
+          <Image src={`~/assets/images/clients/${item.logo}.png`} alt="" height={144} layout="none" class="ct-logo" />
           <div class="ct-stat">
             <p class="ct-num">{item.stat}</p>
             <p class="ct-stat-text">{item.statText}</p>
@@ -89,17 +85,40 @@ const { items, pauseLabel = 'Pause', id = 'stories' } = Astro.props;
           </a>
         </div>
         <div class="ct-pic">
-          <Image
-            src="~/assets/images/products/client-map.png"
-            alt=""
-            width={1600}
-            height={726}
-            widths={[640, 1100, 1600]}
-            sizes="(min-width: 1024px) 656px, 100vw"
-            layout="none"
-            class="ct-map"
-            style={`object-position: ${item.focus ?? '50% 50%'}`}
-          />
+          {item.photo ? (
+            <>
+              <Image
+                src={`~/assets/images/photos/${item.logo}.jpg`}
+                alt={item.photo.alt}
+                width={1455}
+                height={1132}
+                widths={[640, 1100, 1455]}
+                sizes="(min-width: 1024px) 656px, 100vw"
+                layout="none"
+                class="ct-map"
+              />
+              <p class="ct-credit">
+                <a href={item.photo.source} target="_blank" rel="noopener noreferrer">
+                  {item.photo.credit}
+                </a>
+                <a href={item.photo.licenseUrl} target="_blank" rel="license noopener noreferrer">
+                  {item.photo.license}
+                </a>
+              </p>
+            </>
+          ) : (
+            <Image
+              src="~/assets/images/products/client-map.png"
+              alt=""
+              width={1600}
+              height={726}
+              widths={[640, 1100, 1600]}
+              sizes="(min-width: 1024px) 656px, 100vw"
+              layout="none"
+              class="ct-map"
+              style={`object-position: ${item.focus ?? '50% 50%'}`}
+            />
+          )}
         </div>
       </div>
     ))
@@ -253,6 +272,22 @@ const { items, pauseLabel = 'Pause', id = 'stories' } = Astro.props;
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .ct-credit {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 12px;
+    padding: 4px 12px;
+    background: rgb(11 25 74 / 85%);
+    font-size: 12px;
+    line-height: 20px;
+    color: #fff;
+  }
+  .ct-credit a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   @media (width >= 48rem) {

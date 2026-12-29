@@ -6,6 +6,7 @@ import SecHead from '~/components/site/SecHead.astro';
 import LogoMarquee from '~/components/site/LogoMarquee.astro';
 import ClientGrid from '~/components/site/ClientGrid.astro';
 import ArtCard from '~/components/site/ArtCard.astro';
+import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
 import { PAGES } from '~/site/nav';
@@ -20,17 +21,17 @@ const ask = (name: string) => whatsappUrl(t.productMessage(name));
 const pillars = [
   {
     title: 'Build and launch on the web',
-    art: 'art',
+    photo: 'code',
     items: [s[0], s[3]],
   },
   {
     title: 'Reach people on their phones',
-    art: 'art-blue',
+    photo: 'phone-app',
     items: [s[1], s[2]],
   },
   {
     title: 'Run reliably from day one',
-    art: 'art-green',
+    photo: 'network',
     items: [s[4], s[5]],
   },
 ];
@@ -113,7 +114,9 @@ const faq = [
         {
           pillars.map((p) => (
             <li class="su-pillar">
-              <div class:list={['art su-pillar-art', p.art]} aria-hidden="true" />
+              <div class="art su-pillar-art" aria-hidden="true">
+                <Photo name={p.photo} />
+              </div>
               <h3 class="su-pillar-title">{p.title}</h3>
               <dl class="su-pillar-list">
                 {p.items.map((it) => (
@@ -198,7 +201,12 @@ const faq = [
                         class="su-story-img"
                       />
                     ) : (
-                      <div class:list={['art su-story-art', ['art-blue', 'art', 'art-green', 'art-light'][i % 4]]} />
+                      <div class="art su-story-art">
+                        <Photo
+                          name={{ medqlink: 'analyzer', medqblood: 'blood-bag' }[sl.logo] ?? 'sample-track'}
+                          sizes="(min-width: 1024px) 640px, 100vw"
+                        />
+                      </div>
                     )}
                   </div>
                 </li>
@@ -244,7 +252,9 @@ const faq = [
       />
       <div class="su-rows">
         <div class="su-row">
-          <div class="art su-row-art" aria-hidden="true"></div>
+          <div class="art su-row-art" aria-hidden="true">
+            <Photo name="wireframes" sizes="(min-width: 1024px) 640px, 100vw" />
+          </div>
           <div class="su-row-copy">
             <h3 class="su-row-title">{t.about.title}</h3>
             <p>{t.about.text[0]}</p>
@@ -252,7 +262,9 @@ const faq = [
           </div>
         </div>
         <div class="su-row su-row-flip">
-          <div class="art art-blue su-row-art" aria-hidden="true"></div>
+          <div class="art art-blue su-row-art" aria-hidden="true">
+            <Photo name="hospital-corridor" sizes="(min-width: 1024px) 640px, 100vw" />
+          </div>
           <div class="su-row-copy">
             <h3 class="su-row-title">Who we work with</h3>
             <p>{t.about.text[1]}</p>
@@ -260,7 +272,9 @@ const faq = [
           </div>
         </div>
         <div class="su-row">
-          <div class="art art-green su-row-art" aria-hidden="true"></div>
+          <div class="art art-green su-row-art" aria-hidden="true">
+            <Photo name="sample-track" sizes="(min-width: 1024px) 640px, 100vw" />
+          </div>
           <div class="su-row-copy">
             <h3 class="su-row-title">{t.about.values[0].name} and {t.about.values[1].name.toLowerCase()}</h3>
             <p>{t.about.values[0].text} {t.about.values[1].text}</p>
@@ -286,7 +300,7 @@ const faq = [
           products.map((p, i) => (
             <li>
               <ArtCard
-                art={['art', 'art-blue', 'art-green'][i]}
+                photo={['sample-track', 'analyzer', 'blood-bag'][i]}
                 tag="Product"
                 title={p.name}
                 text={p.text}

@@ -9,6 +9,7 @@ import SecHead from '~/components/site/SecHead.astro';
 import LogoMarquee from '~/components/site/LogoMarquee.astro';
 import ClientTabs from '~/components/site/ClientTabs.astro';
 import ArtCard from '~/components/site/ArtCard.astro';
+import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import CtaBand from '~/components/site/CtaBand.astro';
 import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
@@ -124,7 +125,9 @@ const faq = [
           <p class="dv-banner-text">Results keep moving into the lab system even when the server has problems.</p>
           <span class="b b-go dv-banner-btn">Ask about MedQLink</span>
         </div>
-        <div class="art dv-banner-art" aria-hidden="true"></div>
+        <div class="art dv-banner-art" aria-hidden="true">
+          <Photo name="analyzer" sizes="(min-width: 768px) 520px, 100vw" />
+        </div>
       </a>
     </div>
   </section>
@@ -269,7 +272,11 @@ const faq = [
                         class="w-full max-w-[480px] h-auto mx-auto"
                       />
                     )}
-                    {u.image === 'art' && <div class="art art-blue w-full aspect-[16/10]" aria-hidden="true" />}
+                    {u.image === 'art' && (
+                      <div class="art w-full aspect-[16/10]" aria-hidden="true">
+                        <Photo name="blood-bag" sizes="(min-width: 1024px) 760px, 100vw" />
+                      </div>
+                    )}
                   </div>
                 </div>
               ))
@@ -288,7 +295,7 @@ const faq = [
           home.services.items.map((s) => (
             <li>
               <ArtCard
-                art={s.art}
+                photo={s.photo}
                 tag="Service"
                 title={s.title}
                 text={s.text}
@@ -319,7 +326,7 @@ const faq = [
       <ul class="dv-four">
         <li>
           <ArtCard
-            art="art"
+            photo="sample-tubes"
             tag="Brochure"
             title="MedQLab brochure"
             text="Every module, app and integration in one document."
@@ -331,7 +338,7 @@ const faq = [
         </li>
         <li>
           <ArtCard
-            art="art-blue"
+            photo="tube-rack"
             tag="Website"
             title="medqlab.id"
             text="Product news and details from the MedQLab team."
@@ -343,7 +350,7 @@ const faq = [
         </li>
         <li>
           <ArtCard
-            art="art-green"
+            photo="blood-bag"
             tag="Product"
             title="MedQBlood"
             text="Blood bank software for UTDRS and BDRS units."
@@ -355,7 +362,7 @@ const faq = [
         </li>
         <li>
           <ArtCard
-            art="art-light"
+            photo="sample-track"
             tag="Product"
             title="The MedQLab platform"
             text={m.title}

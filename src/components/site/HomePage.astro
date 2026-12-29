@@ -3,6 +3,7 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import SitePage from '~/layouts/SitePage.astro';
 import LogoMarquee from '~/components/site/LogoMarquee.astro';
 import ClientTabs from '~/components/site/ClientTabs.astro';
+import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import PlatformTabs from '~/components/site/PlatformTabs.astro';
 import ProductIcon from '~/components/site/ProductIcon.astro';
@@ -137,7 +138,9 @@ const schema = {
               {
                 h.about.cards.map((c, i) => (
                   <li class:list={['about-card', i === 0 ? 'bg-card-blue' : 'bg-card-dark']}>
-                    <div class:list={['art about-art', c.art]} aria-hidden="true" />
+                    <div class:list={['art about-art', c.art]} aria-hidden="true">
+                      <Photo name={c.photo} />
+                    </div>
                     <div class="about-card-body">
                       <p class="about-label">{c.label}</p>
                       <p class="about-text">{c.text}</p>
@@ -161,7 +164,9 @@ const schema = {
             h.services.items.map((s) => (
               <li>
                 <a href={whatsappUrl(t.productMessage(s.title))} {...external} class="spot-card">
-                  <span class:list={['art spot-art', s.art]} aria-hidden="true" />
+                  <span class:list={['art spot-art', s.art]} aria-hidden="true">
+                    <Photo name={s.photo} />
+                  </span>
                   <span class="tag spot-tag">{h.services.tag}</span>
                   <span class="spot-name">{s.title}</span>
                   <span class="spot-text">{s.text}</span>

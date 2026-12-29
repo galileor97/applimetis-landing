@@ -7,6 +7,7 @@ import InPageNav from '~/components/site/InPageNav.astro';
 import SecHead from '~/components/site/SecHead.astro';
 import ClientTabs from '~/components/site/ClientTabs.astro';
 import ArtCard from '~/components/site/ArtCard.astro';
+import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import { COMPANY, CONTENT } from '~/site/content';
 import { getHome } from '~/site/home';
@@ -25,9 +26,9 @@ const values = [
 ];
 
 const featured = [
-  { tag: 'Module', title: m.groups[2].items[0].name, text: m.groups[2].items[0].text, art: 'art' },
-  { tag: 'Module', title: m.groups[1].items[1].name, text: m.groups[1].items[1].text, art: 'art-blue' },
-  { tag: 'Module', title: m.groups[2].items[2].name, text: m.groups[2].items[2].text, art: 'art-green' },
+  { tag: 'Module', title: m.groups[2].items[0].name, text: m.groups[2].items[0].text, photo: 'hospital-corridor' },
+  { tag: 'Module', title: m.groups[1].items[1].name, text: m.groups[1].items[1].text, photo: 'sample-tubes' },
+  { tag: 'Module', title: m.groups[2].items[2].name, text: m.groups[2].items[2].text, photo: 'analysts' },
 ];
 
 const spotlight = home.platform.products.map((p, i) => ({
@@ -36,7 +37,7 @@ const spotlight = home.platform.products.map((p, i) => ({
   text: p.text,
   href: p.href,
   external: p.external,
-  art: ['art-light', 'art', 'art-blue'][i],
+  photo: ['sample-track', 'analyzer', 'blood-bag'][i],
 }));
 
 const faq = [
@@ -121,7 +122,7 @@ const faq = [
           featured.map((f) => (
             <li>
               <ArtCard
-                art={f.art}
+                photo={f.photo}
                 tag={f.tag}
                 title={f.title}
                 text={f.text}
@@ -151,6 +152,7 @@ const faq = [
   <section id="brochure" class="ex-sec-80 ex-mid on-dark">
     <div class="wrap ex-insight">
       <div class="art ex-insight-art" aria-hidden="true">
+        <Photo name="tube-rack" sizes="(min-width: 1024px) 656px, 100vw" />
         <p class="ex-insight-label">
           <Image
             src="~/assets/images/products/medqlab.png"
@@ -187,7 +189,7 @@ const faq = [
           spotlight.map((s) => (
             <li>
               <ArtCard
-                art={s.art}
+                photo={s.photo}
                 tag={s.tag}
                 title={s.title}
                 text={s.text}
@@ -454,9 +456,18 @@ const faq = [
     padding: 32px;
     min-height: 240px;
   }
+  /* Navy layer over the photo so the white title stays readable */
+  .ex-insight-art::after {
+    z-index: 1;
+    inset: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: rgb(11 25 74 / 72%);
+  }
   .ex-insight-label {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     gap: 16px;
