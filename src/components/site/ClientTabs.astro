@@ -1,0 +1,364 @@
+---
+import Image from '~/components/common/Image.astro';
+
+export interface ClientStory {
+  logo: string;
+  name: string;
+  stat: string;
+  statText: string;
+  title: string;
+  text: string;
+  link: string;
+  href: string;
+  external?: boolean;
+  /** CSS object-position for the map picture on the right. */
+  focus?: string;
+}
+
+export interface Props {
+  items: ClientStory[];
+  pauseLabel?: string;
+  id?: string;
+}
+
+const { items, pauseLabel = 'Pause', id = 'stories' } = Astro.props;
+---
+
+<client-tabs class="ct" data-interval="7000">
+  <div class="ct-tabs no-bar" role="tablist">
+    <button type="button" class="ct-pause" data-pause aria-pressed="false" aria-label={pauseLabel}>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"
+        ><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2"></path></svg
+      >
+    </button>
+    {
+      items.map((item, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="ct-tab"
+          id={`${id}-tab-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`${id}-panel-${i}`}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab={i}
+        >
+          <Image
+            src={`~/assets/images/clients/${item.logo}.png`}
+            alt={item.name}
+            height={112}
+            layout="none"
+            class="ct-tab-logo"
+          />
+          <span class="ct-bar" aria-hidden="true" />
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    items.map((item, i) => (
+      <div
+        class="ct-panel lift"
+        role="tabpanel"
+        id={`${id}-panel-${i}`}
+        aria-labelledby={`${id}-tab-${i}`}
+        hidden={i !== 0}
+        data-panel={i}
+      >
+        <div class="ct-copy">
+          <Image
+            src={`~/assets/images/clients/${item.logo}.png`}
+            alt=""
+            height={144}
+            layout="none"
+            class="ct-logo"
+          />
+          <div class="ct-stat">
+            <p class="ct-num">{item.stat}</p>
+            <p class="ct-stat-text">{item.statText}</p>
+          </div>
+          <p class="ct-title">{item.title}</p>
+          <p class="ct-text">{item.text}</p>
+          <a
+            href={item.href}
+            class="arrow-link ct-link"
+            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {item.link}
+          </a>
+        </div>
+        <div class="ct-pic">
+          <Image
+            src="~/assets/images/products/client-map.png"
+            alt=""
+            width={1600}
+            height={726}
+            widths={[640, 1100, 1600]}
+            sizes="(min-width: 1024px) 656px, 100vw"
+            layout="none"
+            class="ct-map"
+            style={`object-position: ${item.focus ?? '50% 50%'}`}
+          />
+        </div>
+      </div>
+    ))
+  }
+</client-tabs>
+
+<style>
+  client-tabs {
+    display: block;
+  }
+  .ct-tabs {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 48px;
+    margin-bottom: -48px;
+  }
+  .ct-pause {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 72px;
+    background: var(--aw-color-bg-tint);
+    color: var(--aw-color-text-muted);
+    cursor: pointer;
+  }
+  .ct-tab {
+    position: relative;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 72px;
+    padding: 8px 20px;
+    background: var(--aw-color-bg-tint);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .ct-tab[aria-selected='true'] {
+    background: #fff;
+    box-shadow: 0 12px 24px rgb(18 39 109 / 8%);
+  }
+  .ct-tab :global(.ct-tab-logo) {
+    max-height: 44px;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: 0.75;
+    transition:
+      filter 0.2s,
+      opacity 0.2s;
+  }
+  .ct-tab[aria-selected='true'] :global(.ct-tab-logo),
+  .ct-tab:hover :global(.ct-tab-logo) {
+    filter: none;
+    opacity: 1;
+  }
+  .ct-bar {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 0;
+    background: var(--aw-color-link);
+  }
+  .ct-tab[aria-selected='true'] .ct-bar {
+    animation: ct-progress var(--ct-time, 7s) linear forwards;
+  }
+  client-tabs[data-paused] .ct-bar {
+    animation-play-state: paused;
+  }
+  @keyframes ct-progress {
+    to {
+      width: 100%;
+    }
+  }
+
+  .ct-panel {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+    background: #fff;
+  }
+  .ct-panel[hidden] {
+    display: none;
+  }
+  .ct-copy {
+    display: flex;
+    flex-direction: column;
+    padding: 32px 24px;
+  }
+  .ct-copy :global(.ct-logo) {
+    height: 56px;
+    width: auto;
+    max-width: 200px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .ct-stat {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgb(18 39 109 / 14%);
+  }
+  .ct-num {
+    font-family: var(--aw-font-mono), monospace;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--aw-color-primary);
+    white-space: nowrap;
+  }
+  .ct-stat-text {
+    max-width: 200px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-primary);
+  }
+  .ct-title {
+    margin-top: 24px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    color: var(--aw-color-primary);
+  }
+  .ct-text {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--aw-color-text-muted);
+  }
+  .ct-link {
+    margin-top: 24px;
+  }
+  .ct-pic {
+    position: relative;
+    height: 300px;
+    background: var(--aw-color-bg-tint);
+  }
+  .ct-pic :global(.ct-map) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (width >= 48rem) {
+    .ct-pause {
+      width: 64px;
+      height: 88px;
+    }
+    .ct-tab {
+      width: 238px;
+      height: 88px;
+      padding: 16px 39px;
+    }
+    .ct-tab :global(.ct-tab-logo) {
+      max-height: 56px;
+    }
+    .ct-copy {
+      padding: 32px;
+    }
+    .ct-num {
+      font-size: 64px;
+    }
+    .ct-title {
+      font-size: 32px;
+      line-height: 40px;
+    }
+    .ct-pic {
+      height: 400px;
+    }
+  }
+  @media (width >= 64rem) {
+    .ct-panel {
+      flex-direction: row;
+      height: 576px;
+    }
+    .ct-copy {
+      flex: 1;
+      padding: 32px 32px 40px;
+    }
+    .ct-copy :global(.ct-logo) {
+      height: 72px;
+    }
+    .ct-stat {
+      margin-top: auto;
+    }
+    .ct-pic {
+      width: 50%;
+      height: auto;
+    }
+  }
+</style>
+
+<script>
+  class ClientTabs extends HTMLElement {
+    private timer?: number;
+    private index = 0;
+
+    connectedCallback() {
+      const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+      const panels = Array.from(this.querySelectorAll<HTMLElement>('[data-panel]'));
+      const pause = this.querySelector<HTMLButtonElement>('[data-pause]');
+      const interval = Number(this.dataset.interval) || 7000;
+      this.style.setProperty('--ct-time', `${interval}ms`);
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const select = (i: number, focus = false) => {
+        this.index = (i + tabs.length) % tabs.length;
+        tabs.forEach((t, n) => {
+          const on = n === this.index;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          // Restart the progress bar.
+          const bar = t.querySelector<HTMLElement>('.ct-bar');
+          if (bar && on) {
+            bar.style.animation = 'none';
+            void bar.offsetWidth;
+            bar.style.animation = '';
+          }
+        });
+        panels.forEach((p, n) => (p.hidden = n !== this.index));
+        if (focus) tabs[this.index].focus();
+        this.schedule();
+      };
+      const schedule = () => {
+        window.clearTimeout(this.timer);
+        if (reduce || this.hasAttribute('data-paused')) return;
+        this.timer = window.setTimeout(() => select(this.index + 1), interval);
+      };
+      this.schedule = schedule;
+
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') select(i + 1, true);
+          if (e.key === 'ArrowLeft') select(i - 1, true);
+        });
+      });
+      pause?.addEventListener('click', () => {
+        const paused = this.toggleAttribute('data-paused');
+        pause.setAttribute('aria-pressed', String(paused));
+        schedule();
+      });
+      if (reduce) this.setAttribute('data-paused', '');
+      schedule();
+    }
+
+    private schedule: () => void = () => {};
+
+    disconnectedCallback() {
+      window.clearTimeout(this.timer);
+    }
+  }
+  if (!customElements.get('client-tabs')) customElements.define('client-tabs', ClientTabs);
+</script>

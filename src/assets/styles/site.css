@@ -1,0 +1,290 @@
+/*
+ * Layout system for the MedQAps site.
+ * Measurements follow the reference layout: a 1312px content column
+ * (64px gutters at 1440), 5% gutters on tablets and phones, DM Sans for text and
+ * DM Mono for small uppercase labels.
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--aw-font-sans), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--aw-color-text-default);
+  overflow-x: clip;
+}
+
+.wrap {
+  width: 90%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+@media (width >= 40rem) {
+  .wrap {
+    max-width: 1136px;
+  }
+}
+@media (width >= 80rem) {
+  .wrap {
+    width: calc(100% - 128px);
+    max-width: 1312px;
+  }
+}
+.wrap-narrow {
+  width: min(768px, 90%);
+  margin-inline: auto;
+}
+
+/* Type scale */
+.t-display {
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+@media (width >= 40rem) {
+  .t-display {
+    font-size: 48px;
+  }
+}
+@media (width >= 64rem) {
+  .t-display {
+    font-size: 56px;
+  }
+}
+.t-display.home-h1 {
+  font-size: 44px;
+}
+@media (width >= 64rem) {
+  .t-display.home-h1 {
+    font-size: 56px;
+  }
+}
+.t-display-xl {
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+@media (width >= 40rem) {
+  .t-display-xl {
+    font-size: 56px;
+  }
+}
+@media (width >= 64rem) {
+  .t-display-xl {
+    font-size: 80px;
+  }
+}
+.t-h2 {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+@media (width >= 40rem) {
+  .t-h2 {
+    font-size: 40px;
+  }
+}
+.t-h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+@media (width >= 40rem) {
+  .t-h3 {
+    font-size: 32px;
+  }
+}
+.t-lead {
+  font-size: 20px;
+  line-height: 1.4;
+}
+@media (width >= 40rem) {
+  .t-lead {
+    font-size: 24px;
+    line-height: 1.34;
+  }
+}
+
+/* Small uppercase label above headings */
+.eyebrow {
+  font-family: var(--aw-font-mono), monospace;
+  font-size: 16px;
+  line-height: 24px;
+  text-transform: uppercase;
+  color: var(--aw-color-link);
+}
+.on-dark .eyebrow,
+.eyebrow.on-dark {
+  color: var(--aw-color-brand-sky);
+}
+.tag {
+  font-family: var(--aw-font-mono), monospace;
+  font-size: 12px;
+  line-height: 16px;
+  text-transform: uppercase;
+  color: var(--aw-color-text-muted);
+}
+
+/* Buttons */
+.b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 24px;
+  border-radius: 0;
+  border: 1px solid transparent;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+.b-go {
+  background: var(--aw-color-accent);
+  color: #fff;
+}
+.b-go:hover {
+  background: var(--aw-color-accent-hover);
+}
+.b-ink {
+  background: var(--aw-color-primary);
+  color: #fff;
+}
+.b-ink:hover {
+  background: var(--aw-color-secondary);
+}
+.b-line {
+  border-color: rgb(255 255 255 / 70%);
+  color: #fff;
+}
+.b-line:hover {
+  background: rgb(255 255 255 / 10%);
+}
+.b-line-ink {
+  border-color: var(--aw-color-primary);
+  color: var(--aw-color-primary);
+}
+.b-line-ink:hover {
+  background: var(--aw-color-primary);
+  color: #fff;
+}
+.b-lg {
+  min-height: 50px;
+  padding-inline: 24px;
+}
+
+/* Text link with an arrow */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--aw-color-link);
+}
+.arrow-link::after {
+  content: '→';
+  transition: transform 0.15s;
+}
+.arrow-link:hover::after {
+  transform: translateX(3px);
+}
+.on-dark .arrow-link {
+  color: var(--aw-color-brand-sky);
+}
+
+/* Soft layered shadow used on white cards */
+.lift {
+  box-shadow:
+    0 72px 104px 0 rgb(18 39 109 / 7%),
+    0 32px 40px 0 rgb(18 39 109 / 5%),
+    0 16px 24px 0 rgb(18 39 109 / 4%),
+    0 9px 13px 0 rgb(18 39 109 / 3.5%),
+    0 4px 8px 0 rgb(18 39 109 / 4%),
+    0 2px 3px 0 rgb(18 39 109 / 2%);
+}
+
+/* Decorative artwork: rounded square from the logo on a gradient, used where a photo would go */
+.art {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--aw-color-primary), var(--aw-color-bg-card-blue));
+}
+.art::before,
+.art::after {
+  content: '';
+  position: absolute;
+  border-radius: 24%;
+}
+.art::before {
+  width: 62%;
+  aspect-ratio: 1;
+  right: -6%;
+  bottom: -18%;
+  background: color-mix(in srgb, var(--aw-color-brand-sky) 70%, transparent);
+}
+.art::after {
+  width: 34%;
+  aspect-ratio: 1;
+  left: 12%;
+  top: 14%;
+  background: color-mix(in srgb, #fff 22%, transparent);
+}
+.art-blue {
+  background: linear-gradient(135deg, var(--aw-color-brand-blue), var(--aw-color-brand-sky));
+}
+.art-blue::before {
+  background: color-mix(in srgb, var(--aw-color-primary) 55%, transparent);
+}
+.art-green {
+  background: linear-gradient(135deg, var(--aw-color-brand-green), var(--aw-color-brand-blue));
+}
+.art-light {
+  background: linear-gradient(135deg, var(--aw-color-bg-tint), #fff);
+}
+.art-light::before {
+  background: color-mix(in srgb, var(--aw-color-brand-sky) 55%, transparent);
+}
+.art-light::after {
+  background: color-mix(in srgb, var(--aw-color-primary) 14%, transparent);
+}
+
+/* Horizontal logo marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 80s linear infinite;
+}
+.marquee[data-paused] .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Hide scrollbars on sideways-scrolling tab rows */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}

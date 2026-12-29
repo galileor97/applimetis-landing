@@ -1,7 +1,7 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig } from 'astro/config';
 
 import { unified } from '@astrojs/markdown-remark';
 
@@ -33,29 +33,8 @@ export default defineConfig({
     defaultStrategy: 'viewport',
   },
 
-  // Native Fonts API: self-hosts + subsets + preloads Red Hat (already used on medqlab.id) and generates
-  // metric-adjusted fallbacks. Injected via <Font /> in Layout.astro and
-  // consumed through the `--font-red-hat-*` CSS variables in CustomStyles.astro.
-  fonts: [
-    {
-      provider: fontProviders.google(),
-      name: 'Red Hat Display',
-      cssVariable: '--font-red-hat-display',
-      weights: ['300 900'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['sans-serif'],
-    },
-    {
-      provider: fontProviders.google(),
-      name: 'Red Hat Text',
-      cssVariable: '--font-red-hat-text',
-      weights: ['300 700'],
-      styles: ['normal'],
-      subsets: ['latin'],
-      fallbacks: ['sans-serif'],
-    },
-  ],
+  // Fonts: DM Sans and DM Mono are self-hosted from @fontsource (imported in
+  // Layout.astro) and named in CustomStyles.astro.
 
   integrations: [
     sitemap(),

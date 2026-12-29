@@ -1,0 +1,298 @@
+---
+import mark from '~/assets/images/brand/medqaps-mark.svg';
+import Image from '~/components/common/Image.astro';
+import type { PlatformTab } from '~/site/home';
+
+export interface Props {
+  tabs: PlatformTab[];
+  imageAlt: string;
+  mobileAlt: string;
+  id?: string;
+}
+
+const { tabs, imageAlt, mobileAlt, id = 'platform' } = Astro.props;
+---
+
+<platform-tabs class="pt">
+  <div class="pt-list" role="tablist">
+    {
+      tabs.map((tab, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="pt-tab"
+          id={`${id}-tab-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`${id}-panel-${i}`}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab={i}
+        >
+          {tab.tab}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    tabs.map((tab, i) => (
+      <div
+        class="pt-panel"
+        role="tabpanel"
+        id={`${id}-panel-${i}`}
+        aria-labelledby={`${id}-tab-${i}`}
+        hidden={i !== 0}
+        data-panel={i}
+      >
+        <div class="pt-copy">
+          <span class="pt-icon">
+            {tab.logo ? (
+              <Image
+                src={`~/assets/images/products/${tab.logo}.png`}
+                alt={tab.tab}
+                height={56}
+                layout="none"
+                class="pt-icon-logo"
+              />
+            ) : (
+              <img src={mark.src} alt="" width="34" height="34" class="pt-icon-mark" />
+            )}
+          </span>
+          <h3 class="pt-title">{tab.title}</h3>
+          <p class="pt-text">{tab.text}</p>
+          <a
+            href={tab.href}
+            class="b b-go pt-btn"
+            {...(tab.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          >
+            {tab.button}
+          </a>
+        </div>
+        <div class="pt-pic">
+          {tab.image === 'worklist' && (
+            <Image
+              src="~/assets/images/products/medqlab-worklist.png"
+              alt={imageAlt}
+              width={1600}
+              height={979}
+              widths={[640, 1100, 1600]}
+              sizes="(min-width: 1024px) 656px, 100vw"
+              layout="none"
+              class="pt-img"
+            />
+          )}
+          {tab.image === 'laptop' && (
+            <Image
+              src="~/assets/images/products/medqlab-laptop-phone.png"
+              alt=""
+              width={1600}
+              height={1131}
+              widths={[640, 1100, 1600]}
+              sizes="(min-width: 1024px) 656px, 100vw"
+              layout="none"
+              class="pt-img"
+            />
+          )}
+          {tab.image === 'mobile' && (
+            <Image
+              src="~/assets/images/products/medqlab-mobile.png"
+              alt={mobileAlt}
+              width={635}
+              height={566}
+              layout="none"
+              class="pt-img pt-img-contain"
+            />
+          )}
+          {tab.image === 'art' && <div class="art pt-art" aria-hidden="true" />}
+        </div>
+      </div>
+    ))
+  }
+</platform-tabs>
+
+<style>
+  platform-tabs {
+    display: block;
+  }
+  .pt-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  .pt-tab {
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 20px;
+    background: rgb(237 242 248 / 10%);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+  .pt-tab:hover {
+    background: rgb(237 242 248 / 18%);
+  }
+  .pt-tab[aria-selected='true'] {
+    background: #fff;
+    color: var(--aw-color-primary);
+    font-weight: 700;
+  }
+  .pt-panel {
+    display: flex;
+    flex-direction: column-reverse;
+    margin-top: 40px;
+    background: var(--aw-color-bg-tint);
+    color: var(--aw-color-primary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .pt-panel[hidden] {
+    display: none;
+  }
+  .pt-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px;
+  }
+  .pt-icon {
+    display: grid;
+    place-items: center;
+    min-width: 62px;
+    height: 62px;
+    padding: 0 14px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgb(18 39 109 / 10%);
+  }
+  .pt-icon-mark {
+    width: 34px;
+    height: auto;
+  }
+  .pt-icon :global(.pt-icon-logo) {
+    height: 28px;
+    width: auto;
+  }
+  .pt-title {
+    margin-top: 32px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+  }
+  .pt-text {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--aw-color-link);
+  }
+  .pt-btn {
+    margin-top: 32px;
+  }
+  .pt-pic {
+    position: relative;
+    height: 240px;
+    margin: 24px 0 0 24px;
+    border-radius: 4px 0 0 0;
+    overflow: hidden;
+  }
+  .pt-pic :global(.pt-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .pt-pic :global(.pt-img-contain) {
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .pt-art {
+    position: absolute;
+    inset: 0;
+  }
+  @media (width >= 40rem) {
+    .pt-list {
+      gap: 16px;
+      margin-top: 64px;
+    }
+    .pt-tab {
+      padding: 0 20px;
+      font-size: 16px;
+    }
+    .pt-panel {
+      flex-direction: row;
+      height: 500px;
+      margin-top: 40px;
+    }
+    .pt-copy {
+      width: 50%;
+      padding: 48px;
+    }
+    .pt-pic {
+      flex: 1;
+      height: auto;
+      margin: 48px 0 0;
+    }
+    .pt-btn {
+      margin-top: auto;
+    }
+  }
+  @media (width >= 64rem) {
+    .pt-panel {
+      height: 580px;
+    }
+    .pt-copy {
+      width: auto;
+      flex: 1;
+    }
+    .pt-pic {
+      flex: none;
+      width: 656px;
+      height: 490px;
+    }
+    .pt-icon {
+      margin-top: 58px;
+    }
+    .pt-title {
+      margin-top: 50px;
+      font-size: 32px;
+      line-height: 40px;
+      max-width: 560px;
+    }
+    .pt-text {
+      font-size: 24px;
+      line-height: 32px;
+      max-width: 560px;
+    }
+  }
+</style>
+
+<script>
+  class PlatformTabs extends HTMLElement {
+    connectedCallback() {
+      const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+      const panels = Array.from(this.querySelectorAll<HTMLElement>('[data-panel]'));
+      const select = (i: number, focus = false) => {
+        const n = (i + tabs.length) % tabs.length;
+        tabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', String(k === n));
+          t.tabIndex = k === n ? 0 : -1;
+        });
+        panels.forEach((p, k) => (p.hidden = k !== n));
+        if (focus) tabs[n].focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i));
+        t.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') select(i + 1, true);
+          if (e.key === 'ArrowLeft') select(i - 1, true);
+        });
+      });
+    }
+  }
+  if (!customElements.get('platform-tabs')) customElements.define('platform-tabs', PlatformTabs);
+</script>

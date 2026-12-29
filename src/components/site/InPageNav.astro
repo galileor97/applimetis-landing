@@ -1,0 +1,136 @@
+---
+export interface Props {
+  links: Array<{ text: string; href: string }>;
+  dark?: boolean;
+}
+
+const { links, dark = false } = Astro.props;
+---
+
+<in-page-nav>
+<section class:list={['ipn-band', dark ? 'ipn-dark' : 'ipn-light']}>
+  <nav class="ipn" aria-label="On this page" data-ipn>
+    <ul class="ipn-list no-bar">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} class="ipn-link">
+              {l.text}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</section>
+</in-page-nav>
+
+<style>
+  in-page-nav {
+    display: block;
+  }
+  .ipn-band {
+    display: flex;
+    align-items: center;
+    height: 96px;
+    max-width: 100vw;
+  }
+  @media (width >= 48rem) {
+    .ipn-band {
+      height: 138px;
+    }
+  }
+  .ipn-light {
+    background: #fff;
+    color: var(--aw-color-primary);
+  }
+  .ipn-dark {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+  }
+  .ipn {
+    width: 100%;
+    max-width: 100vw;
+    background: inherit;
+    border-bottom: 1px solid rgb(18 39 109 / 10%);
+  }
+  .ipn-dark .ipn {
+    border-color: var(--aw-color-line-on-dark);
+  }
+  /* Pinned under the top bar once the band scrolls past it. */
+  .ipn.stuck {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--head-h, 48px);
+    z-index: 30;
+    box-shadow: 0 6px 16px rgb(18 39 109 / 10%);
+  }
+  .ipn-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-inline: 5%;
+  }
+  @media (width >= 80rem) {
+    .ipn-list {
+      padding-inline: max(48px, calc((100% - 1312px) / 2 - 16px));
+    }
+  }
+  .ipn-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .ipn-link:hover::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--aw-color-link);
+  }
+  .ipn-dark .ipn-link:hover::after {
+    background: var(--aw-color-brand-sky);
+  }
+  @media (width >= 48rem) {
+    .ipn-link {
+      height: 98px;
+      padding: 0 24px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  class InPageNav extends HTMLElement {
+    private onScroll?: () => void;
+
+    connectedCallback() {
+      const nav = this.querySelector<HTMLElement>('[data-ipn]');
+      if (!nav) return;
+      this.onScroll = () => {
+        const head = document.querySelector<HTMLElement>('[data-head]');
+        const headH = head ? head.getBoundingClientRect().height : 48;
+        nav.style.setProperty('--head-h', `${headH}px`);
+        const top = this.getBoundingClientRect().top;
+        nav.classList.toggle('stuck', top + (this.offsetHeight - nav.offsetHeight) / 2 < headH);
+      };
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      window.addEventListener('resize', this.onScroll);
+      this.onScroll();
+    }
+
+    disconnectedCallback() {
+      if (!this.onScroll) return;
+      window.removeEventListener('scroll', this.onScroll);
+      window.removeEventListener('resize', this.onScroll);
+    }
+  }
+  if (!customElements.get('in-page-nav')) customElements.define('in-page-nav', InPageNav);
+</script>

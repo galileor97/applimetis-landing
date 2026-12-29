@@ -1,0 +1,54 @@
+---
+export interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  align?: 'center' | 'left';
+  as?: 'h1' | 'h2';
+  size?: 'h2' | 'h3';
+  class?: string;
+}
+
+const { eyebrow, title, text, align = 'center', as: Tag = 'h2', size = 'h2', class: className = '' } = Astro.props;
+---
+
+<section class:list={["sh", `sh-${align}`, className]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <Tag class:list={['sh-title', size === 'h2' ? 't-h2' : 'sh-small']}>{title}</Tag>
+  {text && <p class="sh-text">{text}</p>}
+</section>
+
+<style>
+  .sh {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .sh-center {
+    align-items: center;
+    text-align: center;
+    margin-inline: auto;
+    max-width: 768px;
+  }
+  .sh-center .sh-title {
+    max-width: 640px;
+  }
+  .sh-small {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+  }
+  @media (width >= 40rem) {
+    .sh-small {
+      font-size: 32px;
+      line-height: 40px;
+    }
+  }
+  .sh-text {
+    font-size: 16px;
+    line-height: 24px;
+    max-width: 640px;
+    margin-top: -8px;
+    opacity: 0.85;
+  }
+</style>

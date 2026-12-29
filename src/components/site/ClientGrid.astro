@@ -1,0 +1,53 @@
+---
+import Image from '~/components/common/Image.astro';
+import { CLIENTS } from '~/site/content';
+
+export interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<ul class:list={['cg', className]}>
+  {
+    CLIENTS.map(({ file, name }) => (
+      <li class="cg-cell">
+        <Image src={`~/assets/images/clients/${file}.png`} alt={name} height={128} layout="none" class="cg-img" />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .cg {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: rgb(18 39 109 / 10%);
+    border: 1px solid rgb(18 39 109 / 10%);
+  }
+  @media (width >= 40rem) {
+    .cg {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .cg {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+  .cg-cell {
+    display: grid;
+    place-items: center;
+    height: 112px;
+    padding: 20px;
+    background: #fff;
+  }
+  .cg-cell :global(.cg-img) {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+</style>

@@ -1,0 +1,785 @@
+---
+// Integration and development page for developers and IT teams.
+import mark from '~/assets/images/brand/medqaps-mark.svg';
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import SitePage from '~/layouts/SitePage.astro';
+import InPageNav from '~/components/site/InPageNav.astro';
+import SecHead from '~/components/site/SecHead.astro';
+import LogoMarquee from '~/components/site/LogoMarquee.astro';
+import ClientTabs from '~/components/site/ClientTabs.astro';
+import ArtCard from '~/components/site/ArtCard.astro';
+import Faq from '~/components/site/Faq.astro';
+import CtaBand from '~/components/site/CtaBand.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { getHome } from '~/site/home';
+import { PAGES } from '~/site/nav';
+
+const t = CONTENT.en;
+const m = t.medqlab;
+const home = getHome('en');
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const talk = whatsappUrl('Hello MedQAps, I would like to talk about an integration project.');
+
+const overview = [
+  {
+    icon: 'tabler:plug-connected',
+    name: 'MedQLink',
+    text: t.family.items[1].text,
+    link: 'Ask about MedQLink',
+    href: whatsappUrl(t.productMessage('MedQLink')),
+  },
+  {
+    icon: 'tabler:world-upload',
+    name: 'LOINC and SATUSEHAT',
+    text: `${m.groups[2].items[1].text} Billing and access control sit in the same system.`,
+    link: 'See the modules',
+    href: `${PAGES.medqlab}#modules`,
+  },
+  {
+    icon: 'tabler:code',
+    name: 'Custom integration',
+    text: 'We design, build and connect software to the systems you already have, from web platforms to mobile apps.',
+    link: 'Talk to our team',
+    href: talk,
+  },
+];
+
+const useCases = [
+  {
+    tab: 'Hospital laboratories',
+    title: 'Hospital laboratories',
+    text: 'Public, regional and university hospitals run their laboratory on MedQLab, with instruments, billing and reporting in one place.',
+    points: [m.groups[0].items[0].text, m.groups[0].items[1].text, m.groups[2].items[0].text],
+    image: 'worklist',
+  },
+  {
+    tab: 'Specialist sections',
+    title: m.groups[1].title,
+    text: 'Microbiology, anatomical pathology and blood bank units work in electronic worksheets instead of paper.',
+    points: m.groups[1].items.map((i) => `${i.name}: ${i.text}`),
+    image: 'laptop',
+  },
+  {
+    tab: 'Mobile results',
+    title: m.mobile.title,
+    text: m.mobile.text,
+    points: m.mobile.roles.map((r) => `${r.name}: ${r.text}`),
+    image: 'mobile',
+  },
+  {
+    tab: 'Primary care',
+    title: 'MedQCare for primary care',
+    text: t.family.items[0].text ?? '',
+    points: ['Primary care providers', 'Patients', 'Corporate customers'],
+    image: 'art',
+  },
+];
+
+const faq = [
+  { q: 'How does MedQLink move instrument data into MedQLab?', a: t.family.items[1].text ?? '' },
+  { q: 'Can MedQLab send results to SATUSEHAT?', a: m.groups[2].items[1].text },
+  { q: 'Can you connect MedQLab to our hospital system?', a: t.services.text },
+  { q: 'Do you build mobile apps as well?', a: `${t.services.items[1].text} ${t.services.items[2].text}` },
+  {
+    q: 'How do we start an integration project?',
+    a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}, and tell us which systems you need to connect.`,
+  },
+];
+---
+
+<SitePage
+  title="For developers: connect instruments and systems to MedQLab | MedQAps"
+  description="MedQLink moves instrument data into MedQLab, results map to LOINC for SATUSEHAT, and MedQAps builds custom integrations for hospitals and labs."
+>
+  <section class="dv-hero on-dark">
+    <section class="dv-hero-pad">
+      <div class="dv-hero-inner">
+        <p class="eyebrow">Integration and development</p>
+        <h1 class="t-display-xl dv-h1">Connect instruments and systems to MedQLab</h1>
+        <p class="dv-lead">
+          Instrument data, national reporting and your own systems, connected by the team that builds MedQLab.
+        </p>
+        <a href={talk} {...ext} class="b b-go">Talk to our team</a>
+      </div>
+    </section>
+  </section>
+
+  <InPageNav
+    links={[
+      { text: 'Overview', href: '#overview' },
+      { text: 'Ecosystem', href: '#ecosystem' },
+      { text: 'Use Cases', href: '#use-cases' },
+      { text: 'Services', href: '#services' },
+      { text: 'Clients', href: '#clients' },
+      { text: 'Resources', href: '#resources' },
+    ]}
+  />
+
+  <section class="dv-banner-sec">
+    <div class="wrap">
+      <a href={talk} {...ext} class="dv-banner on-dark">
+        <div class="dv-banner-copy">
+          <h2 class="dv-banner-title">MedQLink keeps instrument data flowing</h2>
+          <p class="dv-banner-text">Results keep moving into the lab system even when the server has problems.</p>
+          <span class="b b-go dv-banner-btn">Ask about MedQLink</span>
+        </div>
+        <div class="art dv-banner-art" aria-hidden="true"></div>
+      </a>
+    </div>
+  </section>
+
+  <section id="overview" class="dv-sec bg-white">
+    <div class="wrap">
+      <SecHead
+        eyebrow="Overview"
+        title="Build lab integrations with speed and confidence"
+        text="MedQLab, MedQLink and our development team give hospitals one place for laboratory data, from the instrument to the doctor's phone."
+      />
+      <ul class="dv-three">
+        {
+          overview.map((o) => (
+            <li class="dv-col">
+              <Icon name={o.icon} class="dv-col-icon" />
+              <h3 class="dv-col-title">{o.name}</h3>
+              <p class="dv-col-text">{o.text}</p>
+              <a href={o.href} {...ext} class="arrow-link">
+                {o.link}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="dv-flow on-dark" aria-label="How laboratory data moves">
+        <p class="dv-flow-brand">
+          <img src={mark.src} alt="" width="22" height="22" />
+          MedQAps
+        </p>
+        <ol class="dv-flow-steps">
+          <li class="dv-step">
+            <span class="tag">Connect</span>
+            <span class="dv-step-name">Lab instruments</span>
+            <span class="dv-step-sub">700+ connected</span>
+          </li>
+          <li class="dv-arrow" aria-hidden="true">→</li>
+          <li class="dv-step dv-step-hi">
+            <span class="tag">Integrate</span>
+            <span class="dv-step-name">MedQLink</span>
+            <span class="dv-step-sub">Keeps running when the server has problems</span>
+          </li>
+          <li class="dv-arrow" aria-hidden="true">→</li>
+          <li class="dv-step">
+            <span class="tag">Work</span>
+            <span class="dv-step-name">MedQLab</span>
+            <span class="dv-step-sub">Worklist, QC, billing</span>
+          </li>
+          <li class="dv-arrow" aria-hidden="true">→</li>
+          <li class="dv-step">
+            <span class="tag">Deliver</span>
+            <span class="dv-step-name">Phones and SATUSEHAT</span>
+            <span class="dv-step-sub">Doctors, patients and the Ministry of Health</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="ecosystem" class="dv-sec bg-soft">
+    <div class="wrap">
+      <SecHead
+        eyebrow="Ecosystem"
+        title="Works where hospitals and labs already are"
+        text="MedQLab runs in public hospitals, university hospitals and private laboratories across Indonesia."
+      />
+    </div>
+    <div class="dv-marquee"><LogoMarquee label="Our clients" dark={false} asSection={false} /></div>
+    <div class="wrap dv-two">
+      <a href={talk} {...ext} class="dv-dark-card on-dark">
+        <span class="dv-dark-title">Build with the systems you have</span>
+        <span class="dv-dark-text">{t.services.text}</span>
+        <span class="dv-dark-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href={`${PAGES.medqlab}#modules`} class="dv-dark-card on-dark">
+        <span class="dv-dark-title">One record from sample to result</span>
+        <span class="dv-dark-text">{m.text}</span>
+        <span class="dv-dark-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="use-cases" class="dv-sec bg-white">
+    <div class="wrap">
+      <SecHead eyebrow="Use cases" title="Build lab software to fit how your hospital works" />
+      <dev-tabs class="block">
+        <div class="dv-pills" role="tablist">
+          {
+            useCases.map((u, i) => (
+              <button type="button" role="tab" class="dv-pill" aria-selected={i === 0 ? 'true' : 'false'} data-tab={i}>
+                {u.tab}
+              </button>
+            ))
+          }
+        </div>
+        <div class="dv-viewport">
+          <div class="dv-track" data-track>
+            {
+              useCases.map((u, i) => (
+                <div class="dv-case" role="tabpanel" aria-hidden={i === 0 ? undefined : 'true'} data-panel={i}>
+                  <div class="dv-case-copy">
+                    <h3 class="dv-case-title">{u.title}</h3>
+                    <p>{u.text}</p>
+                    <ul class="dv-points">
+                      {u.points.map((p) => (
+                        <li>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="dv-case-pic">
+                    {u.image === 'worklist' && (
+                      <Image
+                        src="~/assets/images/products/medqlab-worklist.png"
+                        alt={m.imageAlt}
+                        width={1600}
+                        height={979}
+                        widths={[640, 1100]}
+                        sizes="(min-width: 1024px) 760px, 100vw"
+                        layout="none"
+                        class="w-full h-auto"
+                      />
+                    )}
+                    {u.image === 'laptop' && (
+                      <Image
+                        src="~/assets/images/products/medqlab-laptop-phone.png"
+                        alt={t.hero.imageAlt}
+                        width={1600}
+                        height={1131}
+                        widths={[640, 1100]}
+                        sizes="(min-width: 1024px) 760px, 100vw"
+                        layout="none"
+                        class="w-full h-auto"
+                      />
+                    )}
+                    {u.image === 'mobile' && (
+                      <Image
+                        src="~/assets/images/products/medqlab-mobile.png"
+                        alt={m.mobile.imageAlt}
+                        width={635}
+                        height={566}
+                        layout="none"
+                        class="w-full max-w-[480px] h-auto mx-auto"
+                      />
+                    )}
+                    {u.image === 'art' && <div class="art art-blue w-full aspect-[16/10]" aria-hidden="true" />}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </dev-tabs>
+    </div>
+  </section>
+
+  <section id="services" class="dv-sec bg-soft">
+    <div class="wrap">
+      <SecHead title="What we build" />
+      <ul class="dv-four">
+        {
+          home.services.items.map((s) => (
+            <li>
+              <ArtCard
+                art={s.art}
+                tag="Service"
+                title={s.title}
+                text={s.text}
+                link="Learn more"
+                href={whatsappUrl(t.productMessage(s.title))}
+                external
+                frame="white"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="clients" class="dv-sec bg-tint">
+    <div class="wrap">
+      <h2 class="t-h2 dv-left-title">Client stories</h2>
+      <div class="mt-12">
+        <ClientTabs items={home.impact.stories} id="dev-stories" />
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="dv-sec bg-soft">
+    <div class="wrap">
+      <SecHead title="Resources" />
+      <ul class="dv-four">
+        <li>
+          <ArtCard
+            art="art"
+            tag="Brochure"
+            title="MedQLab brochure"
+            text="Every module, app and integration in one document."
+            link="Open"
+            href={COMPANY.brochureUrl}
+            external
+            frame="white"
+          />
+        </li>
+        <li>
+          <ArtCard
+            art="art-blue"
+            tag="Website"
+            title="medqlab.id"
+            text="Product news and details from the MedQLab team."
+            link="Visit"
+            href="https://medqlab.id/"
+            external
+            frame="white"
+          />
+        </li>
+        <li>
+          <ArtCard
+            art="art-green"
+            tag="Website"
+            title="medqcare.id"
+            text="The digital health platform for primary care."
+            link="Visit"
+            href="https://medqcare.id/"
+            external
+            frame="white"
+          />
+        </li>
+        <li>
+          <ArtCard
+            art="art-light"
+            tag="Product"
+            title="The MedQLab platform"
+            text={m.title}
+            link="Read more"
+            href={PAGES.medqlab}
+            frame="white"
+          />
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="dv-sec bg-white">
+    <div class="wrap">
+      <Faq title="FAQ" items={faq} size="medium" />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start your integration project today"
+    text="Tell us which instruments and systems you need to connect, and we will plan it with you."
+    primary={{ text: t.ui.whatsapp, href: talk, external: true }}
+    secondary={{ text: 'Email us', href: `mailto:${COMPANY.email}` }}
+  />
+</SitePage>
+
+<script>
+  class DevTabs extends HTMLElement {
+    connectedCallback() {
+      const tabs = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-tab]'));
+      const panels = Array.from(this.querySelectorAll<HTMLElement>('[data-panel]'));
+      const track = this.querySelector<HTMLElement>('[data-track]');
+      tabs.forEach((tab, i) =>
+        tab.addEventListener('click', () => {
+          tabs.forEach((x, k) => x.setAttribute('aria-selected', String(k === i)));
+          panels.forEach((p, k) => p.toggleAttribute('aria-hidden', k !== i));
+          if (track) track.style.transform = `translateX(calc(${-i} * (100% + 48px)))`;
+        })
+      );
+    }
+  }
+  if (!customElements.get('dev-tabs')) customElements.define('dev-tabs', DevTabs);
+</script>
+
+<style>
+  .dv-hero {
+    background: var(--aw-color-bg-card-dark);
+    color: #fff;
+    padding: 96px 0;
+  }
+  .dv-hero-pad {
+    padding: 0 16px;
+  }
+  .dv-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 240px;
+    min-height: 400px;
+    justify-content: center;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .dv-h1 {
+    width: min(1173px, calc(100vw - 32px));
+    flex-shrink: 0;
+  }
+  .dv-lead {
+    width: min(560px, calc(100vw - 32px));
+    flex-shrink: 0;
+  }
+  @media (width >= 40rem) {
+    .dv-hero-inner {
+      max-width: 576px;
+    }
+  }
+  @media (width >= 64rem) {
+    .dv-hero-inner {
+      max-width: 768px;
+    }
+  }
+  .dv-lead {
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgb(255 255 255 / 85%);
+  }
+  @media (width >= 48rem) {
+    .dv-lead {
+      font-size: 20px;
+      line-height: 28px;
+    }
+  }
+
+  .dv-banner-sec {
+    padding-top: 96px;
+  }
+  .dv-banner {
+    display: flex;
+    flex-direction: column;
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+    overflow: hidden;
+  }
+  .dv-banner-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px 24px;
+  }
+  .dv-banner-title {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+  }
+  .dv-banner-text {
+    font-size: 16px;
+    color: rgb(255 255 255 / 75%);
+  }
+  .dv-banner-btn {
+    margin-top: 8px;
+  }
+  .dv-banner-art {
+    height: 160px;
+  }
+  @media (width >= 48rem) {
+    .dv-banner {
+      flex-direction: row;
+      height: 252px;
+    }
+    .dv-banner-copy {
+      flex: 1;
+      justify-content: center;
+      padding: 0 48px;
+    }
+    .dv-banner-title {
+      font-size: 40px;
+      line-height: 48px;
+    }
+    .dv-banner-art {
+      width: 40%;
+      height: auto;
+    }
+  }
+
+  .dv-sec {
+    padding: 96px 0;
+  }
+  @media (width >= 48rem) {
+    .dv-sec {
+      padding: 96px 0;
+    }
+  }
+  .bg-soft {
+    background: var(--aw-color-bg-soft);
+  }
+  .bg-tint {
+    background: var(--aw-color-bg-tint);
+  }
+
+  .dv-three {
+    display: grid;
+    gap: 48px;
+    margin-top: 64px;
+  }
+  @media (width >= 48rem) {
+    .dv-three {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 56px;
+    }
+  }
+  .dv-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .dv-col :global(.dv-col-icon) {
+    width: 56px;
+    height: 56px;
+    color: var(--aw-color-link);
+    stroke-width: 1.3;
+  }
+  .dv-col-title {
+    margin-top: 8px;
+    font-size: 24px;
+    line-height: 36px;
+    font-weight: 600;
+    color: var(--aw-color-primary);
+  }
+  .dv-col-text {
+    font-size: 16px;
+    line-height: 28px;
+  }
+  @media (width >= 64rem) {
+    .dv-col-title {
+      font-size: 28px;
+    }
+    .dv-col-text {
+      font-size: 20px;
+    }
+  }
+
+  .dv-flow {
+    margin: 64px auto 0;
+    max-width: 1000px;
+    padding: 24px;
+    background: var(--aw-color-bg-deep);
+    border: 4px solid var(--aw-color-bg-card-dark);
+    color: #fff;
+  }
+  .dv-flow-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 8px;
+    background: var(--aw-color-link);
+    font-weight: 700;
+  }
+  .dv-flow-steps {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .dv-step {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: rgb(255 255 255 / 6%);
+    border: 1px solid var(--aw-color-line-on-dark);
+    text-align: center;
+  }
+  .dv-step .tag {
+    color: var(--aw-color-brand-sky);
+  }
+  .dv-step-hi {
+    background: #fff;
+    color: var(--aw-color-primary);
+  }
+  .dv-step-hi .tag {
+    color: var(--aw-color-link);
+  }
+  .dv-step-name {
+    font-size: 18px;
+    font-weight: 600;
+  }
+  .dv-step-sub {
+    font-size: 12px;
+    line-height: 16px;
+    opacity: 0.8;
+  }
+  .dv-arrow {
+    align-self: center;
+    font-size: 24px;
+    color: var(--aw-color-brand-sky);
+    transform: rotate(90deg);
+  }
+  .dv-step {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (width >= 48rem) {
+    .dv-flow {
+      padding: 32px 40px 48px;
+    }
+  }
+  @media (width >= 64rem) {
+    .dv-flow-steps {
+      flex-direction: row;
+      align-items: center;
+    }
+    .dv-step {
+      flex: 1;
+      min-height: 180px;
+      justify-content: center;
+    }
+    .dv-arrow {
+      transform: none;
+    }
+  }
+
+  .dv-marquee {
+    margin-top: 48px;
+  }
+  .dv-marquee :global(.strip-light) {
+    background: transparent;
+  }
+  .dv-two {
+    display: grid;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  @media (width >= 48rem) {
+    .dv-two {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .dv-dark-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 240px;
+    padding: 32px 24px;
+    background: var(--aw-color-bg-card-dark);
+    color: #fff;
+  }
+  .dv-dark-title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+  }
+  .dv-dark-text {
+    font-size: 16px;
+    line-height: 24px;
+    color: rgb(255 255 255 / 75%);
+  }
+  .dv-dark-arrow {
+    margin-top: auto;
+    font-size: 20px;
+  }
+  @media (width >= 64rem) {
+    .dv-dark-card {
+      padding: 32px 24px 32px 24px;
+    }
+    .dv-dark-title {
+      font-size: 28px;
+      line-height: 36px;
+    }
+  }
+
+  .dv-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .dv-pill {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 20px;
+    background: var(--aw-color-bg-tint);
+    color: var(--aw-color-primary);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .dv-pill[aria-selected='true'] {
+    background: var(--aw-color-link);
+    color: #fff;
+  }
+  .dv-viewport {
+    margin-top: 64px;
+    overflow: hidden;
+  }
+  .dv-track {
+    display: flex;
+    align-items: flex-start;
+    gap: 48px;
+    transition: transform 0.4s ease;
+  }
+  .dv-case {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .dv-case-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .dv-case-title {
+    font-size: 24px;
+    line-height: 36px;
+    color: var(--aw-color-primary);
+  }
+  .dv-points {
+    display: grid;
+    gap: 10px;
+    padding-left: 20px;
+    list-style: disc;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  @media (width >= 64rem) {
+    .dv-case {
+      flex-direction: row;
+      align-items: center;
+      gap: 96px;
+    }
+    .dv-case-copy {
+      width: 373px;
+      flex-shrink: 0;
+    }
+    .dv-case-title {
+      font-size: 28px;
+    }
+    .dv-case-pic {
+      flex: 1;
+    }
+  }
+
+  .dv-four {
+    display: grid;
+    gap: 32px;
+    margin-top: 64px;
+  }
+  @media (width >= 40rem) {
+    .dv-four {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .dv-four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .dv-left-title {
+    color: var(--aw-color-primary);
+  }
+</style>

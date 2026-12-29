@@ -1,0 +1,689 @@
+---
+// Hero animation: the MedQLab release screen at work. Results arrive row by row, a high value is
+// flagged, the report is released and the doctor is notified. The layout follows the real product;
+// the values are sample data and labelled as such.
+// At rest (no JavaScript, reduced motion) it shows the finished state.
+import Image from '~/components/common/Image.astro';
+
+export interface SceneText {
+  alt: string;
+  worklist: string;
+  search: string;
+  samples: string[];
+  nav: [string, string, string];
+  labNumber: string;
+  source: string;
+  sourceValue: string;
+  collected: string;
+  section: string;
+  columns: [string, string, string, string, string];
+  tests: [string, string, string, string, string];
+  release: string;
+  released: string;
+  waiting: string;
+  noticeTitle: string;
+  noticeText: string;
+  sample: string;
+}
+
+export interface Props {
+  text: SceneText;
+  pauseLabel: string;
+}
+
+const { text: s, pauseLabel } = Astro.props;
+
+const rows = [
+  { value: '14.2', unit: 'g/dL', range: '13.0 - 17.0' },
+  { value: '42.5', unit: '%', range: '40.0 - 50.0' },
+  { value: '4.90', unit: '10⁶/µL', range: '4.50 - 5.50' },
+  { value: '14.8', unit: '10³/µL', range: '4.0 - 10.0', high: true },
+  { value: '268', unit: '10³/µL', range: '150 - 400' },
+];
+---
+
+<medqlab-scene class="ms">
+  <div class="ms-stage" role="img" aria-label={s.alt}>
+    <div class="win" aria-hidden="true">
+      <div class="win-top">
+        <Image
+          src="~/assets/images/products/medqlab.png"
+          alt=""
+          height={56}
+          layout="none"
+          class="win-logo"
+          loading="eager"
+        />
+        <span class="win-nav">
+          <span>{s.nav[0]}</span>
+          <span class="on">{s.nav[1]}</span>
+          <span>{s.nav[2]}</span>
+        </span>
+      </div>
+      <div class="win-body">
+        <div class="side">
+          <p class="side-title">{s.worklist}</p>
+          <p class="side-search">
+            <svg viewBox="0 0 16 16"
+              ><circle cx="7" cy="7" r="4.500"></circle><path d="M10.500 10.500L14 14"></path></svg
+            >
+            {s.search}
+          </p>
+          <ul>
+            {
+              s.samples.map((name, i) => (
+                <li class:list={['side-row', { sel: i === 0 }]}>
+                  <span class="side-no">{2203210003 + i}</span>
+                  <span class="side-name">{name}</span>
+                  {i === 0 && <span class="side-dot" />}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="main">
+          <dl class="demo">
+            <div><dt>{s.labNumber}</dt><dd>2203210003</dd></div>
+            <div><dt>{s.source}</dt><dd>{s.sourceValue}</dd></div>
+            <div><dt>{s.collected}</dt><dd>09.08</dd></div>
+          </dl>
+          <div class="bar">
+            <span class="rel">
+              <span class="rel-idle">{s.release}</span>
+              <span class="rel-done">
+                <svg viewBox="0 0 16 16"><path d="M3 8.500l3.500 3.500L13 5"></path></svg>
+                {s.released}
+              </span>
+            </span>
+            <span class="bar-note">{s.sample}</span>
+          </div>
+          <div class="grid head">{s.columns.map((c) => <span>{c}</span>)}</div>
+          <p class="group">{s.section}</p>
+          {
+            rows.map((r, i) => (
+              <div class={`grid row n${i + 1}`}>
+                {r.high && <span class="tint" />}
+                <span class="test">{s.tests[i]}</span>
+                <span class="cell">
+                  <span class="wait">{s.waiting}</span>
+                  <span class="got">{r.value}</span>
+                </span>
+                <span class="flag">{r.high && <b class="got">H</b>}</span>
+                <span class="dim">{r.unit}</span>
+                <span class="dim">{r.range}</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="notice" aria-hidden="true">
+      <span class="notice-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"></path></svg>
+      </span>
+      <span>
+        <b>{s.noticeTitle}</b>
+        <span class="notice-text">{s.noticeText}</span>
+      </span>
+    </div>
+
+    <svg class="cursor" viewBox="0 0 20 24" aria-hidden="true"
+      ><path d="M2 2v17l4.500-4 3 6.500 3-1.400-3-6.300H16z"></path></svg
+    >
+  </div>
+
+  <button type="button" class="ms-pause" data-pause aria-pressed="false" aria-label={pauseLabel} hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.500" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+      <path class="ico-pause" d="M9.500 8v8M14.500 8v8" stroke="currentColor" stroke-width="1.8"></path>
+      <path class="ico-play" d="M10 7.500v9l6.500-4.500z" fill="currentColor"></path>
+    </svg>
+  </button>
+</medqlab-scene>
+
+<style>
+  .ms {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    overflow: hidden;
+    container-type: inline-size;
+    background: linear-gradient(90deg, #fff, var(--aw-color-bg-tint) 45%);
+  }
+  .ms-stage {
+    position: absolute;
+    inset: 0;
+    /* Everything inside is sized in em, so the whole window scales with the panel */
+    font-size: clamp(11px, 2.05cqw, 14.2px);
+    color: rgb(28 40 80);
+  }
+
+  .win {
+    position: absolute;
+    left: 4em;
+    top: 4.5em;
+    /* Always runs off the right and bottom of the panel */
+    right: -2px;
+    bottom: -2px;
+    background: #fff;
+    border: 1px solid rgb(18 39 109 / 12%);
+    border-radius: 0.7em 0 0 0;
+    box-shadow:
+      0 2px 6px rgb(18 39 109 / 4%),
+      0 12px 36px rgb(18 39 109 / 12%);
+    overflow: hidden;
+  }
+  .win-top {
+    display: flex;
+    align-items: center;
+    gap: 3em;
+    height: 4em;
+    padding: 0 1.4em;
+    border-bottom: 1px solid rgb(18 39 109 / 9%);
+  }
+  .win-top :global(.win-logo) {
+    width: auto;
+    height: 1.75em;
+  }
+  .win-nav {
+    display: flex;
+    gap: 2em;
+    align-self: stretch;
+    color: rgb(92 102 130);
+  }
+  .win-nav span {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid transparent;
+    font-size: 0.92em;
+  }
+  .win-nav .on {
+    color: var(--aw-color-link);
+    border-color: var(--aw-color-link);
+    font-weight: 600;
+  }
+  .win-body {
+    display: flex;
+    height: calc(100% - 4em);
+  }
+
+  .side {
+    flex-shrink: 0;
+    width: 13.5em;
+    padding: 1.3em 0.8em;
+    background: rgb(249 251 253);
+    border-right: 1px solid rgb(18 39 109 / 9%);
+  }
+  .side-title {
+    padding: 0 0.6em;
+    font-weight: 600;
+  }
+  .side-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.9em 0 0.8em;
+    padding: 0.45em 0.7em;
+    border: 1px solid rgb(18 39 109 / 12%);
+    border-radius: 0.4em;
+    background: #fff;
+    color: rgb(105 114 140);
+    white-space: nowrap;
+  }
+  .side-search svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+  .side-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0.6em 0.7em;
+    border-radius: 0.4em;
+    line-height: 1.45;
+  }
+  .side-row.sel {
+    background: rgb(226 241 250);
+  }
+  .side-no {
+    font-size: 0.8em;
+    color: rgb(92 102 130);
+    font-variant-numeric: tabular-nums;
+  }
+  .side-name {
+    font-size: 0.92em;
+    font-weight: 500;
+  }
+  .side-dot {
+    position: absolute;
+    right: 0.8em;
+    top: 50%;
+    width: 0.55em;
+    height: 0.55em;
+    margin-top: -0.28em;
+    border-radius: 50%;
+    background: var(--aw-color-accent);
+  }
+
+  .main {
+    flex: 1;
+    padding: 1.5em 0 0 1.6em;
+  }
+  .demo {
+    display: flex;
+    gap: 2.4em;
+    line-height: 1.5;
+  }
+  .demo dt {
+    font-size: 0.8em;
+    color: rgb(92 102 130);
+  }
+  .demo dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+    margin: 1.4em 0;
+  }
+  .bar-note {
+    font-size: 0.85em;
+    color: rgb(92 102 130);
+  }
+  .rel {
+    display: grid;
+    width: 9em;
+    height: 2.5em;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.35em;
+    overflow: hidden;
+  }
+  .rel > span {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+  }
+  .rel-idle {
+    background: var(--aw-color-primary);
+  }
+  .rel-done {
+    background: var(--aw-color-accent);
+  }
+  .rel-done svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+  }
+
+  .grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 10em 6.5em 2.6em 5.6em 9em;
+    align-items: center;
+    height: 3.1em;
+    border-bottom: 1px solid rgb(18 39 109 / 8%);
+  }
+  .head {
+    height: 2.4em;
+    color: rgb(92 102 130);
+  }
+  .head span {
+    font-size: 0.85em;
+  }
+  .group {
+    padding: 0.7em 0 0.5em;
+    font-size: 0.85em;
+    font-weight: 600;
+    border-bottom: 1px solid rgb(18 39 109 / 8%);
+  }
+  .grid > :not(.tint) {
+    position: relative;
+  }
+  .test {
+    font-weight: 500;
+  }
+  .cell {
+    display: grid;
+    font-variant-numeric: tabular-nums;
+  }
+  .cell > span {
+    grid-area: 1 / 1;
+  }
+  .cell .got {
+    font-weight: 600;
+  }
+  .wait {
+    font-size: 0.85em;
+    align-self: center;
+    color: rgb(105 114 140);
+    opacity: 0;
+  }
+  .flag {
+    color: rgb(176 28 28);
+  }
+  .dim {
+    font-size: 0.92em;
+    color: rgb(80 90 118);
+    font-variant-numeric: tabular-nums;
+  }
+  .tint {
+    position: absolute;
+    inset: 0 0 0 -1.6em;
+    background: rgb(255 241 224);
+  }
+
+  .notice {
+    position: absolute;
+    left: 1.8em;
+    bottom: 2em;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 1em 1.6em 1em 1em;
+    background: #fff;
+    border: 1px solid rgb(18 39 109 / 10%);
+    border-radius: 0.7em;
+    box-shadow:
+      0 4px 10px rgb(18 39 109 / 6%),
+      0 20px 44px rgb(18 39 109 / 18%);
+    line-height: 1.4;
+  }
+  .notice b {
+    display: block;
+    font-weight: 600;
+  }
+  .notice-text {
+    font-size: 0.92em;
+    color: rgb(80 90 118);
+  }
+  .notice-icon {
+    display: grid;
+    place-items: center;
+    width: 2.8em;
+    height: 2.8em;
+    border-radius: 0.6em;
+    background: var(--aw-color-accent);
+  }
+  .notice-icon svg {
+    width: 1.5em;
+    height: 1.5em;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.4;
+  }
+  .cursor {
+    --x: 26em;
+    --y: 15.7em;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.35em;
+    transform: translate(var(--x), var(--y));
+    fill: rgb(20 24 40);
+    stroke: #fff;
+    stroke-width: 1.5;
+    opacity: 0;
+  }
+
+  .ms-pause {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--aw-color-primary);
+    cursor: pointer;
+  }
+  .ms-pause circle {
+    fill: #fff;
+  }
+  .ms-pause[hidden] {
+    display: none;
+  }
+  .ico-play,
+  .ms-pause[aria-pressed='true'] .ico-pause {
+    display: none;
+  }
+  .ms-pause[aria-pressed='true'] .ico-play {
+    display: inline;
+  }
+
+  /* Phones: drop the worklist so the results stay readable */
+  @container (width < 480px) {
+    .ms-stage {
+      font-size: 11.5px;
+    }
+    .win {
+      left: 1.6em;
+      top: 2em;
+    }
+    .side {
+      display: none;
+    }
+    .cursor {
+      --x: 9.8em;
+      --y: 13.2em;
+    }
+    .notice {
+      left: 1.6em;
+      bottom: 1.4em;
+    }
+  }
+
+  /*
+   * One 14 second loop on a shared clock: results arrive 6-32%, release is pressed at 46%,
+   * the notice appears at 54%, all of it holds until 95% and clears for the next sample.
+   * Longhand on purpose: the CSS compiler empties an `animation` shorthand that has no name.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    .ms[data-run] :is(.got, .wait, .tint, .rel, .rel-done, .side-dot, .notice, .cursor) {
+      animation-duration: 14s;
+      animation-iteration-count: infinite;
+      animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+      animation-name: got;
+    }
+    .ms[data-run] .wait {
+      animation-name: wait;
+    }
+    .ms[data-run] .tint {
+      animation-name: tint;
+    }
+    .ms[data-run] .n1 * {
+      animation-delay: 0s;
+    }
+    .ms[data-run] .n2 * {
+      animation-delay: 0.8s;
+    }
+    .ms[data-run] .n3 * {
+      animation-delay: 1.6s;
+    }
+    .ms[data-run] .n4 * {
+      animation-delay: 2.4s;
+    }
+    .ms[data-run] .n5 * {
+      animation-delay: 3.2s;
+    }
+    .ms[data-run] .row .got,
+    .ms[data-run] .tint {
+      animation-fill-mode: backwards;
+    }
+    .ms[data-run] .wait {
+      animation-fill-mode: backwards;
+    }
+    .ms[data-run] .rel {
+      animation-name: press;
+    }
+    .ms[data-run] :is(.rel-done, .side-dot) {
+      animation-name: done;
+    }
+    .ms[data-run] .notice {
+      animation-name: notice;
+    }
+    .ms[data-run] .cursor {
+      animation-name: cursor;
+    }
+    .ms[data-paused] * {
+      animation-play-state: paused !important;
+    }
+  }
+  /* Rows start up to 3.2s late, so they clear at 72% of their own clock to finish before 95% */
+  @keyframes got {
+    0%,
+    5% {
+      opacity: 0;
+      transform: translateY(0.35em);
+    }
+    8%,
+    88% {
+      opacity: 1;
+      transform: none;
+    }
+    91%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes wait {
+    0%,
+    4% {
+      opacity: 1;
+    }
+    6%,
+    90% {
+      opacity: 0;
+    }
+    93%,
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes tint {
+    0%,
+    7% {
+      opacity: 0;
+    }
+    10%,
+    88% {
+      opacity: 1;
+    }
+    91%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes press {
+    0%,
+    45% {
+      transform: none;
+    }
+    46% {
+      transform: scale(0.96);
+    }
+    47.5%,
+    100% {
+      transform: none;
+    }
+  }
+  @keyframes done {
+    0%,
+    46% {
+      opacity: 0;
+    }
+    48%,
+    95% {
+      opacity: 1;
+    }
+    98%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes notice {
+    0%,
+    53% {
+      opacity: 0;
+      transform: translateY(1.4em);
+    }
+    57%,
+    95% {
+      opacity: 1;
+      transform: none;
+    }
+    98%,
+    100% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  @keyframes cursor {
+    0%,
+    35% {
+      opacity: 0;
+      transform: translate(calc(var(--x) + 9em), calc(var(--y) + 14em));
+    }
+    37% {
+      opacity: 1;
+    }
+    44%,
+    50% {
+      opacity: 1;
+      transform: translate(var(--x), var(--y));
+    }
+    53%,
+    100% {
+      opacity: 0;
+      transform: translate(var(--x), var(--y));
+    }
+  }
+</style>
+
+<script>
+  class MedqlabScene extends HTMLElement {
+    observer?: IntersectionObserver;
+
+    connectedCallback() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const button = this.querySelector<HTMLButtonElement>('[data-pause]');
+      let visible = true;
+      let paused = false;
+      const sync = () => this.toggleAttribute('data-paused', paused || !visible);
+
+      this.setAttribute('data-run', '');
+      if (button) {
+        button.hidden = false;
+        button.addEventListener('click', () => {
+          paused = !paused;
+          button.setAttribute('aria-pressed', String(paused));
+          sync();
+        });
+      }
+      this.observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+      });
+      this.observer.observe(this);
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+  if (!customElements.get('medqlab-scene')) customElements.define('medqlab-scene', MedqlabScene);
+</script>

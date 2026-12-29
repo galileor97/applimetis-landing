@@ -1,5 +1,5 @@
 site:
-  name: Applimetis
+  name: MedQAps
   site: 'https://applimetis.id'
   base: '/'
   trailingSlash: false
@@ -9,14 +9,14 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: Applimetis
-    template: '%s | Applimetis'
-  description: Applimetis Parama Solusi makes the MedQ product family and custom software.
+    default: MedQAps
+    template: '%s | MedQAps'
+  description: MedQAps makes the MedQ product family and custom software.
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: Applimetis
+    site_name: MedQAps
     images:
       - url: '~/assets/images/brand/share.png'
         width: 1200

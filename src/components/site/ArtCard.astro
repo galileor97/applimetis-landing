@@ -1,0 +1,72 @@
+---
+export interface Props {
+  art?: string;
+  tag?: string;
+  title: string;
+  text?: string;
+  link?: string;
+  href: string;
+  external?: boolean;
+  /** "white" draws a white card (for dark sections); "plain" has no frame. */
+  frame?: 'white' | 'plain';
+}
+
+const { art = 'art', tag, title, text, link, href, external = false, frame = 'plain' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['ac', `ac-${frame}`]}
+  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+>
+  <span class:list={['art ac-art', art]} aria-hidden="true"><slot name="art" /></span>
+  <span class="ac-body">
+    {tag && <span class="tag">{tag}</span>}
+    <span class="ac-title">{title}</span>
+    {text && <span class="ac-text">{text}</span>}
+    {link && <span class="arrow-link ac-link">{link}</span>}
+  </span>
+</a>
+
+<style>
+  .ac {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: var(--aw-color-primary);
+  }
+  .ac-white {
+    background: #fff;
+  }
+  .ac-art {
+    display: block;
+    aspect-ratio: 304 / 159;
+  }
+  .ac-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    padding-top: 16px;
+  }
+  .ac-white .ac-body {
+    padding: 24px 24px 32px;
+  }
+  .ac-title {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+  }
+  .ac-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-muted);
+  }
+  .ac-link {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+  .ac:hover .ac-title {
+    color: var(--aw-color-link);
+  }
+</style>

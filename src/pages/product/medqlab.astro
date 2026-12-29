@@ -1,0 +1,578 @@
+---
+// MedQLab product page. It keeps the address of the product page whose layout it follows.
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import SitePage from '~/layouts/SitePage.astro';
+import ClientGrid from '~/components/site/ClientGrid.astro';
+import Faq from '~/components/site/Faq.astro';
+import CtaBand from '~/components/site/CtaBand.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { PAGES, demoUrl } from '~/site/nav';
+
+const t = CONTENT.en;
+const m = t.medqlab;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const demo = demoUrl('en');
+
+const modules = [
+  { icon: 'tabler:list-check', ...m.groups[0].items[0] },
+  { icon: 'tabler:chart-line', ...m.groups[0].items[1] },
+  { icon: 'tabler:test-pipe', ...m.groups[0].items[2] },
+  { icon: 'tabler:microscope', ...m.groups[1].items[0] },
+  { icon: 'tabler:file-description', ...m.groups[1].items[1] },
+  { icon: 'tabler:droplet', ...m.groups[1].items[2] },
+  { icon: 'tabler:receipt', ...m.groups[2].items[0] },
+  { icon: 'tabler:world-upload', ...m.groups[2].items[1] },
+  { icon: 'tabler:lock', ...m.groups[2].items[2] },
+];
+
+const faq = [
+  { q: 'What is MedQLab?', a: `${m.title}. ${m.text}` },
+  {
+    q: 'Which laboratories use MedQLab?',
+    a: `${t.clients.text} More than 90 clients in over 20 cities run their laboratory on it.`,
+  },
+  { q: 'Which modules does MedQLab include?', a: modules.map((x) => x.name).join(', ') + '.' },
+  { q: 'Can doctors and patients see results on their phones?', a: `${m.mobile.text} ${m.mobile.roles.map((r) => `${r.name}: ${r.text}`).join(' ')}` },
+  { q: 'How does MedQLab connect to lab instruments?', a: t.family.items[1].text ?? '' },
+  { q: 'Does MedQLab send results to SATUSEHAT?', a: m.groups[2].items[1].text },
+  {
+    q: 'How do I get a MedQLab presentation?',
+    a: `${t.contact.text} Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}.`,
+  },
+];
+---
+
+<SitePage
+  title="MedQLab laboratory information system | MedQAps"
+  description="MedQLab follows a sample from order to approved result, with modules for every part of the laboratory and mobile apps for doctors, analysts and patients."
+>
+  <!-- Hero -->
+  <section class="lh-hero">
+    <div class="wrap lh-hero-inner">
+      <h1 class="lh-h1">MedQLab Laboratory Information System</h1>
+      <p class="lh-lead">From order to approved result</p>
+      <a href={demo} {...ext} class="b b-go">Ask for a demo</a>
+      <span class="lh-dot d1" aria-hidden="true"></span>
+      <span class="lh-dot d2" aria-hidden="true"></span>
+      <span class="lh-dot d3" aria-hidden="true"></span>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="lh-row">
+    <div class="wrap lh-split">
+      <div class="lh-copy">
+        <h2 class="lh-h2">{m.title}</h2>
+        <p>{m.text}</p>
+        <p>
+          It is made by MedQAps in Indonesia. See more on <a
+            href="https://medqlab.id/"
+            {...ext}
+            class="lh-inline">medqlab.id</a
+          > or open the <a href={COMPANY.brochureUrl} {...ext} class="lh-inline">MedQLab brochure</a>.
+        </p>
+      </div>
+      <div class="lh-figure">
+        <Image
+          src="~/assets/images/products/medqlab-worklist.png"
+          alt={m.imageAlt}
+          width={1600}
+          height={979}
+          widths={[640, 1100, 1600]}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          layout="none"
+          class="w-full h-auto"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="lh-row">
+    <div class="wrap lh-split lh-flip">
+      <div class="lh-figure">
+        <Image
+          src="~/assets/images/products/medqlab-laptop-phone.png"
+          alt={t.hero.imageAlt}
+          width={1600}
+          height={1131}
+          widths={[640, 1100, 1600]}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          layout="none"
+          class="w-full h-auto"
+        />
+      </div>
+      <div class="lh-copy">
+        <h3 class="lh-h3">One system for the whole laboratory</h3>
+        <p>
+          {m.groups[0].items[0].text}
+          {m.groups[0].items[1].text}
+        </p>
+        <p>Specialist sections such as microbiology, anatomical pathology and the blood bank work in the same system.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="mobile" class="lh-row">
+    <div class="wrap lh-split">
+      <div class="lh-copy">
+        <h3 class="lh-h3">{m.mobile.title}</h3>
+        <p>{m.mobile.text}</p>
+        <dl class="lh-roles">
+          {
+            m.mobile.roles.map((r) => (
+              <div>
+                <dt>{r.name}</dt>
+                <dd>{r.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+      <div class="lh-figure lh-figure-center">
+        <Image
+          src="~/assets/images/products/medqlab-mobile.png"
+          alt={m.mobile.imageAlt}
+          width={635}
+          height={566}
+          layout="none"
+          class="w-full max-w-[520px] h-auto"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="lh-row">
+    <div class="wrap lh-split lh-flip">
+      <div class="lh-figure">
+        <div class="art lh-art" aria-hidden="true"></div>
+      </div>
+      <div class="lh-copy">
+        <h3 class="lh-h3">Connected to instruments and SATUSEHAT</h3>
+        <p>{t.family.items[1].text}</p>
+        <p>{m.groups[2].items[1].text}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules -->
+  <section id="modules" class="lh-modules">
+    <div class="wrap">
+      <h2 class="lh-h2 max-w-[656px]">MedQLab for every part of the laboratory</h2>
+      <p class="mt-8 max-w-[656px]">
+        Each module works on the same patient and sample records, so results move from the bench to billing and
+        reporting without being typed twice.
+      </p>
+      <ul class="lh-grid">
+        {
+          modules.map((mod) => (
+            <li class="lh-card">
+              <Icon name={mod.icon} class="lh-icon" />
+              <span class="lh-card-body">
+                <span class="lh-card-name">{mod.name}</span>
+                <span class="lh-card-text">{mod.text}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section id="clients" class="lh-story">
+    <div class="wrap">
+      <div class="lh-story-grid">
+        <div class="lh-story-pic">
+          <Image
+            src="~/assets/images/products/client-map.png"
+            alt={t.clients.mapAlt}
+            width={1600}
+            height={726}
+            widths={[640, 1100, 1600]}
+            sizes="(min-width: 1024px) 540px, 100vw"
+            layout="none"
+            class="lh-map"
+          />
+        </div>
+        <div class="lh-story-copy">
+          <p class="tag">Our clients</p>
+          <h2 class="lh-h2">{t.clients.title}</h2>
+          <p>{t.clients.text}</p>
+          <a href={demo} {...ext} class="arrow-link">Ask for a presentation</a>
+        </div>
+      </div>
+      <ClientGrid class="mt-16" />
+    </div>
+  </section>
+
+  <!-- Related -->
+  <section class="lh-related">
+    <div class="wrap">
+      <h2 class="lh-h2">Related content</h2>
+      <div class="lh-rel-grid">
+        <div>
+          <h3 class="lh-rel-title">MedQLab</h3>
+          <ul>
+            <li><a href="https://medqlab.id/" {...ext} class="arrow-link">medqlab.id</a></li>
+            <li><a href={COMPANY.brochureUrl} {...ext} class="arrow-link">MedQLab brochure</a></li>
+            <li><a href="#modules" class="arrow-link">All MedQLab modules</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lh-rel-title">MedQ family</h3>
+          <ul>
+            <li><a href="https://medqcare.id/" {...ext} class="arrow-link">MedQCare for primary care</a></li>
+            <li><a href={PAGES.developers} class="arrow-link">MedQLink for instrument data</a></li>
+            <li>
+              <a href={whatsappUrl(t.productMessage('MedQC'))} {...ext} class="arrow-link">MedQC quality control</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="lh-rel-title">MedQAps</h3>
+          <ul>
+            <li><a href={PAGES.leaders} class="arrow-link">For hospital leaders</a></li>
+            <li><a href={PAGES.developers} class="arrow-link">For developers</a></li>
+            <li><a href={PAGES.startups} class="arrow-link">Custom software for startups</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <div class="lh-faq">
+    <div class="wrap">
+      <Faq title="Frequently Asked Questions" items={faq} size="large" openFirst headingClass="lh-faq-title" />
+    </div>
+  </div>
+
+  <CtaBand outerSection={false} title="Ready to get started?" primary={{ text: t.ui.whatsapp, href: demo, external: true }} />
+</SitePage>
+
+<style>
+  .lh-hero {
+    background: var(--aw-color-bg-soft);
+  }
+  .lh-hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 360px;
+    padding: 64px 0;
+  }
+  .lh-h1 {
+    max-width: 656px;
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 400;
+    color: var(--aw-color-primary);
+  }
+  .lh-lead {
+    margin: 24px 0 32px;
+    font-size: 24px;
+    line-height: 32px;
+  }
+  .lh-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--aw-color-brand-sky);
+    border-radius: 24%;
+  }
+  .d1 {
+    right: 30%;
+    top: 22%;
+    width: 18px;
+    height: 18px;
+  }
+  .d2 {
+    right: 10%;
+    top: 45%;
+    width: 26px;
+    height: 26px;
+    background: var(--aw-color-link);
+  }
+  .d3 {
+    right: 36%;
+    top: 70%;
+  }
+  @media (width >= 48rem) {
+    .lh-hero-inner {
+      min-height: 450px;
+    }
+    .lh-h1 {
+      font-size: 48px;
+      line-height: 56px;
+    }
+    .lh-lead {
+      font-size: 28px;
+      line-height: 36px;
+    }
+  }
+  @media (width >= 64rem) {
+    .lh-h1 {
+      font-size: 56px;
+      line-height: 64px;
+    }
+  }
+
+  .lh-row {
+    padding: 64px 0;
+  }
+  .lh-split {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .lh-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .lh-h2 {
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 400;
+    color: var(--aw-color-primary);
+  }
+  @media (width >= 40rem) {
+    .lh-h2 {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+  .lh-copy .lh-h2 {
+    margin-bottom: 16px;
+  }
+  .lh-h3 {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 400;
+    color: var(--aw-color-primary);
+    margin-bottom: 8px;
+  }
+  @media (width >= 40rem) {
+    .lh-h3 {
+      font-size: 28px;
+      line-height: 36px;
+    }
+  }
+  .lh-inline {
+    color: var(--aw-color-link);
+    text-decoration: underline;
+  }
+  .lh-figure {
+    display: flex;
+    align-items: center;
+  }
+  .lh-figure-center {
+    justify-content: center;
+  }
+  .lh-art {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+  }
+  .lh-roles {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .lh-roles dt {
+    font-weight: 600;
+    color: var(--aw-color-link);
+  }
+  @media (width >= 48rem) {
+    .lh-split {
+      flex-direction: row;
+      align-items: center;
+      gap: 48px;
+    }
+    .lh-copy,
+    .lh-figure {
+      flex: 1;
+      min-width: 0;
+    }
+    .lh-story-grid {
+      flex-direction: row;
+      gap: 48px;
+    }
+    .lh-story-pic {
+      width: 45%;
+      flex-shrink: 0;
+    }
+  }
+  @media (width >= 64rem) {
+    .lh-row {
+      padding: 40px 0;
+    }
+    .lh-split {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 96px;
+    }
+    .lh-copy {
+      flex: none;
+      width: 483px;
+    }
+    .lh-flip .lh-copy {
+      width: 592px;
+    }
+    .lh-story-pic {
+      width: 540px;
+    }
+    .lh-figure {
+      flex: 1;
+    }
+  }
+
+  .lh-modules {
+    padding: 64px 0;
+  }
+  .lh-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 64px;
+  }
+  @media (width >= 40rem) {
+    .lh-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .lh-modules {
+      padding: 96px 0;
+    }
+    .lh-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px 32px;
+    }
+  }
+  .lh-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 88px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid rgb(18 39 109 / 12%);
+    border-radius: 4px;
+  }
+  .lh-card :global(.lh-icon) {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    color: var(--aw-color-link);
+    stroke-width: 1.4;
+  }
+  .lh-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .lh-card-name {
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--aw-color-primary);
+  }
+  .lh-card-text {
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--aw-color-text-muted);
+  }
+
+  .lh-story {
+    padding: 64px 0;
+  }
+  .lh-story-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .lh-story-pic {
+    position: relative;
+    aspect-ratio: 540 / 440;
+    border-radius: 0 50% 0 0;
+    overflow: hidden;
+    background: var(--aw-color-bg-tint);
+  }
+  .lh-story-pic :global(.lh-map) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 60%;
+  }
+  .lh-story-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    justify-content: center;
+  }
+  @media (width >= 64rem) {
+    .lh-story {
+      padding: 96px 0;
+    }
+    .lh-story-grid {
+      flex-direction: row;
+      gap: 72px;
+    }
+    .lh-story-pic {
+      width: 540px;
+      flex-shrink: 0;
+    }
+  }
+
+  .lh-related {
+    padding: 64px 0;
+  }
+  .lh-rel-grid {
+    display: grid;
+    gap: 40px 52px;
+    margin-top: 48px;
+  }
+  @media (width >= 48rem) {
+    .lh-rel-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .lh-rel-title {
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgb(18 39 109 / 14%);
+    font-size: 24px;
+    line-height: 36px;
+    color: var(--aw-color-primary);
+  }
+  @media (width >= 40rem) {
+    .lh-rel-title {
+      font-size: 28px;
+    }
+  }
+  .lh-rel-grid ul {
+    display: grid;
+    gap: 12px;
+  }
+
+  .lh-faq {
+    padding: 64px 0 96px;
+  }
+  .lh-faq :global(.lh-faq-title) {
+    font-weight: 500;
+  }
+  @media (width >= 64rem) {
+    .lh-faq :global(.lh-faq-title) {
+      font-size: 48px;
+      line-height: 56px;
+    }
+  }
+</style>

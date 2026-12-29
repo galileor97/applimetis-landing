@@ -1,0 +1,783 @@
+---
+// Custom software for startups and businesses. It keeps the address of the startups page whose layout it follows.
+import Image from '~/components/common/Image.astro';
+import SitePage from '~/layouts/SitePage.astro';
+import SecHead from '~/components/site/SecHead.astro';
+import LogoMarquee from '~/components/site/LogoMarquee.astro';
+import ClientGrid from '~/components/site/ClientGrid.astro';
+import ArtCard from '~/components/site/ArtCard.astro';
+import Faq from '~/components/site/Faq.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { PAGES } from '~/site/nav';
+import { getHome } from '~/site/home';
+
+const t = CONTENT.en;
+const s = t.services.items;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const talk = whatsappUrl('Hello MedQAps, I would like to talk about building software for my business.');
+const ask = (name: string) => whatsappUrl(t.productMessage(name));
+
+const pillars = [
+  {
+    title: 'Build and launch on the web',
+    art: 'art',
+    items: [s[0], s[3]],
+  },
+  {
+    title: 'Reach people on their phones',
+    art: 'art-blue',
+    items: [s[1], s[2]],
+  },
+  {
+    title: 'Run reliably from day one',
+    art: 'art-green',
+    items: [s[4], s[5]],
+  },
+];
+
+const steps = [
+  { tag: 'Step 1', title: 'Bring us your idea', text: 'An idea, an internal process or a product you are already developing.' },
+  { tag: 'Step 2', title: 'We design it', text: 'Planned around your brand and the way you work.' },
+  { tag: 'Step 3', title: 'We build it', text: 'Web applications, Android and iOS apps, and the hardware they need.' },
+  { tag: 'Step 4', title: 'We connect it', text: 'Linked to the systems you already have.' },
+];
+
+const products = t.family.items.slice(0, 3);
+const serviceCards = getHome('en').services.items.map((x) => ({ tag: 'Service', title: x.title, text: x.text }));
+const workCards = [...steps, ...serviceCards];
+const slides = [
+  { logo: 'medqlab', name: 'MedQLab', text: t.medqlab.text, href: PAGES.medqlab, external: false, pic: 'worklist' },
+  ...t.family.items.map((p) => ({
+    logo: p.logo,
+    name: p.name,
+    text: p.text ?? `Ask us about ${p.name}.`,
+    href: p.href ?? ask(p.name),
+    external: true,
+    pic: 'art',
+  })),
+];
+
+const faq = [
+  { q: 'What kind of software does MedQAps build?', a: t.services.text },
+  { q: 'Who are your customers?', a: t.about.text[1] },
+  { q: 'Can you build both the web app and the mobile apps?', a: `${s[0].text} ${s[1].text} ${s[2].text}` },
+  { q: 'Do you also help with IT problems we already have?', a: s[4].text },
+  { q: 'What have you built before?', a: 'The MedQ product family: MedQLab, MedQCare, MedQLink, MedQC, MedQLife and MedQV.' },
+  {
+    q: 'How do we start?',
+    a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}. ${t.contact.hours}: ${t.contact.hoursValue}.`,
+  },
+];
+---
+
+<SitePage
+  title="Custom software for startups and businesses | MedQAps"
+  description="MedQAps designs, builds and connects web applications, Android and iOS apps and hardware for startups and growing businesses in Indonesia."
+>
+  <section class="su-hero">
+    <div class="wrap su-hero-grid">
+      <div class="su-hero-copy">
+        <h1 class="t-display text-primary">MedQAps for Startups</h1>
+        <p class="su-lead">
+          {t.services.text}
+        </p>
+        <a href={talk} {...ext} class="b b-go self-start">Talk to us</a>
+      </div>
+      <div class="su-hero-pic">
+        <div class="su-circle" aria-hidden="true"></div>
+        <Image
+          src="~/assets/images/products/medqlab-laptop-phone.png"
+          alt="Software built by MedQAps on a laptop and a phone"
+          width={1600}
+          height={1131}
+          widths={[640, 1100]}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          layout="none"
+          class="su-hero-img"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="su-strip"><LogoMarquee label="Trusted by" dark={false} /></div>
+
+  <section id="services" class="su-sec">
+    <div class="wrap">
+      <SecHead
+        eyebrow="Why MedQAps"
+        title="How MedQAps helps startups build and ship software"
+        text="One team for design, development and integration, from the first screen to the systems behind it."
+      />
+      <ul class="su-three">
+        {
+          pillars.map((p) => (
+            <li class="su-pillar">
+              <div class:list={['art su-pillar-art', p.art]} aria-hidden="true" />
+              <h3 class="su-pillar-title">{p.title}</h3>
+              <dl class="su-pillar-list">
+                {p.items.map((it) => (
+                  <div>
+                    <dt>{it.name}</dt>
+                    <dd>{it.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="su-sec-80 bg-soft">
+    <div class="wrap">
+      <h2 class="t-h2 text-primary">How we work</h2>
+      <p class="mt-4 max-w-[640px]">From the first conversation to software that runs alongside your other systems.</p>
+      <ul class="su-steps">
+        {
+          workCards.map((st) => (
+            <li class="su-step">
+              <span class="tag">{st.tag}</span>
+              <span class="su-step-title">{st.title}</span>
+              <span class="su-step-text">{st.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <section class="su-controls">
+        <a href={talk} {...ext} class="b b-go">Start a project</a>
+      </section>
+    </div>
+  </section>
+
+  <section class="su-sec su-dark on-dark">
+    <div class="wrap">
+      <su-slides class="block">
+        <div class="su-slides-head">
+          <h2 class="t-h2">Stand out with software tailored to your work</h2>
+          <div class="su-arrows">
+            <button type="button" class="su-arrow" data-prev aria-label="Previous product">←</button>
+            <button type="button" class="su-arrow su-arrow-go" data-next aria-label="Next product">→</button>
+          </div>
+        </div>
+        <div class="su-viewport">
+          <ul class="su-track" data-track>
+            {
+              slides.map((sl, i) => (
+                <li class="su-story" aria-hidden={i === 0 ? undefined : 'true'} data-slide>
+                  <div class="su-story-copy">
+                    <Image
+                      src={`~/assets/images/products/${sl.logo}.png`}
+                      alt={sl.name}
+                      height={88}
+                      layout="none"
+                      class="su-story-logo"
+                    />
+                    <p class="su-story-title">Built by our team: {sl.name}</p>
+                    <p class="su-story-text">{sl.text}</p>
+                    <a
+                      href={sl.href}
+                      class="arrow-link"
+                      tabindex={i === 0 ? undefined : -1}
+                      {...(sl.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      Read more
+                    </a>
+                  </div>
+                  <div class="su-story-pic">
+                    {sl.pic === 'worklist' ? (
+                      <Image
+                        src="~/assets/images/products/medqlab-worklist.png"
+                        alt={t.medqlab.imageAlt}
+                        width={1600}
+                        height={979}
+                        widths={[640, 1100]}
+                        sizes="(min-width: 1024px) 640px, 100vw"
+                        layout="none"
+                        class="su-story-img"
+                      />
+                    ) : (
+                      <div class:list={['art su-story-art', ['art-blue', 'art', 'art-green', 'art-light'][i % 4]]} />
+                    )}
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </su-slides>
+    </div>
+  </section>
+
+  <section class="su-sec-80 bg-tint">
+    <div class="wrap">
+      <section class="su-inner">
+        <div class="su-acc-head">
+          <h2 class="t-h2 text-primary">Services</h2>
+          <a href={talk} {...ext} class="arrow-link">Ask about a project</a>
+        </div>
+        <p class="mt-6">Everything we take on, for products of every size.</p>
+      </section>
+      <ul class="su-acc">
+        {
+          s.map((it) => (
+            <li>
+              <a href={ask(it.name)} {...ext} class="su-acc-card">
+                <span class="tag">MedQAps</span>
+                <span class="su-acc-name">{it.name}</span>
+                <span class="su-acc-text">{it.text}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="su-partners">
+    <div class="wrap">
+      <SecHead
+        eyebrow="About us"
+        title="A software partner that grows with you"
+        text="We are a growing software company specialising in custom development and application integration."
+      />
+      <div class="su-rows">
+        <div class="su-row">
+          <div class="art su-row-art" aria-hidden="true"></div>
+          <div class="su-row-copy">
+            <h3 class="su-row-title">{t.about.title}</h3>
+            <p>{t.about.text[0]}</p>
+            <a href="/#about" class="b b-go self-start">Learn more</a>
+          </div>
+        </div>
+        <div class="su-row su-row-flip">
+          <div class="art art-blue su-row-art" aria-hidden="true"></div>
+          <div class="su-row-copy">
+            <h3 class="su-row-title">Who we work with</h3>
+            <p>{t.about.text[1]}</p>
+            <a href={talk} {...ext} class="b b-go self-start">Talk to us</a>
+          </div>
+        </div>
+        <div class="su-row">
+          <div class="art art-green su-row-art" aria-hidden="true"></div>
+          <div class="su-row-copy">
+            <h3 class="su-row-title">{t.about.values[0].name} and {t.about.values[1].name.toLowerCase()}</h3>
+            <p>{t.about.values[0].text} {t.about.values[1].text}</p>
+            <a href="/#about" class="b b-go self-start">Read more</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="su-grid-sec">
+    <div class="wrap">
+      <h2 class="su-grid-title">Hospitals and labs that run software we built</h2>
+      <ClientGrid class="mt-12" />
+    </div>
+  </section>
+
+  <section class="su-sec bg-soft">
+    <div class="wrap">
+      <h2 class="t-h2 text-primary">Products we build and run</h2>
+      <ul class="su-three-cards">
+        {
+          products.map((p, i) => (
+            <li>
+              <ArtCard
+                art={['art', 'art-blue', 'art-green'][i]}
+                tag="Product"
+                title={p.name}
+                text={p.text}
+                link="Learn more"
+                href={p.href ?? ask(p.name)}
+                external
+                frame="white"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="su-sec">
+    <div class="wrap">
+      <SecHead eyebrow="Get in touch" title="Talk to the MedQAps team" />
+      <ul class="su-three-cards">
+        <li>
+          <ArtCard
+            art="art-green"
+            title="WhatsApp"
+            text={`Chat with us at ${COMPANY.whatsappDisplay}.`}
+            link="Chat now"
+            href={talk}
+            external
+          />
+        </li>
+        <li>
+          <ArtCard art="art" title="Email" text={COMPANY.email} link="Send an email" href={`mailto:${COMPANY.email}`} />
+        </li>
+        <li>
+          <ArtCard
+            art="art-blue"
+            title="Our office"
+            text={COMPANY.address.join(', ')}
+            link="Open in Google Maps"
+            href={COMPANY.mapUrl}
+            external
+          />
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="su-faq bg-soft">
+    <div class="wrap">
+      <Faq title="Frequently Asked Questions" items={faq} size="large" openFirst headingClass="su-faq-title" />
+    </div>
+  </section>
+</SitePage>
+
+<style>
+  .bg-soft {
+    background: var(--aw-color-bg-soft);
+  }
+  .bg-tint {
+    background: var(--aw-color-bg-tint);
+  }
+  .su-hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px 0;
+  }
+  .su-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: center;
+  }
+  .su-lead {
+    font-size: 16px;
+    line-height: 24px;
+    max-width: 560px;
+  }
+  .su-hero-pic {
+    position: relative;
+    height: 280px;
+  }
+  .su-circle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--aw-color-bg-tint);
+  }
+  .su-hero-pic :global(.su-hero-img) {
+    position: absolute;
+    right: 5%;
+    bottom: 0;
+    width: 90%;
+    max-width: 520px;
+    height: auto;
+  }
+  @media (width >= 48rem) {
+    .su-hero-grid {
+      flex-direction: row;
+      height: 425px;
+      padding: 0;
+      gap: 32px;
+    }
+    .su-hero-copy {
+      flex: 1;
+    }
+    .su-hero-pic {
+      width: 46%;
+      height: 100%;
+    }
+    .su-circle {
+      top: 10%;
+      height: 80%;
+    }
+  }
+
+  .su-strip :global(.strip) {
+    padding: 40px 0;
+  }
+  @media (width >= 48rem) {
+    .su-strip :global(.strip) {
+      padding: 48px 0;
+    }
+  }
+  .su-controls {
+    display: flex;
+    align-items: center;
+    height: 70px;
+    margin-top: 40px;
+    padding-right: 32px;
+  }
+  .su-strip :global(.strip-label) {
+    display: none;
+  }
+
+  .su-sec {
+    padding: 64px 0;
+  }
+  .su-sec-80 {
+    padding: 64px 0;
+  }
+  @media (width >= 48rem) {
+    .su-sec {
+      padding: 96px 0;
+    }
+    .su-sec-80 {
+      padding: 80px 0;
+    }
+    #services {
+      padding: 80px 0;
+    }
+  }
+
+  .su-three {
+    display: grid;
+    gap: 48px;
+    margin-top: 64px;
+  }
+  @media (width >= 40rem) {
+    .su-three {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+  }
+  .su-pillar-art {
+    aspect-ratio: 392 / 186;
+  }
+  .su-pillar-title {
+    margin-top: 32px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 500;
+    color: var(--aw-color-primary);
+  }
+  .su-pillar-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .su-pillar-list dt {
+    font-weight: 700;
+    color: var(--aw-color-primary);
+  }
+
+  .su-steps {
+    scroll-snap-type: x mandatory;
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+  .su-step {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 0 0 280px;
+    min-height: 220px;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid rgb(18 39 109 / 10%);
+  }
+  .su-step-title {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+    color: var(--aw-color-primary);
+  }
+  .su-step-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-muted);
+  }
+  @media (width >= 64rem) {
+    .su-step {
+      flex-basis: 296px;
+    }
+  }
+
+  .su-dark {
+    background: var(--aw-color-bg-card-dark);
+    color: #fff;
+  }
+  .su-slides-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .su-arrows {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .su-arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgb(255 255 255 / 40%);
+    color: #fff;
+    cursor: pointer;
+  }
+  .su-arrow-go {
+    background: var(--aw-color-accent);
+    border-color: var(--aw-color-accent);
+  }
+  .su-viewport {
+    margin-top: 48px;
+    overflow: hidden;
+  }
+  .su-track {
+    display: flex;
+    gap: 32px;
+    transition: transform 0.4s ease;
+  }
+  .su-story-art {
+    position: absolute;
+    inset: 0;
+  }
+  .su-story {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: var(--aw-color-primary);
+  }
+  .su-story-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px 24px;
+  }
+  .su-story-copy :global(.su-story-logo) {
+    width: 200px;
+    height: auto;
+  }
+  .su-story-title {
+    margin-top: 24px;
+    font-size: 28px;
+    line-height: 36px;
+  }
+  .su-story-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-muted);
+  }
+  .su-story-copy :global(.arrow-link) {
+    color: var(--aw-color-link);
+  }
+  .su-story-pic {
+    position: relative;
+    min-height: 260px;
+    background: var(--aw-color-bg-tint);
+    overflow: hidden;
+  }
+  .su-story-pic :global(.su-story-img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  @media (width >= 48rem) {
+    .su-story {
+      flex-direction: row;
+      height: 460px;
+    }
+    .su-story-copy {
+      width: 50%;
+      padding: 32px;
+    }
+    .su-story-pic {
+      flex: 1;
+    }
+  }
+
+  .su-inner {
+    max-width: 520px;
+  }
+  @media (width >= 40rem) {
+    .su-inner {
+      max-width: 1136px;
+    }
+  }
+  @media (width >= 80rem) {
+    .su-inner {
+      max-width: 1312px;
+    }
+  }
+  .su-acc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .su-acc {
+    display: grid;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  @media (width >= 40rem) {
+    .su-acc {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .su-acc {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .su-acc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid rgb(18 39 109 / 10%);
+  }
+  .su-acc-card .tag {
+    color: var(--aw-color-link);
+  }
+  .su-acc-name {
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--aw-color-primary);
+  }
+  .su-acc-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-muted);
+  }
+  .su-acc-card:hover .su-acc-name {
+    color: var(--aw-color-link);
+  }
+
+  .su-partners {
+    padding: 64px 0 40px;
+  }
+  .su-rows {
+    display: grid;
+    gap: 64px;
+    margin-top: 64px;
+  }
+  .su-row {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .su-row-art {
+    aspect-ratio: 16 / 9;
+  }
+  .su-row-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .su-row-title {
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--aw-color-primary);
+  }
+  @media (width >= 48rem) {
+    .su-partners {
+      padding: 96px 0 48px;
+    }
+    .su-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 72px;
+    }
+    .su-row-flip {
+      flex-direction: row-reverse;
+    }
+    .su-row-art {
+      width: 50%;
+      flex-shrink: 0;
+    }
+  }
+
+  .su-grid-sec {
+    padding: 40px 0 64px;
+  }
+  .su-grid-title {
+    max-width: 560px;
+    margin-inline: auto;
+    text-align: center;
+    font-size: 20px;
+    line-height: 28px;
+    color: var(--aw-color-primary);
+  }
+  @media (width >= 48rem) {
+    .su-grid-sec {
+      padding: 48px 0 96px;
+    }
+  }
+
+  .su-three-cards {
+    display: grid;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  @media (width >= 40rem) {
+    .su-three-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .su-three-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .su-faq {
+    padding: 48px 0;
+  }
+  .su-faq :global(.su-faq-title) {
+    font-weight: 500;
+  }
+</style>
+
+<script>
+  class SuSlides extends HTMLElement {
+    connectedCallback() {
+      const track = this.querySelector<HTMLElement>('[data-track]');
+      const slides = Array.from(this.querySelectorAll<HTMLElement>('[data-slide]'));
+      let i = 0;
+      const go = (n: number) => {
+        i = (n + slides.length) % slides.length;
+        if (track) track.style.transform = `translateX(calc(${-i} * (100% + 32px)))`;
+        slides.forEach((sl, k) => {
+          sl.toggleAttribute('aria-hidden', k !== i);
+          sl.querySelectorAll('a').forEach((a) => (a.tabIndex = k === i ? 0 : -1));
+        });
+      };
+      this.querySelector('[data-prev]')?.addEventListener('click', () => go(i - 1));
+      this.querySelector('[data-next]')?.addEventListener('click', () => go(i + 1));
+    }
+  }
+  if (!customElements.get('su-slides')) customElements.define('su-slides', SuSlides);
+</script>

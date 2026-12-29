@@ -1,10 +1,16 @@
 ---
-import Layout from '~/layouts/Layout.astro';
-import Image from '~/components/common/Image.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
-import SiteHeader from '~/components/site/SiteHeader.astro';
-import { CLIENTS, COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import SitePage from '~/layouts/SitePage.astro';
+import LogoMarquee from '~/components/site/LogoMarquee.astro';
+import ClientTabs from '~/components/site/ClientTabs.astro';
+import Faq from '~/components/site/Faq.astro';
+import PlatformTabs from '~/components/site/PlatformTabs.astro';
+import ProductIcon from '~/components/site/ProductIcon.astro';
+import MedqlabScene from '~/components/site/MedqlabScene.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
 import type { Lang } from '~/site/content';
+import { getHome } from '~/site/home';
+import { PAGES } from '~/site/nav';
 import { getCanonical } from '~/utils/permalinks';
 
 export interface Props {
@@ -13,6 +19,7 @@ export interface Props {
 
 const { lang } = Astro.props;
 const t = CONTENT[lang];
+const h = getHome(lang);
 const chat = whatsappUrl(t.whatsappMessage);
 const external = { target: '_blank', rel: 'noopener noreferrer' };
 
@@ -27,15 +34,7 @@ const schema = {
 };
 ---
 
-<Layout
-  metadata={{
-    title: t.meta.title,
-    description: t.meta.description,
-    ignoreTitleTemplate: true,
-    openGraph: { locale: lang === 'id' ? 'id_ID' : 'en_US' },
-  }}
-  lang={lang}
->
+<SitePage lang={lang} title={t.meta.title} description={t.meta.description}>
   <Fragment slot="head">
     <link rel="alternate" hreflang="en" href={getCanonical('/')} />
     <link rel="alternate" hreflang="id" href={getCanonical('/id')} />
@@ -43,217 +42,131 @@ const schema = {
     <StructuredData schema={schema} />
   </Fragment>
 
-  <a
-    href="#main"
-    class="sr-only focus:not-sr-only focus:fixed focus:z-50 focus:top-2 focus:left-2 focus:bg-page focus:p-3"
-  >
-    {t.ui.skip}
-  </a>
-  <SiteHeader lang={lang} />
-
-  <main id="main" class="flex-1">
-    <section class="relative overflow-hidden bg-tint">
-      <div class="triangle absolute -right-24 top-0 h-full w-[62%] hidden lg:block" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 md:pt-20 grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6">
-          <h1
-            class="font-heading font-bold text-primary text-4xl sm:text-5xl xl:text-[3.5rem] leading-[1.08] tracking-[-0.015em] text-balance"
-          >
-            {t.hero.title}
+  <section class="home-wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="t-display home-h1 text-primary">
+            {h.hero.before}<span class="hero-accent">{h.hero.accent}</span>{h.hero.after}
           </h1>
-          <p class="mt-6 text-lg md:text-xl leading-relaxed max-w-xl">{t.hero.text}</p>
-          <div class="mt-8 flex flex-col sm:flex-row gap-3">
-            <a href={chat} {...external} class="btn-contact">{t.ui.whatsapp}</a>
-            <a href="#products" class="btn-outline">{t.hero.products}</a>
+          <p class="hero-text">{h.hero.text}</p>
+          <div class="hero-actions">
+            <a href={chat} {...external} class="b b-go">{h.hero.primary}</a>
+            <a href={PAGES.medqlab} class="b b-ink">{h.hero.secondary}</a>
           </div>
         </div>
-        <div class="lg:col-span-6 lg:-mr-6">
-          <Image
-            src="~/assets/images/products/medqlab-laptop-phone.png"
-            alt={t.hero.imageAlt}
-            width={1600}
-            height={1131}
-            widths={[400, 768, 1100, 1600]}
-            sizes="(min-width: 1024px) 55vw, 100vw"
-            layout="none"
-            class="w-full h-auto"
-            loading="eager"
-            fetchpriority="high"
-          />
+        <div class="hero-pic">
+          <MedqlabScene text={h.hero.scene} pauseLabel={h.pause} />
         </div>
-      </div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-12 md:pb-16">
-        <p class="font-medium">{t.stats.caption}</p>
-        <dl class="mt-3 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 border-t border-primary/25 pt-5">
-          {
-            t.stats.items.map(({ value, label }) => (
-              <div class="flex flex-col-reverse">
-                <dt>{label}</dt>
-                <dd class="font-heading font-bold text-primary text-4xl md:text-5xl tracking-tight">{value}</dd>
-              </div>
-            ))
-          }
-        </dl>
       </div>
     </section>
 
-    <section id="products" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 pt-20 md:pt-28">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-5">
-          <Image
-            src="~/assets/images/products/medqlab.png"
-            alt="MedQLab"
-            width={1280}
-            height={278}
-            widths={[300, 600]}
-            sizes="240px"
-            layout="none"
-            class="w-60 h-auto"
-          />
-          <h2 class="mt-6 font-heading font-bold text-primary text-3xl md:text-4xl leading-tight text-balance">
-            {t.medqlab.title}
-          </h2>
-          <p class="mt-5 text-lg leading-relaxed">{t.medqlab.text}</p>
-          <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href="https://medqlab.id/" {...external} class="btn-outline">{t.medqlab.visit}</a>
-            <a
-              href={COMPANY.brochureUrl}
-              {...external}
-              class="inline-flex items-center min-h-11 font-semibold text-link underline underline-offset-4 hover:no-underline"
-            >
-              {t.medqlab.brochure}
-            </a>
-          </div>
-        </div>
-        <div class="lg:col-span-7">
-          <Image
-            src="~/assets/images/products/medqlab-worklist.png"
-            alt={t.medqlab.imageAlt}
-            width={1600}
-            height={979}
-            widths={[400, 768, 1100, 1600]}
-            sizes="(min-width: 1024px) 700px, 100vw"
-            layout="none"
-            class="w-full h-auto"
-          />
-        </div>
-      </div>
+    <LogoMarquee label={h.strip} pauseLabel={h.pause} />
 
-      <div class="mt-16 grid md:grid-cols-3 gap-x-10 gap-y-12">
-        {
-          t.medqlab.groups.map((group) => (
-            <div>
-              <h3 class="font-heading font-bold text-xl text-primary pb-3 border-b-2 border-primary">{group.title}</h3>
-              <dl>
-                {group.items.map((item) => (
-                  <div class="py-4 border-b border-primary/15">
-                    <dt class="font-semibold text-heading">{item.name}</dt>
-                    <dd class="mt-1 text-muted leading-relaxed">{item.text}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    <!-- Products -->
+    <section id="products" class="platform on-dark">
+      <div class="wrap">
+        <section class="sec-head">
+          <p class="eyebrow">{h.platform.eyebrow}</p>
+          <h2 class="t-h2 sec-title">{h.platform.title}</h2>
+        </section>
+        <PlatformTabs tabs={h.platform.tabs} imageAlt={t.medqlab.imageAlt} mobileAlt={t.medqlab.mobile.imageAlt} />
 
-    <section class="mt-20 md:mt-28 bg-primary text-white overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 lg:gap-20 items-end">
-        <div class="py-14 md:py-20 self-center">
-          <h2 class="font-heading font-bold text-3xl md:text-4xl leading-tight text-balance">
-            {t.medqlab.mobile.title}
-          </h2>
-          <p class="mt-5 text-lg leading-relaxed text-white/85">{t.medqlab.mobile.text}</p>
-          <dl class="mt-8 space-y-4">
+        <p class="eyebrow closer">{h.platform.featured}</p>
+        <product-cards>
+          <ul class="products">
             {
-              t.medqlab.mobile.roles.map((role) => (
-                <div class="sm:grid sm:grid-cols-[7rem_1fr]">
-                  <dt class="font-semibold text-brand-teal">{role.name}</dt>
-                  <dd class="text-white/85">{role.text}</dd>
-                </div>
+              h.platform.products.map((p) => (
+                <li>
+                  <a href={p.href} {...(p.external ? external : {})} class="prod-card" data-card>
+                    <ProductIcon name={p.logo} />
+                    <span class="prod-body">
+                      <h3 class="prod-name">{p.name}</h3>
+                      <span class="prod-text">{p.text}</span>
+                    </span>
+                    <svg class="prod-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+                      <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4" />
+                    </svg>
+                  </a>
+                </li>
               ))
             }
-          </dl>
-        </div>
-        <div class="h-72 sm:h-96 md:h-[30rem] overflow-hidden">
-          <Image
-            src="~/assets/images/products/medqlab-mobile.png"
-            alt={t.medqlab.mobile.imageAlt}
-            width={635}
-            height={566}
-            layout="none"
-            class="w-full max-w-[635px] mx-auto h-auto"
-          />
-        </div>
+          </ul>
+        </product-cards>
       </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
-      <h2 class="font-heading font-bold text-primary text-3xl md:text-4xl leading-tight">{t.family.title}</h2>
-      <p class="mt-4 text-lg max-w-2xl">{t.family.text}</p>
-      <ul class="mt-10 border-t border-primary/20">
-        {
-          t.family.items.map((product) => (
-            <li class="grid md:grid-cols-12 gap-x-8 gap-y-3 md:items-center py-7 border-b border-primary/20">
-              <h3 class="md:col-span-3">
-                <Image
-                  src={`~/assets/images/products/${product.logo}.png`}
-                  alt={product.name}
-                  height={80}
-                  layout="none"
-                  class="h-10 w-auto"
-                />
-              </h3>
-              {product.text && <p class="md:col-span-6 leading-relaxed">{product.text}</p>}
-              <a
-                href={product.href ?? whatsappUrl(t.productMessage(product.name))}
-                {...external}
-                class:list={[
-                  'md:col-span-3 md:justify-self-end inline-flex items-center min-h-11 font-semibold text-link underline underline-offset-4 hover:no-underline',
-                  { 'md:col-start-10': !product.text },
-                ]}
-              >
-                {product.href
-                  ? `${t.ui.visit} ${new URL(product.href).hostname}`
-                  : `${t.ui.askProduct} ${product.name}`}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+    <!-- Clients -->
+    <section id="clients" class="impact">
+      <div class="wrap">
+        <section class="sec-head">
+          <p class="eyebrow">{h.impact.eyebrow}</p>
+          <h2 class="t-h2 sec-title wide">{h.impact.title}</h2>
+        </section>
+        <div class="impact-tabs">
+          <ClientTabs items={h.impact.stories} pauseLabel={h.pause} />
+        </div>
+        <section class="impact-more">
+          <a href={`${PAGES.medqlab}#clients`} class="arrow-link text-[16px]">{h.impact.more}</a>
+        </section>
+      </div>
     </section>
 
-    <section id="clients" class="scroll-mt-20 bg-tint py-20 md:py-28">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid lg:grid-cols-2 gap-x-16 gap-y-4 items-end">
-          <h2 class="font-heading font-bold text-primary text-3xl md:text-5xl leading-tight text-balance">
-            {t.clients.title}
-          </h2>
-          <p class="text-lg leading-relaxed">{t.clients.text}</p>
-        </div>
-        <Image
-          src="~/assets/images/products/client-map.png"
-          alt={t.clients.mapAlt}
-          width={1600}
-          height={726}
-          widths={[400, 768, 1200, 1600]}
-          sizes="(min-width: 1280px) 1232px, 100vw"
-          layout="none"
-          class="mt-10 w-full h-auto rounded-lg"
-        />
-        <ul
-          class="mt-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-px bg-primary/10 border border-primary/10 rounded-lg overflow-hidden"
-        >
+    <!-- About -->
+    <section id="about" class="about on-dark">
+      <div class="wrap">
+        <section class="about-inner">
+          <div class="about-more"><a href="#contact" class="arrow-link text-[16px]">{h.about.more}</a></div>
+          <div class="about-grid">
+            <div class="about-copy">
+              <p class="eyebrow">{h.about.eyebrow}</p>
+              <h2 class="about-title">{h.about.title}</h2>
+              <dl class="about-stats">
+                {
+                  h.about.stats.map((s) => (
+                    <div class="stat-row">
+                      <dt class="stat-num">{s.value}</dt>
+                      <dd class="stat-text">{s.text}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+            </div>
+            <ul class="about-cards">
+              {
+                h.about.cards.map((c, i) => (
+                  <li class:list={['about-card', i === 0 ? 'bg-card-blue' : 'bg-card-dark']}>
+                    <div class:list={['art about-art', c.art]} aria-hidden="true" />
+                    <div class="about-card-body">
+                      <p class="about-label">{c.label}</p>
+                      <p class="about-text">{c.text}</p>
+                      {c.extra && <p class="about-extra">{c.extra}</p>}
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="spot">
+      <div class="wrap">
+        <h2 class="spot-title">{h.services.title}</h2>
+        <ul class="spot-grid">
           {
-            CLIENTS.map(({ file, name }) => (
-              <li class="bg-white h-28 p-5 flex items-center justify-center">
-                <Image
-                  src={`~/assets/images/clients/${file}.png`}
-                  alt={name}
-                  layout="none"
-                  class="max-h-full max-w-full w-auto h-auto object-contain"
-                />
+            h.services.items.map((s) => (
+              <li>
+                <a href={whatsappUrl(t.productMessage(s.title))} {...external} class="spot-card">
+                  <span class:list={['art spot-art', s.art]} aria-hidden="true" />
+                  <span class="tag spot-tag">{h.services.tag}</span>
+                  <span class="spot-name">{s.title}</span>
+                  <span class="spot-text">{s.text}</span>
+                  <span class="arrow-link spot-link">{h.services.ask}</span>
+                </a>
               </li>
             ))
           }
@@ -261,123 +174,495 @@ const schema = {
       </div>
     </section>
 
-    <section
-      id="services"
-      class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28 grid lg:grid-cols-12 gap-12"
-    >
-      <div class="lg:col-span-5">
-        <div class="lg:sticky lg:top-28">
-          <h2 class="font-heading font-bold text-primary text-3xl md:text-4xl leading-tight">{t.services.title}</h2>
-          <p class="mt-5 text-lg leading-relaxed">{t.services.text}</p>
+    <!-- Contact and questions -->
+    <section id="contact" class="closing on-dark">
+      <div class="wrap closing-grid">
+        <div class="journey">
+          <p class="journey-title">{h.contact.title}</p>
+          <div class="journey-actions">
+            <a href={chat} {...external} class="b b-go b-lg">{h.contact.whatsapp}</a>
+            <a href={`mailto:${COMPANY.email}`} class="b b-line b-lg">{h.contact.email}</a>
+          </div>
+        </div>
+        <div id="faq" class="closing-faq">
+          <Faq title={h.faq.title} items={h.faq.items} dark expandLabel={h.faq.expand} collapseLabel={h.faq.collapse} />
         </div>
       </div>
-      <dl class="lg:col-span-7">
-        {
-          t.services.items.map((service) => (
-            <div class="py-5 first:pt-0 border-b border-primary/15 sm:grid sm:grid-cols-2 sm:gap-6">
-              <dt class="font-heading font-bold text-xl text-primary">{service.name}</dt>
-              <dd class="mt-1 sm:mt-0 leading-relaxed">{service.text}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </section>
-
-    <section id="about" class="scroll-mt-20 max-w-7xl mx-auto px-4 sm:px-6 pb-20 md:pb-28">
-      <div class="border-t border-primary/20 pt-14 grid lg:grid-cols-2 gap-x-16 gap-y-10">
-        <div>
-          <h2 class="font-heading font-bold text-primary text-3xl md:text-4xl leading-tight">{t.about.title}</h2>
-          {t.about.text.map((paragraph) => <p class="mt-5 text-lg leading-relaxed">{paragraph}</p>)}
-        </div>
-        <dl class="space-y-8">
-          {
-            t.about.values.map((value) => (
-              <div>
-                <dt class="font-semibold text-link">{value.name}</dt>
-                <dd class="mt-1 font-heading text-xl md:text-2xl leading-snug text-primary">{value.text}</dd>
-              </div>
-            ))
-          }
-        </dl>
-      </div>
-    </section>
-
-    <section id="contact" class="scroll-mt-20 relative overflow-hidden bg-tint py-20 md:py-24">
-      <div class="triangle absolute -left-32 top-0 h-full w-1/2 hidden lg:block" aria-hidden="true"></div>
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-x-16 gap-y-12">
-        <div>
-          <h2 class="font-heading font-bold text-primary text-4xl md:text-5xl leading-tight">{t.contact.title}</h2>
-          <p class="mt-5 text-lg max-w-md">{t.contact.text}</p>
-          <a href={chat} {...external} class="btn-contact mt-8">{t.ui.whatsapp}</a>
-        </div>
-        <dl class="space-y-6 text-lg">
-          <div>
-            <dt class="font-semibold text-primary">WhatsApp</dt>
-            <dd>
-              <a
-                href={chat}
-                {...external}
-                class="inline-flex items-center min-h-11 underline underline-offset-4 hover:no-underline"
-                >{COMPANY.whatsappDisplay}</a
-              >
-            </dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-primary">{t.contact.email}</dt>
-            <dd>
-              <a
-                href={`mailto:${COMPANY.email}`}
-                class="inline-flex items-center min-h-11 underline underline-offset-4 hover:no-underline"
-                >{COMPANY.email}</a
-              >
-            </dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-primary">{t.contact.address}</dt>
-            <dd class="mt-1">
-              <address class="not-italic leading-relaxed">
-                {COMPANY.address.map((line) => <span class="block">{line}</span>)}
-              </address>
-              <a
-                href={COMPANY.mapUrl}
-                {...external}
-                class="inline-flex items-center min-h-11 underline underline-offset-4 hover:no-underline"
-                >{t.contact.map}</a
-              >
-            </dd>
-          </div>
-          <div>
-            <dt class="font-semibold text-primary">{t.contact.hours}</dt>
-            <dd class="mt-1">{t.contact.hoursValue}</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-  </main>
-
-  <footer class="bg-primary text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <p>© {new Date().getFullYear()} {COMPANY.legalName}. {t.ui.rights}</p>
-      <ul class="flex gap-6">
-        <li>
-          <a href="https://medqlab.id/" {...external} class="inline-flex items-center min-h-11 hover:underline"
-            >medqlab.id</a
-          >
-        </li>
-        <li>
-          <a href="https://medqcare.id/" {...external} class="inline-flex items-center min-h-11 hover:underline"
-            >medqcare.id</a
-          >
-        </li>
-      </ul>
-    </div>
-  </footer>
-</Layout>
+  </section>
+</SitePage>
 
 <style>
-  /* The triangle comes from the Applimetis mark. */
-  .triangle {
-    background: color-mix(in srgb, var(--aw-color-brand-teal) 28%, transparent);
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  section[id] {
+    scroll-margin-top: 64px;
+  }
+
+  /* Hero */
+  .hero {
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-copy {
+    padding: 40px 0 32px;
+  }
+  .hero-accent {
+    color: var(--aw-color-brand-blue);
+  }
+  .hero-text {
+    margin-top: 16px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-top: 24px;
+  }
+  @media (width >= 48rem) {
+    .hero-text {
+      font-size: 24px;
+      line-height: 32px;
+    }
+  }
+  .hero-pic {
+    position: relative;
+    margin-inline: -5.6%;
+    background: var(--aw-color-bg-tint);
+    overflow: hidden;
+  }
+  @media (width >= 48rem) {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      min-height: 496px;
+    }
+    .hero-copy {
+      align-self: center;
+      padding: 8px 0;
+    }
+    .hero-copy :global(.home-h1) {
+      line-height: 1.1;
+    }
+    .hero-actions {
+      gap: 16px;
+    }
+    .hero-pic {
+      height: 100%;
+      /* Reaches the right edge of the window: cancels the gutter that .wrap leaves */
+      margin: 0 calc((100vw - min(90vw, 1136px)) / -2) 0 0;
+    }
+  }
+  @media (width >= 64rem) {
+    .hero-grid {
+      grid-template-columns: 624px 1fr;
+      gap: 64px;
+      min-height: 640px;
+    }
+    .hero-actions {
+      margin-top: 32px;
+    }
+  }
+
+  @media (width >= 80rem) {
+    .hero-pic {
+      margin-right: calc((100vw - min(100vw - 128px, 1312px)) / -2);
+    }
+  }
+
+  /* Section heads */
+  .sec-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+  .sec-title {
+    max-width: 560px;
+  }
+  .sec-title.wide {
+    max-width: 900px;
+  }
+
+  /* Products */
+  .platform {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+    padding: 64px 0;
+  }
+  @media (width >= 48rem) {
+    .platform {
+      padding: 80px 0;
+    }
+  }
+  .closer {
+    margin-top: 64px;
+  }
+  product-cards {
+    display: block;
+    margin-top: 24px;
+  }
+  .products {
+    display: grid;
+    gap: 12px;
+  }
+  .prod-card {
+    position: relative;
+    display: flex;
+    gap: 24px;
+    height: 100%;
+    padding: 24px;
+    background: rgb(237 242 248 / 6%);
+    color: #fff;
+    transition: background-color 0.2s;
+  }
+  .prod-card:hover {
+    background: rgb(237 242 248 / 11%);
+  }
+  .prod-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .prod-name {
+    padding-right: 32px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+  }
+  .prod-text {
+    font-size: 15px;
+    line-height: 22px;
+    color: rgb(255 255 255 / 72%);
+  }
+  .prod-arrow {
+    position: absolute;
+    top: 30px;
+    right: 24px;
+    color: rgb(255 255 255 / 72%);
+    transition: transform 0.2s;
+  }
+  .prod-card:hover .prod-arrow {
+    transform: translateX(4px);
+  }
+  @media (width >= 48rem) {
+    .products {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .products {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Clients */
+  .impact {
+    background: var(--aw-color-bg-soft);
+    padding: 64px 0;
+  }
+  .impact-tabs {
+    margin-top: 48px;
+  }
+  .impact-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  @media (width >= 48rem) {
+    .impact {
+      padding: 80px 0;
+    }
+    .impact-tabs {
+      margin-top: 64px;
+    }
+  }
+
+  /* About */
+  .about {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+    padding: 96px 0;
+  }
+  .about-more {
+    display: flex;
+    justify-content: flex-end;
+    order: 2;
+  }
+  .about-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    margin-top: 20px;
+  }
+  .about-title {
+    margin-top: 24px;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 400;
+  }
+  @media (width >= 40rem) {
+    .about-title {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+  .about-stats {
+    margin-top: 48px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--aw-color-line-on-dark);
+  }
+  .stat-row:first-child {
+    border-top: 0;
+  }
+  .stat-num {
+    font-size: 40px;
+    line-height: 48px;
+    color: var(--aw-color-brand-sky);
+  }
+  .stat-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: rgb(255 255 255 / 80%);
+  }
+  .about-cards {
+    display: grid;
+    gap: 33px;
+  }
+  @media (width >= 40rem) {
+    .about-cards {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .about-card {
+    display: flex;
+    flex-direction: column;
+  }
+  .about-art {
+    height: 214px;
+  }
+  .about-card-body {
+    padding: 32px 40px 40px;
+  }
+  .about-label {
+    font-family: var(--aw-font-mono), monospace;
+    font-size: 24px;
+    line-height: 32px;
+    text-transform: uppercase;
+    color: var(--aw-color-brand-sky);
+  }
+  .about-text {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .about-extra {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: rgb(255 255 255 / 80%);
+  }
+  @media (width >= 64rem) {
+    .about-grid {
+      flex-direction: row;
+      gap: 72px;
+      margin-top: 20px;
+    }
+    .about-copy {
+      width: 387px;
+      flex-shrink: 0;
+    }
+    .about-cards {
+      flex: 1;
+    }
+    .about-card {
+      min-height: 500px;
+    }
+    .stat-row {
+      padding: 0;
+      height: 48px;
+      margin-top: 33px;
+      border-top: 0;
+      position: relative;
+    }
+    .stat-row:first-child {
+      margin-top: 0;
+    }
+    .stat-row + .stat-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -17px;
+      height: 1px;
+      background: var(--aw-color-line-on-dark);
+    }
+    .about-stats {
+      margin-top: 82px;
+    }
+  }
+
+  /* Services */
+  .spot {
+    padding: 96px 0 64px;
+  }
+  @media (width >= 48rem) {
+    .spot {
+      padding: 96px 0 80px;
+    }
+  }
+  .spot-title {
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 500;
+    text-align: center;
+    color: var(--aw-color-primary);
+    padding-bottom: 48px;
+  }
+  .spot-grid {
+    display: grid;
+    gap: 48px 32px;
+  }
+  @media (width >= 40rem) {
+    .spot-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .spot-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .spot-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .spot-art {
+    display: block;
+    aspect-ratio: 304 / 159;
+  }
+  .spot-tag {
+    margin-top: 16px;
+  }
+  .spot-name {
+    margin-top: 8px;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 500;
+    color: var(--aw-color-primary);
+  }
+  .spot-text {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-muted);
+  }
+  .spot-link {
+    margin-top: 16px;
+  }
+  .spot-card:hover .spot-name {
+    color: var(--aw-color-link);
+  }
+
+  /* Contact and questions */
+  .closing {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+    padding: 96px 0;
+  }
+  .closing-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+  .journey {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 32px;
+    background: var(--aw-color-bg-card-dark);
+    text-align: center;
+  }
+  .journey-title {
+    font-size: 40px;
+    line-height: 48px;
+    font-weight: 500;
+    max-width: 420px;
+    color: #fff;
+  }
+  .journey-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 30px;
+  }
+  @media (width >= 40rem) {
+    .journey {
+      padding: 56px 60px;
+    }
+    .journey-title {
+      font-size: 64px;
+      line-height: 72px;
+    }
+  }
+  @media (width >= 64rem) {
+    .closing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .journey {
+      height: 450px;
+    }
   }
 </style>
+
+<script>
+  // Plays each product icon once as it scrolls into view, and again on hover or keyboard focus.
+  class ProductCards extends HTMLElement {
+    observer?: IntersectionObserver;
+
+    connectedCallback() {
+      const play = (card: Element) => {
+        card.classList.remove('play');
+        void (card as HTMLElement).offsetWidth;
+        card.classList.add('play');
+      };
+      this.observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            play(entry.target);
+            this.observer?.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.6 }
+      );
+      this.querySelectorAll('[data-card]').forEach((card) => {
+        this.observer?.observe(card);
+        card.addEventListener('mouseenter', () => play(card));
+        card.addEventListener('focus', () => play(card));
+      });
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+    }
+  }
+  if (!customElements.get('product-cards')) customElements.define('product-cards', ProductCards);
+</script>

@@ -1,52 +1,48 @@
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-red-hat-*`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+// Fonts are self-hosted from @fontsource (imported in Layout.astro).
+// To switch typefaces, change those imports and repoint `--aw-font-*` below.
+//
+// Colours are the MedQAps palette. The layout follows a large data-platform
+// site: deep navy bands, navy cards, a pale blue tint for light sections and
+// green for the one action that starts a conversation.
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: var(--font-red-hat-text);
-    --aw-font-serif: var(--font-red-hat-text);
-    --aw-font-heading: var(--font-red-hat-display);
+    --aw-font-sans: 'DM Sans';
+    --aw-font-serif: 'DM Sans';
+    --aw-font-heading: 'DM Sans';
+    --aw-font-mono: 'DM Mono';
 
     --aw-color-primary: rgb(18 39 109);
     --aw-color-secondary: rgb(11 25 74);
-    --aw-color-accent: rgb(52 116 38);
+    /* Exact logo colours: large text and artwork only, too light for small text */
+    --aw-color-brand-blue: rgb(2 132 199);
+    --aw-color-brand-green: rgb(13 155 109);
 
-    --aw-color-link: rgb(10 107 125);
-    --aw-color-brand-teal: rgb(127 209 222);
-    --aw-color-bg-tint: rgb(232 245 247);
+    /* Deeper shades of the same hues, readable for buttons and links */
+    --aw-color-accent: rgb(10 122 86);
+    --aw-color-accent-hover: rgb(8 98 69);
+
+    --aw-color-link: rgb(3 105 161);
+    --aw-color-brand-sky: rgb(125 205 245);
+    --aw-color-bg-tint: rgb(230 243 251);
+    --aw-color-bg-soft: rgb(245 250 253);
+    --aw-color-bg-deep: rgb(11 25 74);
+    --aw-color-bg-card-dark: rgb(18 39 109);
+    --aw-color-bg-card-blue: rgb(8 78 130);
+    --aw-color-text-on-dark-muted: rgb(170 184 220);
+    --aw-color-line-on-dark: rgb(255 255 255 / 16%);
 
     --aw-color-text-heading: rgb(18 39 109);
-    --aw-color-text-default: rgb(38 46 70);
+    --aw-color-text-default: rgb(18 39 109);
     --aw-color-text-muted: rgb(70 80 105);
     --aw-color-bg-page: rgb(255 255 255);
 
     --aw-color-bg-page-dark: rgb(8 9 10);
 
     ::selection {
-      background-color: rgb(127 209 222);
-    }
-  }
-
-  .dark {
-    --aw-font-sans: var(--font-red-hat-text);
-    --aw-font-serif: var(--font-red-hat-text);
-    --aw-font-heading: var(--font-red-hat-display);
-
-    --aw-color-primary: rgb(18 39 109);
-    --aw-color-secondary: rgb(11 25 74);
-    --aw-color-accent: rgb(52 116 38);
-
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
-
-    ::selection {
-      background-color: black;
-      color: snow;
+      background-color: rgb(125 205 245);
     }
   }
 </style>

@@ -1,6 +1,6 @@
-# Applimetis website
+# MedQAps website
 
-The company site for PT. Applimetis Parama Solusi, covering MedQLab and the rest of the MedQ product family. It is a static site in English and Indonesian, built with Astro and Tailwind CSS.
+The company site for PT. MedQAps Global Teknologi, covering MedQLab and the rest of the MedQ product family. It is a static site in English and Indonesian, built with Astro and Tailwind CSS.
 
 ## Run it locally
 
@@ -12,6 +12,8 @@ npm run dev
 ```
 
 Then open http://localhost:4321 for English, or http://localhost:4321/id for Indonesian.
+
+Pages: `/` (English), `/id` (Indonesian), `/developers`, `/hospital-leaders`, `/product/startups` (custom software) and `/product/medqlab`. Addresses come from the file names in `src/pages/`; if you rename one, update the list in `src/site/nav.ts` too.
 
 ## Build it
 

@@ -1,0 +1,168 @@
+---
+import Image from '~/components/common/Image.astro';
+import { CLIENTS } from '~/site/content';
+
+export interface Props {
+  label: string;
+  dark?: boolean;
+  pauseLabel?: string;
+  /** Render the strip as its own section (true) or a plain block inside another section. */
+  asSection?: boolean;
+}
+
+const { label, dark = true, pauseLabel = 'Pause', asSection = true } = Astro.props;
+const Tag = asSection ? 'section' : 'div';
+// Two copies so the strip loops without a gap.
+const loop = [...CLIENTS, ...CLIENTS];
+---
+
+<logo-marquee>
+  <Tag class:list={['strip', dark ? 'strip-dark' : 'strip-light']} aria-label={label}>
+    <p class="strip-label">{label}</p>
+    <div class="marquee" data-marquee>
+      <ul class="marquee-track">
+        {
+          loop.map(({ file, name }, i) => (
+            <li class="chip" aria-hidden={i >= CLIENTS.length ? 'true' : undefined}>
+              <Image
+                src={`~/assets/images/${dark ? 'clients-white' : 'clients'}/${file}.png`}
+                alt={i >= CLIENTS.length ? '' : name}
+                height={96}
+                layout="none"
+                class="chip-img"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <button type="button" class="strip-pause" data-pause aria-label={pauseLabel} aria-pressed="false">
+      <svg viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"
+        ><circle cx="11" cy="11" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path
+          d="M8.5 7v8M13.5 7v8"
+          stroke="currentColor"
+          stroke-width="1.5"></path></svg
+      >
+    </button>
+  </Tag>
+</logo-marquee>
+
+<style>
+  logo-marquee {
+    display: block;
+  }
+  .strip {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 0 24px;
+    overflow: hidden;
+  }
+  .strip-dark {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+  }
+  .strip-light {
+    background: #fff;
+    color: var(--aw-color-primary);
+  }
+  .strip-label {
+    font-family: var(--aw-font-mono), monospace;
+    font-size: 16px;
+    line-height: 24px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0 32px 8px;
+  }
+  .marquee {
+    width: 100%;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .chip {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 128px;
+    height: 48px;
+    margin-right: 24px;
+    padding: 6px 12px;
+    background: #fff;
+    border-radius: 4px;
+  }
+  /* On navy the logos are plain white, with no plate behind them */
+  .strip-dark .chip {
+    padding: 0;
+    background: none;
+  }
+  .strip-dark .chip :global(.chip-img) {
+    max-height: 44px;
+  }
+  /* Inside another section the strip can sit on a tint, so the chips keep an outline there */
+  div.strip-light .chip {
+    border: 1px solid rgb(18 39 109 / 10%);
+  }
+  .chip :global(.chip-img) {
+    max-width: 100%;
+    max-height: 36px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .strip-pause {
+    position: absolute;
+    right: 16px;
+    bottom: 36px;
+    color: rgb(255 255 255 / 70%);
+    background: inherit;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .strip-light .strip-pause {
+    color: var(--aw-color-text-muted);
+  }
+  @media (width >= 48rem) {
+    .strip {
+      flex-direction: row;
+      padding: 48px 0 32px;
+    }
+    .strip-label {
+      flex-shrink: 0;
+      width: 228px;
+      max-width: 228px;
+      padding: 0 32px;
+      text-align: left;
+    }
+    .strip-pause {
+      position: static;
+      flex-shrink: 0;
+      margin: 0 16px;
+    }
+  }
+  @media (width >= 64rem) {
+    .strip-label {
+      width: 256px;
+      max-width: 256px;
+      padding: 0 40px;
+    }
+    .chip {
+      width: 160px;
+      margin-right: 48px;
+    }
+  }
+</style>
+
+<script>
+  class LogoMarquee extends HTMLElement {
+    connectedCallback() {
+      const btn = this.querySelector<HTMLButtonElement>('[data-pause]');
+      const marquee = this.querySelector<HTMLElement>('[data-marquee]');
+      btn?.addEventListener('click', () => {
+        const paused = marquee?.toggleAttribute('data-paused');
+        btn.setAttribute('aria-pressed', String(Boolean(paused)));
+      });
+    }
+  }
+  if (!customElements.get('logo-marquee')) customElements.define('logo-marquee', LogoMarquee);
+</script>

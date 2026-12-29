@@ -1,8 +1,8 @@
 export type Lang = 'en' | 'id';
 
 export const COMPANY = {
-  legalName: 'PT. Applimetis Parama Solusi',
-  name: 'Applimetis Parama Solusi',
+  legalName: 'PT. MedQAps Global Teknologi',
+  name: 'MedQAps',
   email: 'contact@medqlab.id',
   whatsappDisplay: '+62 811 2034 124',
   whatsappNumber: '628112034124',
@@ -99,9 +99,9 @@ export interface SiteContent {
 const en: SiteContent = {
   path: '/',
   meta: {
-    title: 'Applimetis: laboratory, hospital and custom software in Indonesia',
+    title: 'MedQAps: laboratory, hospital and custom software in Indonesia',
     description:
-      'Applimetis Parama Solusi makes MedQLab and the MedQ product family for laboratories and hospitals, and builds custom web and mobile software.',
+      'MedQAps makes MedQLab and the MedQ product family for laboratories and hospitals, and builds custom web and mobile software.',
   },
   ui: {
     skip: 'Skip to content',
@@ -113,8 +113,8 @@ const en: SiteContent = {
     switchTo: 'Baca dalam Bahasa Indonesia',
     rights: 'All rights reserved.',
   },
-  whatsappMessage: 'Hello Applimetis, I would like to know more about your products and services.',
-  productMessage: (product) => `Hello Applimetis, I would like to know more about ${product}.`,
+  whatsappMessage: 'Hello MedQAps, I would like to know more about your products and services.',
+  productMessage: (product) => `Hello MedQAps, I would like to know more about ${product}.`,
   nav: [
     { text: 'Products', href: '#products' },
     { text: 'Clients', href: '#clients' },
@@ -124,7 +124,7 @@ const en: SiteContent = {
   ],
   hero: {
     title: 'We build software for Indonesia’s laboratories, hospitals and businesses.',
-    text: 'Applimetis is the software company behind MedQLab and the MedQ product family. We also take on custom web, mobile and integration projects.',
+    text: 'MedQAps is the software company behind MedQLab and the MedQ product family. We also take on custom web, mobile and integration projects.',
     products: 'See our products',
     imageAlt: 'MedQLab showing patient test results on a laptop and a phone',
   },
@@ -240,7 +240,7 @@ const en: SiteContent = {
     ],
   },
   about: {
-    title: 'About Applimetis',
+    title: 'About MedQAps',
     text: [
       'We are a growing software company specialising in custom development and application integration, from web platforms to mobile apps.',
       'Our customers include overseas companies, Indonesian private companies and government-owned organisations.',
@@ -268,9 +268,9 @@ const en: SiteContent = {
 const id: SiteContent = {
   path: '/id',
   meta: {
-    title: 'Applimetis: software laboratorium, rumah sakit, dan bisnis',
+    title: 'MedQAps: software laboratorium, rumah sakit, dan bisnis',
     description:
-      'Applimetis Parama Solusi mengembangkan MedQLab dan keluarga produk MedQ untuk laboratorium dan rumah sakit, serta aplikasi web dan mobile khusus.',
+      'MedQAps mengembangkan MedQLab dan keluarga produk MedQ untuk laboratorium dan rumah sakit, serta aplikasi web dan mobile khusus.',
   },
   ui: {
     skip: 'Langsung ke konten',
@@ -282,8 +282,8 @@ const id: SiteContent = {
     switchTo: 'Read in English',
     rights: 'Hak cipta dilindungi.',
   },
-  whatsappMessage: 'Halo Applimetis, saya ingin mengetahui lebih lanjut tentang produk dan layanan Anda.',
-  productMessage: (product) => `Halo Applimetis, saya ingin mengetahui lebih lanjut tentang ${product}.`,
+  whatsappMessage: 'Halo MedQAps, saya ingin mengetahui lebih lanjut tentang produk dan layanan Anda.',
+  productMessage: (product) => `Halo MedQAps, saya ingin mengetahui lebih lanjut tentang ${product}.`,
   nav: [
     { text: 'Produk', href: '#products' },
     { text: 'Klien', href: '#clients' },
@@ -293,7 +293,7 @@ const id: SiteContent = {
   ],
   hero: {
     title: 'Kami membuat software untuk laboratorium, rumah sakit, dan bisnis di Indonesia.',
-    text: 'Applimetis adalah perusahaan software di balik MedQLab dan keluarga produk MedQ. Kami juga mengerjakan proyek web, mobile, dan integrasi sesuai kebutuhan Anda.',
+    text: 'MedQAps adalah perusahaan software di balik MedQLab dan keluarga produk MedQ. Kami juga mengerjakan proyek web, mobile, dan integrasi sesuai kebutuhan Anda.',
     products: 'Lihat produk kami',
     imageAlt: 'MedQLab menampilkan hasil pemeriksaan pasien di laptop dan ponsel',
   },
@@ -406,7 +406,7 @@ const id: SiteContent = {
     ],
   },
   about: {
-    title: 'Tentang Applimetis',
+    title: 'Tentang MedQAps',
     text: [
       'Kami adalah perusahaan software yang terus berkembang, dengan spesialisasi pengembangan khusus dan integrasi aplikasi, dari platform web hingga aplikasi mobile.',
       'Pelanggan kami mencakup perusahaan luar negeri, perusahaan swasta Indonesia, dan badan milik pemerintah.',

@@ -1,7 +1,13 @@
 ---
 import '~/assets/styles/tailwind.css';
 
-import { Font } from 'astro:assets';
+// Self-hosted DM Sans (text) and DM Mono (labels), latin subset only.
+import '@fontsource/dm-sans/latin-400.css';
+import '@fontsource/dm-sans/latin-500.css';
+import '@fontsource/dm-sans/latin-600.css';
+import '@fontsource/dm-sans/latin-700.css';
+import '@fontsource/dm-mono/latin-400.css';
+import '@fontsource/dm-mono/latin-500.css';
 
 import { I18N } from 'astrowind:config';
 
@@ -29,12 +35,10 @@ const { metadata = {}, lang = language } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang} dir={textDirection} class="2xl:text-[20px]">
+<html lang={lang} dir={textDirection}>
   <head>
     <CommonMeta />
     <Favicons />
-    <Font cssVariable="--font-red-hat-display" preload />
-    <Font cssVariable="--font-red-hat-text" preload />
     <CustomStyles />
     <ApplyColorMode />
     <Metadata {...metadata} />

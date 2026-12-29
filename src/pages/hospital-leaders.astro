@@ -1,0 +1,565 @@
+---
+// Page for hospital and laboratory leaders. It keeps the address of the executives page whose layout it follows.
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import SitePage from '~/layouts/SitePage.astro';
+import InPageNav from '~/components/site/InPageNav.astro';
+import SecHead from '~/components/site/SecHead.astro';
+import ClientTabs from '~/components/site/ClientTabs.astro';
+import ArtCard from '~/components/site/ArtCard.astro';
+import Faq from '~/components/site/Faq.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { getHome } from '~/site/home';
+import { PAGES, demoUrl } from '~/site/nav';
+
+const t = CONTENT.en;
+const m = t.medqlab;
+const home = getHome('en');
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const demo = demoUrl('en');
+
+const values = [
+  { icon: 'tabler:device-mobile', text: 'Results reach doctors on their phones' },
+  { icon: 'tabler:chart-dots', text: 'Quality control checked before release' },
+  { icon: 'tabler:world-upload', text: 'Reporting to SATUSEHAT built in' },
+];
+
+const featured = [
+  { tag: 'Module', title: m.groups[2].items[0].name, text: m.groups[2].items[0].text, art: 'art' },
+  { tag: 'Module', title: m.groups[1].items[1].name, text: m.groups[1].items[1].text, art: 'art-blue' },
+  { tag: 'Module', title: m.groups[2].items[2].name, text: m.groups[2].items[2].text, art: 'art-green' },
+];
+
+const spotlight = t.family.items.slice(0, 4).map((p, i) => ({
+  tag: 'MedQ family',
+  title: p.name,
+  text: p.text ?? `Ask us about ${p.name}.`,
+  href: p.href ?? whatsappUrl(t.productMessage(p.name)),
+  art: ['art-light', 'art', 'art-blue', 'art-green'][i],
+}));
+
+const faq = [
+  { q: 'What does MedQLab change for our laboratory?', a: m.text },
+  { q: 'Which hospitals already use MedQLab?', a: t.clients.text },
+  { q: 'Can doctors see results without coming to the lab?', a: m.mobile.text },
+  { q: 'How does MedQLab handle quality control?', a: m.groups[0].items[1].text },
+  { q: 'Does MedQLab report to the Ministry of Health?', a: m.groups[2].items[1].text },
+  { q: 'Who can see what in the system?', a: m.groups[2].items[2].text },
+  {
+    q: 'How do we get started?',
+    a: `${t.contact.text} Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}.`,
+  },
+];
+---
+
+<SitePage
+  title="For hospital leaders: MedQLab for your laboratory | MedQAps"
+  description="How hospital and laboratory leaders use MedQLab: one system from order to approved result, quality control, billing and reporting to SATUSEHAT."
+>
+  <section class="ex-hero on-dark">
+    <section class="wrap ex-hero-grid">
+      <div class="ex-hero-copy">
+        <h1 class="t-display">Run your hospital laboratory on one system</h1>
+        <p class="ex-lead">Learn how hospital leaders use MedQLab to turn laboratory work into trusted, timely results.</p>
+        <div class="ex-actions">
+          <a href={demo} {...ext} class="b b-go">Talk to our team</a>
+          <a href="#clients" class="b ex-b-white">See who uses MedQLab</a>
+        </div>
+      </div>
+      <div class="ex-hero-pic">
+        <div class="art ex-hero-art" aria-hidden="true"></div>
+        <Image
+          src="~/assets/images/products/medqlab-laptop-phone.png"
+          alt={t.hero.imageAlt}
+          width={1600}
+          height={1131}
+          widths={[640, 1100]}
+          sizes="(min-width: 1024px) 600px, 100vw"
+          layout="none"
+          class="ex-hero-img"
+        />
+      </div>
+    </section>
+  </section>
+
+  <InPageNav
+    dark
+    links={[
+      { text: 'Business Impact', href: '#impact' },
+      { text: 'Featured Modules', href: '#featured' },
+      { text: 'Client Stories', href: '#clients' },
+      { text: 'Brochure', href: '#brochure' },
+      { text: 'Spotlight', href: '#spotlight' },
+      { text: 'FAQ', href: '#faq' },
+    ]}
+  />
+
+  <section id="impact" class="ex-sec ex-mid on-dark">
+    <div class="wrap">
+      <section><h2 class="ex-big">Your lab, your records, your control: software that serves the whole hospital</h2></section>
+      <ul class="ex-values">
+        {
+          values.map((v) => (
+            <li class="ex-value">
+              <span class="ex-value-icon">
+                <Icon name={v.icon} class="w-6 h-6" />
+              </span>
+              <span>{v.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="featured" class="ex-sec-b ex-mid on-dark">
+    <div class="wrap">
+      <SecHead eyebrow="Featured modules" title="What leaders ask MedQLab to do" />
+      <ul class="ex-three">
+        {
+          featured.map((f) => (
+            <li>
+              <ArtCard
+                art={f.art}
+                tag={f.tag}
+                title={f.title}
+                text={f.text}
+                link="See the modules"
+                href={`${PAGES.medqlab}#modules`}
+                frame="white"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="clients" class="ex-sec ex-deep on-dark">
+    <div class="wrap">
+      <SecHead eyebrow="Client stories" title="Learn how hospitals and labs are putting MedQLab to work" />
+      <div class="mt-16 ex-tabs">
+        <ClientTabs items={home.impact.stories.slice(0, 4)} id="exec-stories" />
+      </div>
+      <div class="flex justify-center mt-12">
+        <a href={`${PAGES.medqlab}#clients`} class="b b-go">See all our clients</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="brochure" class="ex-sec-80 ex-mid on-dark">
+    <div class="wrap ex-insight">
+      <div class="art ex-insight-art" aria-hidden="true">
+        <p class="ex-insight-label">
+          <Image
+            src="~/assets/images/products/medqlab.png"
+            alt="MedQLab"
+            width={1280}
+            height={278}
+            widths={[400]}
+            sizes="200px"
+            layout="none"
+            class="ex-insight-logo"
+          />
+          The MedQLab Brochure
+        </p>
+      </div>
+      <div class="ex-insight-copy">
+        <h2 class="ex-insight-title">Everything your laboratory team needs to know</h2>
+        <p>The brochure covers every MedQLab module, the mobile apps and how instruments connect.</p>
+        <a href={COMPANY.brochureUrl} {...ext} class="b b-go">Open the brochure</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ex-dots ex-mid" aria-hidden="true">
+    <div class="wrap ex-dots-row">
+      {Array.from({ length: 12 }).map(() => <span />)}
+    </div>
+  </section>
+
+  <section id="spotlight" class="ex-sec-b ex-mid on-dark">
+    <div class="wrap">
+      <section><h2 class="t-h2 text-center">In the spotlight</h2></section>
+      <ul class="ex-four">
+        {
+          spotlight.map((s) => (
+            <li>
+              <ArtCard
+                art={s.art}
+                tag={s.tag}
+                title={s.title}
+                text={s.text}
+                link="Read more"
+                href={s.href}
+                external
+                frame="white"
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="ex-sec-80 ex-deep on-dark">
+    <section class="wrap ex-contact">
+      <div>
+        <h2 class="t-h2">Contact the MedQAps team</h2>
+        <p class="mt-6 text-white/85 max-w-[520px]">{t.contact.text}</p>
+      </div>
+      <dl class="ex-contact-list">
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a href={demo} {...ext}>{COMPANY.whatsappDisplay}</a></dd>
+        </div>
+        <div>
+          <dt>{t.contact.email}</dt>
+          <dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd>
+        </div>
+        <div>
+          <dt>{t.contact.hours}</dt>
+          <dd>{t.contact.hoursValue}</dd>
+        </div>
+      </dl>
+    </section>
+  </section>
+
+  <section class="ex-dots ex-deep" aria-hidden="true">
+    <div class="wrap ex-dots-row">
+      {Array.from({ length: 12 }).map(() => <span />)}
+    </div>
+  </section>
+
+  <section id="faq" class="ex-sec-80 ex-deep on-dark">
+    <div class="wrap">
+      <Faq
+        title="Questions hospital leaders ask us most"
+        items={faq}
+        dark
+        size="medium"
+        openFirst
+        headingClass="ex-faq-title"
+      />
+    </div>
+  </section>
+</SitePage>
+
+<style>
+  .ex-hero {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+    padding: 24px 0;
+  }
+  .ex-hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .ex-hero-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: center;
+  }
+  .ex-lead {
+    font-size: 20px;
+    line-height: 28px;
+    color: rgb(255 255 255 / 85%);
+    max-width: 560px;
+  }
+  @media (width >= 64rem) {
+    .ex-mid :global(.t-h2),
+    .ex-deep :global(.t-h2),
+    .ex-mid .ex-big {
+      font-size: 48px;
+      line-height: 56px;
+    }
+  }
+  .ex-insight-copy,
+  .ex-contact :global(p) {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  @media (width < 40rem) {
+    .ex-mid .ex-big,
+    .ex-mid :global(.t-h2),
+    .ex-deep :global(.t-h2) {
+      font-size: 32px;
+      line-height: 40px;
+    }
+  }
+  .ex-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .ex-b-white {
+    background: #fff;
+    color: var(--aw-color-primary);
+  }
+  .ex-b-white:hover {
+    background: var(--aw-color-bg-tint);
+  }
+  .ex-hero-pic {
+    position: relative;
+    height: 280px;
+  }
+  .ex-hero-art {
+    position: absolute;
+    inset: 0;
+  }
+  .ex-hero-pic :global(.ex-hero-img) {
+    position: absolute;
+    left: 8%;
+    bottom: 6%;
+    width: 84%;
+    height: auto;
+  }
+  @media (width >= 48rem) {
+    .ex-hero {
+      padding: 32px 0;
+    }
+    .ex-hero-grid {
+      flex-direction: row;
+      min-height: 347px;
+    }
+    .ex-hero-copy {
+      flex: 1;
+    }
+    .ex-hero-pic {
+      width: 46%;
+      height: auto;
+    }
+  }
+
+  .ex-mid {
+    background: var(--aw-color-bg-card-dark);
+    color: #fff;
+  }
+  .ex-deep {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+  }
+  .ex-sec {
+    padding: 96px 0;
+  }
+  .ex-sec-80 {
+    padding: 64px 0;
+  }
+  .ex-sec-b {
+    padding: 40px 0 96px;
+  }
+  @media (width >= 48rem) {
+    .ex-sec {
+      padding: 96px 0;
+    }
+    .ex-sec-80 {
+      padding: 80px 0;
+    }
+    .ex-sec-b {
+      padding: 48px 0 96px;
+    }
+    #impact {
+      padding: 80px 0;
+    }
+  }
+  #impact {
+    padding: 64px 0;
+  }
+  @media (width >= 48rem) {
+    #impact {
+      padding: 80px 0;
+    }
+  }
+  @media (width >= 64rem) {
+    :global(.faq.faq-medium .faq-title.ex-faq-title) {
+      font-size: 48px;
+      line-height: 56px;
+    }
+  }
+  .ex-big {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 400;
+  }
+  @media (width >= 40rem) {
+    .ex-big {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+  .ex-values {
+    display: grid;
+    gap: 16px;
+    margin-top: 64px;
+  }
+  @media (width >= 48rem) {
+    .ex-values {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+  .ex-value {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 112px;
+    padding: 24px;
+    background: rgb(255 255 255 / 6%);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .ex-value-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgb(255 255 255 / 8%);
+    color: var(--aw-color-brand-sky);
+  }
+  .ex-three {
+    display: grid;
+    gap: 24px;
+    margin-top: 56px;
+  }
+  @media (width >= 40rem) {
+    .ex-three {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .ex-three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .ex-tabs :global(.ct-tab:not([aria-selected='true'])),
+  .ex-tabs :global(.ct-pause) {
+    background: var(--aw-color-bg-tint);
+  }
+
+  .ex-insight {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .ex-insight-art {
+    display: flex;
+    align-items: center;
+    padding: 32px;
+    min-height: 240px;
+  }
+  .ex-insight-label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: 700;
+    max-width: 260px;
+  }
+  .ex-insight-label :global(.ex-insight-logo) {
+    width: 180px;
+    height: auto;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 4px;
+  }
+  .ex-insight-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .ex-insight-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+  @media (width >= 48rem) {
+    .ex-insight {
+      flex-direction: row;
+      gap: 64px;
+    }
+    .ex-insight-art {
+      width: 50%;
+      min-height: 343px;
+      padding: 48px;
+    }
+    .ex-insight-copy {
+      flex: 1;
+    }
+  }
+
+  .ex-dots {
+    padding: 40px 0;
+  }
+  @media (width >= 48rem) {
+    .ex-dots {
+      padding: 48px 0;
+    }
+  }
+  .ex-dots-row {
+    display: flex;
+    justify-content: space-between;
+  }
+  .ex-dots-row span {
+    width: 6px;
+    height: 6px;
+    background: var(--aw-color-brand-sky);
+    border-radius: 24%;
+  }
+
+  .ex-four {
+    display: grid;
+    gap: 32px;
+    margin-top: 56px;
+  }
+  @media (width >= 40rem) {
+    .ex-four {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .ex-four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .ex-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .ex-contact-list {
+    display: grid;
+    gap: 20px;
+  }
+  .ex-contact-list dt {
+    font-size: 14px;
+    color: var(--aw-color-brand-sky);
+  }
+  .ex-contact-list dd {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .ex-contact-list a:hover {
+    text-decoration: underline;
+  }
+  @media (width >= 64rem) {
+    .ex-contact {
+      min-height: 256px;
+    }
+    .ex-contact-list {
+      width: 520px;
+    }
+  }
+</style>
