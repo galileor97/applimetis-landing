@@ -34,7 +34,7 @@ const faq = [
   },
   { q: 'Which modules does MedQLab include?', a: modules.map((x) => x.name).join(', ') + '.' },
   { q: 'Can doctors and patients see results on their phones?', a: `${m.mobile.text} ${m.mobile.roles.map((r) => `${r.name}: ${r.text}`).join(' ')}` },
-  { q: 'How does MedQLab connect to lab instruments?', a: t.family.items[1].text ?? '' },
+  { q: 'How does MedQLab connect to lab instruments?', a: t.family.items[0].text ?? '' },
   { q: 'Does MedQLab send results to SATUSEHAT?', a: m.groups[2].items[1].text },
   {
     q: 'How do I get a MedQLab presentation?',
@@ -149,7 +149,7 @@ const faq = [
       </div>
       <div class="lh-copy">
         <h3 class="lh-h3">Connected to instruments and SATUSEHAT</h3>
-        <p>{t.family.items[1].text}</p>
+        <p>{t.family.items[0].text}</p>
         <p>{m.groups[2].items[1].text}</p>
       </div>
     </div>
@@ -220,12 +220,11 @@ const faq = [
           </ul>
         </div>
         <div>
-          <h3 class="lh-rel-title">MedQ family</h3>
+          <h3 class="lh-rel-title">More MedQ products</h3>
           <ul>
-            <li><a href="https://medqcare.id/" {...ext} class="arrow-link">MedQCare for primary care</a></li>
             <li><a href={PAGES.developers} class="arrow-link">MedQLink for instrument data</a></li>
             <li>
-              <a href={whatsappUrl(t.productMessage('MedQC'))} {...ext} class="arrow-link">MedQC quality control</a>
+              <a href={whatsappUrl(t.productMessage('MedQBlood'))} {...ext} class="arrow-link">MedQBlood for blood banks</a>
             </li>
           </ul>
         </div>

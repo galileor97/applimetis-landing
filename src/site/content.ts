@@ -200,26 +200,18 @@ const en: SiteContent = {
   },
   family: {
     title: 'The rest of the MedQ family',
-    text: 'More products from the same team. MedQCare and MedQLink connect directly to MedQLab.',
+    text: 'More products from the same team, for instrument data and blood banks.',
     items: [
-      {
-        logo: 'medqcare',
-        name: 'MedQCare',
-        text: 'A digital health platform for primary care providers, patients and corporate customers. Connects to MedQLab for medical check-ups.',
-        href: 'https://medqcare.id/',
-      },
       {
         logo: 'medqlink',
         name: 'MedQLink',
         text: 'Moves instrument data into the laboratory system and keeps running when the server has problems. Includes a dashboard, alerts and remote access.',
       },
       {
-        logo: 'medqc',
-        name: 'MedQC',
-        text: 'Quality control for clinical laboratories, with a mobile app for lab staff.',
+        logo: 'medqblood',
+        name: 'MedQBlood',
+        text: 'Blood bank software for UTDRS and BDRS units: donors, inventory, transfusion requests and compatibility checks.',
       },
-      { logo: 'medqlife', name: 'MedQLife' },
-      { logo: 'medqv', name: 'MedQV' },
     ],
   },
   clients: {
@@ -366,26 +358,18 @@ const id: SiteContent = {
   },
   family: {
     title: 'Keluarga produk MedQ lainnya',
-    text: 'Produk lain dari tim yang sama. MedQCare dan MedQLink terhubung langsung dengan MedQLab.',
+    text: 'Produk lain dari tim yang sama, untuk data alat dan bank darah.',
     items: [
-      {
-        logo: 'medqcare',
-        name: 'MedQCare',
-        text: 'Platform kesehatan digital untuk fasilitas layanan primer, pasien, dan pelanggan korporat. Terhubung dengan MedQLab untuk medical check-up.',
-        href: 'https://medqcare.id/',
-      },
       {
         logo: 'medqlink',
         name: 'MedQLink',
         text: 'Mengirim data alat ke sistem laboratorium dan tetap berjalan saat server bermasalah. Dilengkapi dashboard, peringatan, dan akses jarak jauh.',
       },
       {
-        logo: 'medqc',
-        name: 'MedQC',
-        text: 'Quality control untuk laboratorium klinik, dengan aplikasi mobile bagi petugas lab.',
+        logo: 'medqblood',
+        name: 'MedQBlood',
+        text: 'Software bank darah untuk UTDRS dan BDRS: donor, stok, permintaan transfusi, dan uji kecocokan.',
       },
-      { logo: 'medqlife', name: 'MedQLife' },
-      { logo: 'medqv', name: 'MedQV' },
     ],
   },
   clients: {

@@ -1,6 +1,6 @@
 # MedQAps website
 
-The company site for PT. MedQAps Global Teknologi, covering MedQLab and the rest of the MedQ product family. It is a static site in English and Indonesian, built with Astro and Tailwind CSS.
+The company site for PT. MedQAps Global Teknologi, covering its three products: MedQLab, MedQLink and MedQBlood. It is a static site in English and Indonesian, built with Astro and Tailwind CSS.
 
 ## Run it locally
 

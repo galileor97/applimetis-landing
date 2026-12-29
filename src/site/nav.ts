@@ -191,23 +191,15 @@ export function getNav(lang: Lang): SiteNav {
             span: 3,
             items: [
               {
-                text: 'MedQCare',
-                desc: en ? 'Digital health for primary care' : 'Kesehatan digital layanan primer',
-                href: 'https://medqcare.id/',
-                external: true,
-              },
-              {
                 text: 'MedQLink',
                 desc: en ? 'Instrument data into the lab system' : 'Data alat ke sistem laboratorium',
                 href: PAGES.developers,
               },
               {
-                text: 'MedQC',
-                desc: en ? 'Quality control for clinical labs' : 'Quality control laboratorium klinik',
+                text: 'MedQBlood',
+                desc: en ? 'Blood bank software' : 'Software bank darah',
                 href: anchor(lang, 'products'),
               },
-              { text: 'MedQLife', href: anchor(lang, 'products') },
-              { text: 'MedQV', href: anchor(lang, 'products') },
             ],
           },
           {
@@ -251,18 +243,12 @@ export function getNav(lang: Lang): SiteNav {
               {
                 text: en ? 'Blood Banks' : 'Bank Darah',
                 desc: en ? 'Donors, stock and compatibility checks' : 'Donor, stok, dan uji kecocokan',
-                href: `${PAGES.medqlab}#modules`,
+                href: anchor(lang, 'products'),
               },
               {
                 text: en ? 'Instrument Integration' : 'Integrasi Alat',
                 desc: en ? 'MedQLink and instrument interfaces' : 'MedQLink dan antarmuka alat',
                 href: PAGES.developers,
-              },
-              {
-                text: en ? 'Primary Care' : 'Layanan Primer',
-                desc: en ? 'MedQCare for clinics and companies' : 'MedQCare untuk klinik dan perusahaan',
-                href: 'https://medqcare.id/',
-                external: true,
               },
               {
                 text: 'SATUSEHAT',
@@ -303,12 +289,6 @@ export function getNav(lang: Lang): SiteNav {
                 text: 'medqlab.id',
                 desc: en ? 'Product news and details' : 'Berita dan detail produk',
                 href: 'https://medqlab.id/',
-                external: true,
-              },
-              {
-                text: 'medqcare.id',
-                desc: en ? 'The MedQCare platform' : 'Platform MedQCare',
-                href: 'https://medqcare.id/',
                 external: true,
               },
             ],

@@ -25,7 +25,7 @@ const overview = [
   {
     icon: 'tabler:plug-connected',
     name: 'MedQLink',
-    text: t.family.items[1].text,
+    text: t.family.items[0].text,
     link: 'Ask about MedQLink',
     href: whatsappUrl(t.productMessage('MedQLink')),
   },
@@ -68,16 +68,16 @@ const useCases = [
     image: 'mobile',
   },
   {
-    tab: 'Primary care',
-    title: 'MedQCare for primary care',
-    text: t.family.items[0].text ?? '',
-    points: ['Primary care providers', 'Patients', 'Corporate customers'],
+    tab: 'Blood banks',
+    title: 'MedQBlood for blood banks',
+    text: t.family.items[1].text ?? '',
+    points: ['Donors and inventory', 'Transfusion requests', 'Compatibility checks'],
     image: 'art',
   },
 ];
 
 const faq = [
-  { q: 'How does MedQLink move instrument data into MedQLab?', a: t.family.items[1].text ?? '' },
+  { q: 'How does MedQLink move instrument data into MedQLab?', a: t.family.items[0].text ?? '' },
   { q: 'Can MedQLab send results to SATUSEHAT?', a: m.groups[2].items[1].text },
   { q: 'Can you connect MedQLab to our hospital system?', a: t.services.text },
   { q: 'Do you build mobile apps as well?', a: `${t.services.items[1].text} ${t.services.items[2].text}` },
@@ -344,11 +344,11 @@ const faq = [
         <li>
           <ArtCard
             art="art-green"
-            tag="Website"
-            title="medqcare.id"
-            text="The digital health platform for primary care."
-            link="Visit"
-            href="https://medqcare.id/"
+            tag="Product"
+            title="MedQBlood"
+            text="Blood bank software for UTDRS and BDRS units."
+            link="Ask about MedQBlood"
+            href={whatsappUrl(t.productMessage('MedQBlood'))}
             external
             frame="white"
           />

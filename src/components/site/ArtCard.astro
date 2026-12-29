@@ -66,6 +66,10 @@ const { art = 'art', tag, title, text, link, href, external = false, frame = 'pl
     margin-top: auto;
     padding-top: 16px;
   }
+  /* The card stays white inside dark sections, where links turn pale blue */
+  :global(.on-dark) .ac-white .ac-link {
+    color: var(--aw-color-link);
+  }
   .ac:hover .ac-title {
     color: var(--aw-color-link);
   }

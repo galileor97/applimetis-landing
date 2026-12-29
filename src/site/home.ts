@@ -176,7 +176,7 @@ export function getHome(lang: Lang): HomeContent {
         {
           tab: en ? 'Instrument integration' : 'Integrasi alat',
           title: en ? 'Instrument data that keeps flowing' : 'Data alat yang terus mengalir',
-          text: t.family.items[1].text ?? '',
+          text: t.family.items[0].text ?? '',
           button: en ? 'Explore MedQLink' : 'Jelajahi MedQLink',
           href: PAGES.developers,
           image: 'laptop',
@@ -332,7 +332,7 @@ export function getHome(lang: Lang): HomeContent {
               a: `${t.medqlab.mobile.text} ${t.medqlab.mobile.roles.map((r) => `${r.name}: ${r.text}`).join(' ')}`,
             },
             { q: 'Does MedQLab connect to SATUSEHAT?', a: groups[2].items[1].text },
-            { q: 'How do lab instruments send their data?', a: t.family.items[1].text ?? '' },
+            { q: 'How do lab instruments send their data?', a: t.family.items[0].text ?? '' },
             { q: 'What else does MedQAps build?', a: t.services.text },
             {
               q: 'Where is your office?',
@@ -350,7 +350,7 @@ export function getHome(lang: Lang): HomeContent {
               a: `${t.medqlab.mobile.text} ${t.medqlab.mobile.roles.map((r) => `${r.name}: ${r.text}`).join(' ')}`,
             },
             { q: 'Apakah MedQLab terhubung ke SATUSEHAT?', a: groups[2].items[1].text },
-            { q: 'Bagaimana alat laboratorium mengirim datanya?', a: t.family.items[1].text ?? '' },
+            { q: 'Bagaimana alat laboratorium mengirim datanya?', a: t.family.items[0].text ?? '' },
             { q: 'Apa lagi yang dibuat MedQAps?', a: t.services.text },
             {
               q: 'Di mana kantor Anda?',

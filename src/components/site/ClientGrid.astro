@@ -1,18 +1,32 @@
 ---
 import Image from '~/components/common/Image.astro';
+import type { ImageMetadata } from 'astro';
 import { CLIENTS } from '~/site/content';
 
 export interface Props {
   class?: string;
 }
 const { class: className = '' } = Astro.props;
+
+// Logos range from tall shields to very wide wordmarks, so a shared height or width looks uneven.
+// Giving each one the same area makes them look the same size.
+const files = import.meta.glob<{ default: ImageMetadata }>('~/assets/images/clients/*.png', { eager: true });
+const AREA = 6400;
+const MAX_HEIGHT = 84;
+const logoWidth = (file: string) => {
+  const image = Object.entries(files).find(([path]) => path.endsWith(`/${file}.png`))?.[1].default;
+  const ratio = image ? image.width / image.height : 2;
+  return Math.round(Math.min(Math.sqrt(AREA * ratio), MAX_HEIGHT * ratio));
+};
 ---
 
 <ul class:list={['cg', className]}>
   {
     CLIENTS.map(({ file, name }) => (
       <li class="cg-cell">
-        <Image src={`~/assets/images/clients/${file}.png`} alt={name} height={128} layout="none" class="cg-img" />
+        <span class="cg-logo" style={`width:${logoWidth(file)}px`}>
+          <Image src={`~/assets/images/clients/${file}.png`} alt={name} height={168} layout="none" class="cg-img" />
+        </span>
       </li>
     ))
   }
@@ -38,16 +52,21 @@ const { class: className = '' } = Astro.props;
   }
   .cg-cell {
     display: grid;
+    /* minmax(0, …) lets a wide logo shrink to the box instead of stretching it */
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    height: 112px;
-    padding: 20px;
+    height: 128px;
+    min-width: 0;
+    padding: 16px;
     background: #fff;
   }
-  .cg-cell :global(.cg-img) {
-    max-height: 100%;
+  .cg-logo {
+    display: block;
     max-width: 100%;
-    width: auto;
+  }
+  .cg-logo :global(.cg-img) {
+    display: block;
+    width: 100%;
     height: auto;
-    object-fit: contain;
   }
 </style>

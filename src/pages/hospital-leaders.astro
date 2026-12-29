@@ -8,7 +8,7 @@ import SecHead from '~/components/site/SecHead.astro';
 import ClientTabs from '~/components/site/ClientTabs.astro';
 import ArtCard from '~/components/site/ArtCard.astro';
 import Faq from '~/components/site/Faq.astro';
-import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { COMPANY, CONTENT } from '~/site/content';
 import { getHome } from '~/site/home';
 import { PAGES, demoUrl } from '~/site/nav';
 
@@ -30,12 +30,13 @@ const featured = [
   { tag: 'Module', title: m.groups[2].items[2].name, text: m.groups[2].items[2].text, art: 'art-green' },
 ];
 
-const spotlight = t.family.items.slice(0, 4).map((p, i) => ({
-  tag: 'MedQ family',
+const spotlight = home.platform.products.map((p, i) => ({
+  tag: 'Product',
   title: p.name,
-  text: p.text ?? `Ask us about ${p.name}.`,
-  href: p.href ?? whatsappUrl(t.productMessage(p.name)),
-  art: ['art-light', 'art', 'art-blue', 'art-green'][i],
+  text: p.text,
+  href: p.href,
+  external: p.external,
+  art: ['art-light', 'art', 'art-blue'][i],
 }));
 
 const faq = [
@@ -181,7 +182,7 @@ const faq = [
   <section id="spotlight" class="ex-sec-b ex-mid on-dark">
     <div class="wrap">
       <section><h2 class="t-h2 text-center">In the spotlight</h2></section>
-      <ul class="ex-four">
+      <ul class="ex-three">
         {
           spotlight.map((s) => (
             <li>
@@ -190,9 +191,9 @@ const faq = [
                 tag={s.tag}
                 title={s.title}
                 text={s.text}
-                link="Read more"
+                link={s.external ? `Ask about ${s.title}` : 'Read more'}
                 href={s.href}
-                external
+                external={s.external}
                 frame="white"
               />
             </li>
@@ -518,19 +519,19 @@ const faq = [
     border-radius: 24%;
   }
 
-  .ex-four {
+  .ex-three {
     display: grid;
     gap: 32px;
     margin-top: 56px;
   }
   @media (width >= 40rem) {
-    .ex-four {
+    .ex-three {
       grid-template-columns: repeat(2, 1fr);
     }
   }
   @media (width >= 64rem) {
-    .ex-four {
-      grid-template-columns: repeat(4, 1fr);
+    .ex-three {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 

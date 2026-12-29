@@ -42,7 +42,7 @@ const steps = [
   { tag: 'Step 4', title: 'We connect it', text: 'Linked to the systems you already have.' },
 ];
 
-const products = t.family.items.slice(0, 3);
+const products = getHome('en').platform.products;
 const serviceCards = getHome('en').services.items.map((x) => ({ tag: 'Service', title: x.title, text: x.text }));
 const workCards = [...steps, ...serviceCards];
 const slides = [
@@ -62,7 +62,7 @@ const faq = [
   { q: 'Who are your customers?', a: t.about.text[1] },
   { q: 'Can you build both the web app and the mobile apps?', a: `${s[0].text} ${s[1].text} ${s[2].text}` },
   { q: 'Do you also help with IT problems we already have?', a: s[4].text },
-  { q: 'What have you built before?', a: 'The MedQ product family: MedQLab, MedQCare, MedQLink, MedQC, MedQLife and MedQV.' },
+  { q: 'What have you built before?', a: 'Our own products: MedQLab, MedQLink and MedQBlood.' },
   {
     q: 'How do we start?',
     a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}. ${t.contact.hours}: ${t.contact.hoursValue}.`,
@@ -182,7 +182,7 @@ const faq = [
                       tabindex={i === 0 ? undefined : -1}
                       {...(sl.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     >
-                      Read more
+                      {sl.external ? `Ask about ${sl.name}` : 'Read more'}
                     </a>
                   </div>
                   <div class="su-story-pic">
@@ -290,9 +290,9 @@ const faq = [
                 tag="Product"
                 title={p.name}
                 text={p.text}
-                link="Learn more"
-                href={p.href ?? ask(p.name)}
-                external
+                link={p.external ? `Ask about ${p.name}` : 'Read more'}
+                href={p.href}
+                external={p.external}
                 frame="white"
               />
             </li>
