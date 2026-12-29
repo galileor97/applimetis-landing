@@ -161,9 +161,19 @@ const rows = [
     color: rgb(28 40 80);
   }
 
+  /* Four columns of dots against the left edge of the window, down to the bottom of the hero */
+  .ms-stage::before {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: calc(max(5em, 65px) - 64px);
+    width: 57px;
+    height: 435px;
+    background: radial-gradient(circle at 1.5px 1.5px, rgb(18 39 109 / 28%) 1.5px, transparent 2px) 0 0 / 18px 18px;
+  }
   .win {
     position: absolute;
-    left: 4em;
+    left: max(5em, 65px);
     top: 4.5em;
     /* Always runs off the right and bottom of the panel */
     right: -2px;
@@ -468,6 +478,9 @@ const rows = [
   @container (width < 480px) {
     .ms-stage {
       font-size: 11.5px;
+    }
+    .ms-stage::before {
+      display: none;
     }
     .win {
       left: 1.6em;

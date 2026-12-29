@@ -80,9 +80,9 @@ export function getHome(lang: Lang): HomeContent {
   return {
     hero: en
       ? {
-          before: 'We build software for Indonesia’s ',
-          accent: 'laboratories, hospitals',
-          after: ' and businesses.',
+          before: 'Software for ',
+          accent: 'labs and hospitals',
+          after: '.',
           text: t.hero.text,
           primary: t.ui.whatsapp,
           secondary: 'Explore MedQLab',
@@ -108,9 +108,9 @@ export function getHome(lang: Lang): HomeContent {
           },
         }
       : {
-          before: 'Kami membuat software untuk ',
-          accent: 'laboratorium, rumah sakit',
-          after: ', dan bisnis di Indonesia.',
+          before: 'Software untuk ',
+          accent: 'lab dan rumah sakit',
+          after: '.',
           text: t.hero.text,
           primary: t.ui.whatsapp,
           secondary: 'Jelajahi MedQLab',

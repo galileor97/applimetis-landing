@@ -123,8 +123,8 @@ const en: SiteContent = {
     { text: 'Contact', href: '#contact' },
   ],
   hero: {
-    title: 'We build software for Indonesia’s laboratories, hospitals and businesses.',
-    text: 'MedQAps is the software company behind MedQLab and the MedQ product family. We also take on custom web, mobile and integration projects.',
+    title: 'Software for labs and hospitals.',
+    text: 'We make MedQLab, MedQLink and MedQBlood, and build custom web and mobile apps.',
     products: 'See our products',
     imageAlt: 'MedQLab showing patient test results on a laptop and a phone',
   },
@@ -284,8 +284,8 @@ const id: SiteContent = {
     { text: 'Kontak', href: '#contact' },
   ],
   hero: {
-    title: 'Kami membuat software untuk laboratorium, rumah sakit, dan bisnis di Indonesia.',
-    text: 'MedQAps adalah perusahaan software di balik MedQLab dan keluarga produk MedQ. Kami juga mengerjakan proyek web, mobile, dan integrasi sesuai kebutuhan Anda.',
+    title: 'Software untuk lab dan rumah sakit.',
+    text: 'Kami membuat MedQLab, MedQLink, dan MedQBlood, serta aplikasi web dan mobile sesuai kebutuhan Anda.',
     products: 'Lihat produk kami',
     imageAlt: 'MedQLab menampilkan hasil pemeriksaan pasien di laptop dan ponsel',
   },
