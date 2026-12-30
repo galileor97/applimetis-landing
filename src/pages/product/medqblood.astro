@@ -1,0 +1,99 @@
+---
+// Facts come from the blood bank slide of the MedQLab 2026 presentation, where the product is called MedQLife.
+import ProductPage from '~/components/site/ProductPage.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { PAGES } from '~/site/nav';
+
+const ask = whatsappUrl(CONTENT.en.productMessage('MedQBlood'));
+---
+
+<ProductPage
+  meta={{
+    title: 'MedQBlood blood bank software | MedQAps',
+    description:
+      'MedQBlood follows blood from donor registration to transport, and manages stock, patient requests and compatibility checks for hospital blood banks.',
+  }}
+  logo="medqblood"
+  name="MedQBlood"
+  title="Blood bank software, from donor to transfusion"
+  lead="One system for hospital transfusion units and blood banks."
+  ask={ask}
+  askLabel="Ask about MedQBlood"
+  intro={{
+    title: 'Every blood product in one record',
+    text: [
+      'MedQBlood manages blood products from the moment a donor registers until the blood reaches the patient. Staff at each stage work in the same application, so nobody has to copy records between separate lists.',
+      'It is made for hospital blood transfusion units (UTDRS) and hospital blood banks (BDRS).',
+    ],
+    photo: 'blood-bag',
+  }}
+  steps={{
+    title: 'Follow blood through every stage',
+    text: 'The dashboard shows how many donors and blood products are at each stage.',
+    items: [
+      { name: 'Registration', text: 'The donor is registered.' },
+      { name: 'Doctor assessment', text: 'A doctor assesses the donor before donation.' },
+      { name: 'Collection', text: 'The blood donation (aftap) is recorded.' },
+      { name: 'Quarantine', text: 'Collected blood is listed separately while it waits.' },
+      { name: 'Infection screening', text: 'Tests for infections passed on by transfusion (IMLTD).' },
+      { name: 'Production', text: 'Donated blood is made into blood products.' },
+      { name: 'Transport', text: 'Blood products are tracked as they are sent out.' },
+    ],
+  }}
+  features={{
+    title: 'What the blood bank works with',
+    text: 'Stock, requests and donor information sit beside the donation records.',
+    items: [
+      { icon: 'tabler:packages', name: 'Blood stock', text: 'See the blood products the hospital has available.' },
+      {
+        icon: 'tabler:clipboard-heart',
+        name: 'Patient requests',
+        text: 'Receive and process transfusion requests for patients.',
+      },
+      {
+        icon: 'tabler:test-pipe',
+        name: 'Compatibility checks',
+        text: 'Record compatibility checks between patient and blood before transfusion.',
+      },
+      {
+        icon: 'tabler:transfer-in',
+        name: 'Blood from PMI',
+        text: 'Record blood received from the Indonesian Red Cross (PMI).',
+      },
+      { icon: 'tabler:map-pin', name: 'Donor locations', text: 'See which areas donors come from.' },
+      { icon: 'tabler:chart-donut', name: 'Blood types', text: 'See how donors are spread across A, B, O and AB.' },
+    ],
+  }}
+  faq={[
+    {
+      q: 'Who is MedQBlood for?',
+      a: 'Hospital blood transfusion units (UTDRS) that collect and prepare blood, and hospital blood banks (BDRS) that store it and serve patient requests.',
+    },
+    {
+      q: 'Which stages does it track?',
+      a: 'Donor registration, doctor assessment, collection, quarantine, infection screening, production and transport.',
+    },
+    {
+      q: 'Can we record blood that comes from PMI?',
+      a: 'Yes. Blood received from the Indonesian Red Cross (PMI) has its own section in the blood bank menu.',
+    },
+    {
+      q: 'How do we see MedQBlood working?',
+      a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}, and tell us how your blood bank works today.`,
+    },
+  ]}
+  related={[
+    {
+      name: 'MedQLab',
+      text: 'The laboratory information system for clinical pathology, microbiology and anatomical pathology.',
+      href: PAGES.medqlab,
+      link: 'Explore MedQLab',
+    },
+    {
+      name: 'MedQLink',
+      text: 'Moves results from laboratory instruments into the lab system.',
+      href: PAGES.medqlink,
+      link: 'Explore MedQLink',
+    },
+  ]}
+/>

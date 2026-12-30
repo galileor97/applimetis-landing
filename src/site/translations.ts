@@ -151,22 +151,7 @@ const PHRASES: Record<string, { vi: string; zh: string }> = {
   'All MedQ products': { vi: 'Tất cả sản phẩm MedQ', zh: '所有 MedQ 产品' },
   'The laboratory information system': { vi: 'Hệ thống thông tin phòng xét nghiệm', zh: '实验室信息系统' },
   'Explore MedQLab': { vi: 'Khám phá MedQLab', zh: '了解 MedQLab' },
-  'Worklist, quality control and specimen monitoring: one list from sample to result, with QC checked before results are released.':
-    {
-      vi: 'Danh sách công việc, kiểm soát chất lượng và theo dõi mẫu: một danh sách từ mẫu đến kết quả, với QC được kiểm tra trước khi trả kết quả.',
-      zh: '工作列表、质量控制和标本跟踪：从样本到结果只需一个列表，结果发布前先核查质控。',
-    },
   'See the modules': { vi: 'Xem các phân hệ', zh: '查看模块' },
-  'Microbiology, anatomical pathology and blood bank work moves onto electronic worksheets, detailed reports and donor records.':
-    {
-      vi: 'Công việc vi sinh, giải phẫu bệnh và ngân hàng máu chuyển sang phiếu làm việc điện tử, báo cáo chi tiết và hồ sơ người hiến máu.',
-      zh: '微生物、解剖病理和血库工作改用电子工作单、详细报告和献血者档案。',
-    },
-  'Billing for every way patients pay, test names mapped to LOINC for SATUSEHAT, and permissions set by role and division.':
-    {
-      vi: 'Thanh toán theo mọi hình thức bệnh nhân sử dụng, tên xét nghiệm được ánh xạ sang LOINC cho SATUSEHAT, và quyền truy cập theo vai trò và bộ phận.',
-      zh: '支持患者的各种付款方式，检验项目名称映射到 LOINC 以对接 SATUSEHAT，并按角色和部门设置权限。',
-    },
   'See the apps': { vi: 'Xem các ứng dụng', zh: '查看应用' },
   'Instrument data that keeps flowing': { vi: 'Dữ liệu thiết bị luôn thông suốt', zh: '仪器数据持续传输' },
   'Explore MedQLink': { vi: 'Khám phá MedQLink', zh: '了解 MedQLink' },
@@ -184,7 +169,6 @@ const PHRASES: Record<string, { vi: string; zh: string }> = {
     zh: '款移动应用：医生、检验人员和患者',
   },
   'patients with results in MedQLab': { vi: 'bệnh nhân có kết quả trong MedQLab', zh: '名患者的结果记录在 MedQLab 中' },
-  'modules in one laboratory system': { vi: 'phân hệ trong một hệ thống xét nghiệm', zh: '个模块，集于一套实验室系统' },
   'The worklist, quality control, billing and SATUSEHAT reporting all work from the same patient and sample records.': {
     vi: 'Danh sách công việc, kiểm soát chất lượng, thanh toán và báo cáo SATUSEHAT đều dùng chung một hồ sơ bệnh nhân và mẫu.',
     zh: '工作列表、质量控制、收费和 SATUSEHAT 上报都使用同一套患者和样本记录。',
@@ -226,10 +210,6 @@ const PHRASES: Record<string, { vi: string; zh: string }> = {
     vi: 'Bác sĩ có xem được kết quả trên điện thoại không?',
     zh: '医生可以在手机上查看结果吗？',
   },
-  'Does MedQLab connect to SATUSEHAT?': {
-    vi: 'MedQLab có kết nối với SATUSEHAT không?',
-    zh: 'MedQLab 能对接 SATUSEHAT 吗？',
-  },
   'How do lab instruments send their data?': {
     vi: 'Thiết bị xét nghiệm gửi dữ liệu như thế nào?',
     zh: '实验室仪器如何传输数据？',
@@ -240,6 +220,48 @@ const PHRASES: Record<string, { vi: string; zh: string }> = {
     vi: 'Làm thế nào để yêu cầu buổi giới thiệu?',
     zh: '如何预约产品介绍？',
   },
+
+  // From the MedQLab 2026 presentation
+  'One list from sample to result. Barcodes track each specimen, and QC, instrument flags and earlier results are checked before release.':
+    {
+      vi: 'Một danh sách từ mẫu đến kết quả. Mã vạch theo dõi từng mẫu; QC, cờ cảnh báo của thiết bị và kết quả trước đó được kiểm tra trước khi trả kết quả.',
+      zh: '从样本到结果只需一个列表。条形码跟踪每份标本，结果发布前会核查质控、仪器报警标记和既往结果。',
+    },
+  'Microbiology with CLSI interpretation and WHONET reports, anatomical pathology with dictated reports, and blood bank records from donor to transfusion.':
+    {
+      vi: 'Vi sinh với diễn giải theo CLSI và báo cáo WHONET, giải phẫu bệnh với báo cáo nhập bằng giọng nói, và hồ sơ ngân hàng máu từ người hiến đến truyền máu.',
+      zh: '微生物检验支持 CLSI 判读和 WHONET 报告，解剖病理支持语音录入报告，血库记录覆盖从献血到输血的全过程。',
+    },
+  'Queue kiosks, billing, reagent stock, dashboards and SATUSEHAT reporting. Approved results go out by email or WhatsApp.':
+    {
+      vi: 'Ki-ốt xếp hàng, thanh toán, kho hóa chất, bảng điều khiển và báo cáo SATUSEHAT. Kết quả đã duyệt được gửi qua email hoặc WhatsApp.',
+      zh: '排队自助机、收费、试剂库存、仪表板和 SATUSEHAT 上报。已审核的结果可通过邮件或 WhatsApp 发送。',
+    },
+  'device types MedQLab can connect to': {
+    vi: 'loại thiết bị có thể kết nối với MedQLab',
+    zh: '种仪器型号可连接 MedQLab',
+  },
+  'Which systems does MedQLab connect to?': {
+    vi: 'MedQLab kết nối với những hệ thống nào?',
+    zh: 'MedQLab 可以连接哪些系统？',
+  },
+  'Can MedQLab run on our own servers?': {
+    vi: 'MedQLab có chạy được trên máy chủ của chúng tôi không?',
+    zh: 'MedQLab 可以部署在我们自己的服务器上吗？',
+  },
+  'What support do we get after go-live?': {
+    vi: 'Chúng tôi được hỗ trợ gì sau khi vận hành?',
+    zh: '上线后可以获得哪些支持？',
+  },
+  Inventory: { vi: 'Quản lý kho', zh: '库存管理' },
+  'Reagents, purchasing and maintenance': { vi: 'Hóa chất, mua hàng và bảo trì', zh: '试剂、采购与维护' },
+  'Dashboards and Reports': { vi: 'Bảng điều khiển và báo cáo', zh: '仪表板与报表' },
+  'Volumes, turnaround and instrument use': {
+    vi: 'Số lượng, thời gian và mức dùng thiết bị',
+    zh: '检验量、周转时间与仪器使用',
+  },
+  'Queue and Kiosk': { vi: 'Xếp hàng và ki-ốt', zh: '排队与自助机' },
+  'Self-service check-in for patients': { vi: 'Bệnh nhân tự đăng ký', zh: '患者自助签到' },
 
   // Texts with a name in them
   '{name} uses MedQLab': { vi: '{name} sử dụng MedQLab', zh: '{name} 使用 MedQLab' },

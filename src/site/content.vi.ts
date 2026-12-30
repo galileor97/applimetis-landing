@@ -57,9 +57,16 @@ export const vi: SiteContent = {
           },
           {
             name: 'Kiểm soát chất lượng',
-            text: 'Nội kiểm dựa trên quy tắc Westgard và Six Sigma, được kiểm tra trước khi trả kết quả.',
+            text: 'Nội kiểm và ngoại kiểm với biểu đồ Levey-Jennings, quy tắc Westgard và Six Sigma, được kiểm tra trước khi trả kết quả.',
           },
-          { name: 'Theo dõi mẫu', text: 'Theo dõi từng mẫu từ khi nhận dạng đến khi xác nhận.' },
+          {
+            name: 'Theo dõi mẫu',
+            text: 'Mã vạch theo từng mẫu qua các bước lấy, nhận và xử lý. Mẫu bị từ chối được ghi lại kèm lý do.',
+          },
+          {
+            name: 'Xác minh tự động',
+            text: 'Kiểm tra trạng thái QC, cờ cảnh báo của thiết bị và thay đổi so với kết quả trước, để nhân viên tập trung vào kết quả cần xem lại.',
+          },
         ],
       },
       {
@@ -67,15 +74,19 @@ export const vi: SiteContent = {
         items: [
           {
             name: 'Vi sinh',
-            text: 'Phiếu làm việc điện tử cho quan sát, xét nghiệm bổ sung, nhãn, báo cáo và phê duyệt.',
+            text: 'Phiếu làm việc điện tử cho nhiều chủng phân lập cùng lúc, với kết quả MIC và khuếch tán đĩa, diễn giải theo CLSI và báo cáo WHONET.',
           },
           {
             name: 'Giải phẫu bệnh',
-            text: 'Báo cáo bệnh nhân chi tiết, kèm thống kê và thời gian trả kết quả cho người quản lý.',
+            text: 'Mô bệnh học, tế bào học, hóa mô, miễn dịch bệnh học và sinh học phân tử, với mẫu báo cáo và tính năng đọc để chuyển giọng nói thành văn bản.',
           },
           {
             name: 'Ngân hàng máu',
             text: 'Người hiến, tồn kho, yêu cầu truyền máu và xét nghiệm hòa hợp cho đơn vị truyền máu (UTDRS) và ngân hàng máu bệnh viện (BDRS).',
+          },
+          {
+            name: 'Hỗ trợ quyết định',
+            text: 'Chỉ ra vi khuẩn bất thường, tình trạng kháng thuốc và khả năng nhiễm bẩn trong mẫu nuôi cấy, đồng thời gợi ý xét nghiệm tiếp theo để nhân viên xem xét.',
           },
         ],
       },
@@ -92,11 +103,29 @@ export const vi: SiteContent = {
           },
           {
             name: 'Kiểm soát truy cập',
-            text: 'Đăng nhập bằng ID và mật khẩu, với quyền theo vai trò và bộ phận.',
+            text: 'Quyền theo vai trò và bộ phận, kèm nhật ký ghi lại ai đã nhập, sửa hoặc hủy dữ liệu.',
+          },
+          { name: 'Gửi kết quả', text: 'Gửi kết quả đã duyệt qua email hoặc WhatsApp từ một danh sách.' },
+          {
+            name: 'Quản lý kho',
+            text: 'Tồn kho hóa chất, yêu cầu mua hàng, điều chuyển, bảo trì thiết bị và chi phí trên mỗi kết quả.',
+          },
+          {
+            name: 'Bảng điều khiển và báo cáo',
+            text: 'Số lượng xét nghiệm, thời gian trả kết quả và mức sử dụng thiết bị, theo chi nhánh và khoa.',
+          },
+          {
+            name: 'Xếp hàng và ki-ốt',
+            text: 'Tự đăng ký tại ki-ốt, lấy số thứ tự và màn hình trạng thái trực tiếp cho bệnh nhân.',
           },
         ],
       },
     ],
+    hosting: 'Có. MedQLab có thể chạy trên đám mây hoặc trên máy chủ của bạn, và có thể dùng cho nhiều cơ sở.',
+    support:
+      'Chúng tôi hỗ trợ sát sao trong giai đoạn đầu sau khi vận hành. Sau đó, đội ngũ của bạn báo sự cố qua cổng hỗ trợ MedQAps và theo dõi từng yêu cầu cho đến khi được xử lý, theo thỏa thuận mức dịch vụ (SLA).',
+    integrations:
+      'Tên xét nghiệm được ánh xạ sang LOINC để gửi kết quả lên SATUSEHAT, nền tảng của Bộ Y tế Indonesia. MedQLab cũng hỗ trợ HL7 FHIR, kết nối với hệ thống thông tin bệnh viện và bệnh án điện tử, và tạo báo cáo WHONET cho vi sinh.',
     mobile: {
       title: 'Xem kết quả cả khi ở ngoài phòng xét nghiệm',
       text: 'MedQLab có ứng dụng di động riêng, nên không ai phải quay lại máy trạm chỉ để xem kết quả.',

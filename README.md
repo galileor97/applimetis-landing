@@ -13,7 +13,7 @@ npm run dev
 
 Then open http://localhost:4321 for English, or add `/id` (Indonesian), `/vi` (Vietnamese) or `/zh` (Chinese).
 
-Pages: `/` (English), `/id` (Indonesian), `/vi` (Vietnamese), `/zh` (Simplified Chinese), and in English only `/developers`, `/hospital-leaders`, `/product/startups` (custom software) and `/product/medqlab`. Addresses come from the file names in `src/pages/`; if you rename one, update the list in `src/site/nav.ts` too.
+Pages: `/` (English), `/id` (Indonesian), `/vi` (Vietnamese), `/zh` (Simplified Chinese), and in English only `/developers`, `/hospital-leaders`, `/product/startups` (custom software), `/product/medqlab`, `/product/medqlink` and `/product/medqblood`. Addresses come from the file names in `src/pages/`; if you rename one, update the list in `src/site/nav.ts` too.
 
 ## Build it
 

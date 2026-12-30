@@ -27,8 +27,8 @@ const overview = [
     icon: 'tabler:plug-connected',
     name: 'MedQLink',
     text: t.family.items[0].text,
-    link: 'Ask about MedQLink',
-    href: whatsappUrl(t.productMessage('MedQLink')),
+    link: 'Explore MedQLink',
+    href: PAGES.medqlink,
   },
   {
     icon: 'tabler:world-upload',
@@ -119,11 +119,11 @@ const faq = [
 
   <section class="dv-banner-sec">
     <div class="wrap">
-      <a href={talk} {...ext} class="dv-banner on-dark">
+      <a href={PAGES.medqlink} class="dv-banner on-dark">
         <div class="dv-banner-copy">
           <h2 class="dv-banner-title">MedQLink keeps instrument data flowing</h2>
           <p class="dv-banner-text">Results keep moving into the lab system even when the server has problems.</p>
-          <span class="b b-go dv-banner-btn">Ask about MedQLink</span>
+          <span class="b b-go dv-banner-btn">Explore MedQLink</span>
         </div>
         <div class="art dv-banner-art" aria-hidden="true">
           <Photo name="analyzer" sizes="(min-width: 768px) 520px, 100vw" />
@@ -146,7 +146,7 @@ const faq = [
               <Icon name={o.icon} class="dv-col-icon" />
               <h3 class="dv-col-title">{o.name}</h3>
               <p class="dv-col-text">{o.text}</p>
-              <a href={o.href} {...ext} class="arrow-link">
+              <a href={o.href} {...(o.href.startsWith('http') ? ext : {})} class="arrow-link">
                 {o.link}
               </a>
             </li>
@@ -354,9 +354,8 @@ const faq = [
             tag="Product"
             title="MedQBlood"
             text="Blood bank software for UTDRS and BDRS units."
-            link="Ask about MedQBlood"
-            href={whatsappUrl(t.productMessage('MedQBlood'))}
-            external
+            link="Explore MedQBlood"
+            href={PAGES.medqblood}
             frame="white"
           />
         </li>

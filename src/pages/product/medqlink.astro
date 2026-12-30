@@ -1,0 +1,99 @@
+---
+// Kept short on purpose: add supported instruments and installation details once MedQAps provides them.
+import ProductPage from '~/components/site/ProductPage.astro';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { PAGES } from '~/site/nav';
+
+const ask = whatsappUrl(CONTENT.en.productMessage('MedQLink'));
+---
+
+<ProductPage
+  meta={{
+    title: 'MedQLink: laboratory instrument integration | MedQAps',
+    description:
+      'MedQLink moves results from laboratory instruments into the lab system, and keeps running when the server has problems.',
+  }}
+  logo="medqlink"
+  name="MedQLink"
+  title="Instrument results, straight into the lab system"
+  lead="MedQLink connects laboratory instruments to MedQLab."
+  ask={ask}
+  askLabel="Ask about MedQLink"
+  intro={{
+    title: 'No more copying results by hand',
+    text: [
+      'MedQLink takes the results from your instruments and moves them into the laboratory system, where staff check and release them.',
+      'It keeps running when the server has problems, so the bench does not have to stop.',
+    ],
+    photo: 'analyzer',
+  }}
+  facts={[
+    { value: '200+', text: 'device types in the connection library' },
+    { value: '700+', text: 'instruments connected to MedQLab' },
+  ]}
+  steps={{
+    title: 'From instrument to approved result',
+    text: 'MedQLink does the step between the instrument and the worklist.',
+    items: [
+      { name: 'The instrument runs the test', text: 'Staff process the specimen as usual.' },
+      { name: 'MedQLink moves the result', text: 'The result goes to the lab system without being typed in.' },
+      { name: 'Staff review it in MedQLab', text: 'The result appears in the worklist, ready to check and release.' },
+    ],
+  }}
+  features={{
+    title: 'What MedQLink includes',
+    text: 'The tools a lab needs to keep its instruments connected.',
+    items: [
+      { icon: 'tabler:device-desktop', name: 'Dashboard', text: 'See your instrument connections in one place.' },
+      { icon: 'tabler:bell', name: 'Alerts', text: 'Get a warning when something needs attention.' },
+      {
+        icon: 'tabler:world',
+        name: 'Remote access',
+        text: 'Reach the system without standing next to the instrument.',
+      },
+      {
+        icon: 'tabler:server-bolt',
+        name: 'Runs through server problems',
+        text: 'Keeps working when the server does not.',
+      },
+      {
+        icon: 'tabler:plug-connected',
+        name: 'ASTM and custom protocols',
+        text: 'Connects through the ASTM standard, or a protocol made for the instrument.',
+      },
+      {
+        icon: 'tabler:microscope',
+        name: 'Beyond clinical pathology',
+        text: 'Microbiology and immunohistochemistry (IHC) instruments can connect too.',
+      },
+    ],
+  }}
+  faq={[
+    {
+      q: 'Is our instrument supported?',
+      a: 'The connection library covers more than 200 device types. Send us the brand and model, and we will tell you whether it is already there.',
+    },
+    {
+      q: 'What happens when the server has problems?',
+      a: 'MedQLink keeps running, and its alerts and dashboard show your team what needs attention.',
+    },
+    {
+      q: 'How do we start?',
+      a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email} with a list of your instruments.`,
+    },
+  ]}
+  related={[
+    {
+      name: 'MedQLab',
+      text: 'The laboratory information system that receives the results.',
+      href: PAGES.medqlab,
+      link: 'Explore MedQLab',
+    },
+    {
+      name: 'Custom integration',
+      text: 'Our developers can also connect MedQLab to the other systems you use.',
+      href: PAGES.developers,
+      link: 'See integration work',
+    },
+  ]}
+/>

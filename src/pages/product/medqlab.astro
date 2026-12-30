@@ -7,7 +7,7 @@ import ClientGrid from '~/components/site/ClientGrid.astro';
 import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import CtaBand from '~/components/site/CtaBand.astro';
-import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
+import { COMPANY, CONTENT } from '~/site/content';
 import { PAGES, demoUrl } from '~/site/nav';
 
 const t = CONTENT.en;
@@ -19,12 +19,18 @@ const modules = [
   { icon: 'tabler:list-check', ...m.groups[0].items[0] },
   { icon: 'tabler:chart-line', ...m.groups[0].items[1] },
   { icon: 'tabler:test-pipe', ...m.groups[0].items[2] },
+  { icon: 'tabler:checks', ...m.groups[0].items[3] },
   { icon: 'tabler:microscope', ...m.groups[1].items[0] },
   { icon: 'tabler:file-description', ...m.groups[1].items[1] },
   { icon: 'tabler:droplet', ...m.groups[1].items[2] },
+  { icon: 'tabler:clipboard-text', ...m.groups[1].items[3] },
   { icon: 'tabler:receipt', ...m.groups[2].items[0] },
   { icon: 'tabler:world-upload', ...m.groups[2].items[1] },
   { icon: 'tabler:lock', ...m.groups[2].items[2] },
+  { icon: 'tabler:mail', ...m.groups[2].items[3] },
+  { icon: 'tabler:package', ...m.groups[2].items[4] },
+  { icon: 'tabler:chart-bar', ...m.groups[2].items[5] },
+  { icon: 'tabler:ticket', ...m.groups[2].items[6] },
 ];
 
 const faq = [
@@ -36,7 +42,9 @@ const faq = [
   { q: 'Which modules does MedQLab include?', a: modules.map((x) => x.name).join(', ') + '.' },
   { q: 'Can doctors and patients see results on their phones?', a: `${m.mobile.text} ${m.mobile.roles.map((r) => `${r.name}: ${r.text}`).join(' ')}` },
   { q: 'How does MedQLab connect to lab instruments?', a: t.family.items[0].text ?? '' },
-  { q: 'Does MedQLab send results to SATUSEHAT?', a: m.groups[2].items[1].text },
+  { q: 'Which systems does MedQLab connect to?', a: m.integrations },
+  { q: 'Can MedQLab run on our own servers?', a: m.hosting },
+  { q: 'What support do we get after go-live?', a: m.support },
   {
     q: 'How do I get a MedQLab presentation?',
     a: `${t.contact.text} Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}.`,
@@ -153,7 +161,7 @@ const faq = [
       <div class="lh-copy">
         <h3 class="lh-h3">Connected to instruments and SATUSEHAT</h3>
         <p>{t.family.items[0].text}</p>
-        <p>{m.groups[2].items[1].text}</p>
+        <p>{m.integrations}</p>
       </div>
     </div>
   </section>
@@ -225,9 +233,9 @@ const faq = [
         <div>
           <h3 class="lh-rel-title">More MedQ products</h3>
           <ul>
-            <li><a href={PAGES.developers} class="arrow-link">MedQLink for instrument data</a></li>
+            <li><a href={PAGES.medqlink} class="arrow-link">MedQLink for instrument data</a></li>
             <li>
-              <a href={whatsappUrl(t.productMessage('MedQBlood'))} {...ext} class="arrow-link">MedQBlood for blood banks</a>
+              <a href={PAGES.medqblood} class="arrow-link">MedQBlood for blood banks</a>
             </li>
           </ul>
         </div>

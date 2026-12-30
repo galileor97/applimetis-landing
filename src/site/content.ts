@@ -60,11 +60,11 @@ interface Item {
 }
 
 interface Product {
-  logo: string;
+  /** Also names the product's logo file and its address in PAGES (nav.ts). */
+  logo: 'medqlink' | 'medqblood';
   name: string;
   /** Leave out until there is an approved description; the row then invites a question instead. */
   text?: string;
-  href?: string;
 }
 
 export interface SiteContent {
@@ -92,6 +92,10 @@ export interface SiteContent {
     visit: string;
     brochure: string;
     groups: Array<{ title: string; items: Item[] }>;
+    /** Answers for the questions about servers, support and connected systems. */
+    hosting: string;
+    support: string;
+    integrations: string;
     mobile: { title: string; text: string; roles: Item[]; imageAlt: string };
   };
   family: { title: string; text: string; items: Product[] };
@@ -166,9 +170,16 @@ const en: SiteContent = {
           },
           {
             name: 'Quality control',
-            text: 'Internal QC based on Westgard Rules and Six Sigma, checked before results are released.',
+            text: 'Internal and external QC with Levey-Jennings charts, Westgard Rules and Six Sigma, checked before results are released.',
           },
-          { name: 'Specimen monitoring', text: 'Tracks each specimen from identification to validation.' },
+          {
+            name: 'Specimen monitoring',
+            text: 'Barcodes follow each specimen through collection, receipt and processing. Rejected specimens are logged with a reason.',
+          },
+          {
+            name: 'Automatic verification',
+            text: 'Checks QC status, instrument flags and the change from earlier results, so staff can focus on what needs review.',
+          },
         ],
       },
       {
@@ -176,15 +187,19 @@ const en: SiteContent = {
         items: [
           {
             name: 'Microbiology',
-            text: 'Electronic worksheets for observations, added tests, labels, reports and approval.',
+            text: 'Electronic worksheets for several isolates at once, with MIC and disk diffusion results, CLSI interpretation and WHONET reports.',
           },
           {
             name: 'Anatomical pathology',
-            text: 'Detailed patient reports, with statistics and turnaround times for managers.',
+            text: 'Histopathology, cytology, histochemistry, immunopathology and molecular work, with report templates and dictation that turns speech into text.',
           },
           {
             name: 'Blood bank',
             text: 'Donors, inventory, transfusion requests and compatibility checks for UTDRS and BDRS units.',
+          },
+          {
+            name: 'Decision support',
+            text: 'Points out unusual organisms, resistance and possible contamination in cultures, and suggests follow-up tests for staff to review.',
           },
         ],
       },
@@ -196,10 +211,31 @@ const en: SiteContent = {
             name: 'LOINC and SATUSEHAT',
             text: 'Test names mapped to LOINC so results can be sent to the Ministry of Health’s platform.',
           },
-          { name: 'Access control', text: 'Sign-in by ID and password, with permissions set by role and division.' },
+          {
+            name: 'Access control',
+            text: 'Permissions set by role and division, with an audit trail of who entered, changed or cancelled what.',
+          },
+          { name: 'Result delivery', text: 'Send approved results by email or WhatsApp from one list.' },
+          {
+            name: 'Inventory',
+            text: 'Reagent stock, purchase requests, transfers, instrument maintenance and cost per reportable result.',
+          },
+          {
+            name: 'Dashboards and reports',
+            text: 'Test volumes, turnaround times and instrument use, by branch and department.',
+          },
+          {
+            name: 'Queue and kiosk',
+            text: 'Self-service check-in, queue tickets and live status screens for patients.',
+          },
         ],
       },
     ],
+    hosting: 'Yes. MedQLab can run in the cloud or on your own servers, and it can cover several sites.',
+    support:
+      'We stay close during the first period after go-live. After that, your team reports problems in the MedQAps helpdesk portal and can follow each request until it is resolved, under a service level agreement (SLA).',
+    integrations:
+      'Test names are mapped to LOINC so results can be sent to SATUSEHAT, the Ministry of Health’s platform. MedQLab also supports HL7 FHIR, connects to hospital information systems and electronic medical records, and produces WHONET reports for microbiology.',
     mobile: {
       title: 'Results reach people away from the lab',
       text: 'MedQLab has its own mobile apps, so nobody has to walk back to a workstation to check a result.',
@@ -327,9 +363,16 @@ const id: SiteContent = {
           },
           {
             name: 'Quality control',
-            text: 'QC internal berdasarkan Westgard Rules dan Six Sigma, diperiksa sebelum hasil dirilis.',
+            text: 'QC internal dan eksternal dengan grafik Levey-Jennings, Westgard Rules, dan Six Sigma, diperiksa sebelum hasil dirilis.',
           },
-          { name: 'Pemantauan spesimen', text: 'Melacak setiap spesimen dari identifikasi hingga validasi.' },
+          {
+            name: 'Pemantauan spesimen',
+            text: 'Barcode mengikuti setiap spesimen saat diambil, diterima, dan diproses. Spesimen yang ditolak dicatat beserta alasannya.',
+          },
+          {
+            name: 'Verifikasi otomatis',
+            text: 'Memeriksa status QC, flag alat, dan perubahan dari hasil sebelumnya, sehingga petugas bisa fokus pada hasil yang perlu ditinjau.',
+          },
         ],
       },
       {
@@ -337,13 +380,17 @@ const id: SiteContent = {
         items: [
           {
             name: 'Mikrobiologi',
-            text: 'Lembar kerja elektronik untuk observasi, tambahan tes, label, laporan, dan persetujuan.',
+            text: 'Lembar kerja elektronik untuk beberapa isolat sekaligus, dengan hasil MIC dan difusi cakram, interpretasi CLSI, dan laporan WHONET.',
           },
           {
             name: 'Patologi anatomi',
-            text: 'Laporan pasien yang rinci, dengan statistik dan waktu penyelesaian untuk manajer.',
+            text: 'Histopatologi, sitologi, histokimia, imunopatologi, dan patologi molekuler, dengan template laporan dan dikte yang mengubah suara menjadi teks.',
           },
           { name: 'Bank darah', text: 'Donor, stok, permintaan transfusi, dan uji kecocokan untuk UTDRS dan BDRS.' },
+          {
+            name: 'Pendukung keputusan',
+            text: 'Menandai organisme tidak lazim, resistansi, dan kemungkinan kontaminasi pada kultur, serta menyarankan tes lanjutan untuk ditinjau petugas.',
+          },
         ],
       },
       {
@@ -354,10 +401,34 @@ const id: SiteContent = {
             name: 'LOINC dan SATUSEHAT',
             text: 'Nama tes dipetakan ke LOINC agar hasil dapat dikirim ke platform Kementerian Kesehatan.',
           },
-          { name: 'Hak akses', text: 'Masuk dengan ID dan kata sandi, dengan izin sesuai peran dan divisi.' },
+          {
+            name: 'Hak akses',
+            text: 'Izin sesuai peran dan divisi, dengan jejak audit yang mencatat siapa yang mengisi, mengubah, atau membatalkan data.',
+          },
+          {
+            name: 'Pengiriman hasil',
+            text: 'Kirim hasil yang sudah disetujui lewat email atau WhatsApp dari satu daftar.',
+          },
+          {
+            name: 'Inventaris',
+            text: 'Stok reagen, permintaan pembelian, transfer, pemeliharaan alat, dan biaya per hasil pemeriksaan.',
+          },
+          {
+            name: 'Dashboard dan laporan',
+            text: 'Jumlah tes, waktu penyelesaian, dan penggunaan alat, per cabang dan departemen.',
+          },
+          {
+            name: 'Antrean dan kios',
+            text: 'Check-in mandiri, tiket antrean, dan layar status langsung untuk pasien.',
+          },
         ],
       },
     ],
+    hosting: 'Bisa. MedQLab dapat berjalan di cloud atau di server Anda sendiri, dan dapat mencakup beberapa lokasi.',
+    support:
+      'Kami mendampingi secara intensif pada masa awal setelah go-live. Setelah itu, tim Anda melaporkan kendala di portal helpdesk MedQAps dan dapat memantau setiap permintaan sampai selesai, sesuai perjanjian tingkat layanan (SLA).',
+    integrations:
+      'Nama tes dipetakan ke LOINC agar hasil dapat dikirim ke SATUSEHAT, platform Kementerian Kesehatan. MedQLab juga mendukung HL7 FHIR, terhubung dengan sistem informasi rumah sakit dan rekam medis elektronik, serta menghasilkan laporan WHONET untuk mikrobiologi.',
     mobile: {
       title: 'Hasil tetap terbaca di luar laboratorium',
       text: 'MedQLab memiliki aplikasi mobile sendiri, jadi tidak perlu kembali ke komputer hanya untuk memeriksa hasil.',

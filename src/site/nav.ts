@@ -8,6 +8,8 @@ export const PAGES = {
   leaders: '/hospital-leaders',
   startups: '/product/startups',
   medqlab: '/product/medqlab',
+  medqlink: '/product/medqlink',
+  medqblood: '/product/medqblood',
 };
 
 export interface MenuItem {
@@ -183,6 +185,21 @@ export function getNav(lang: Lang): SiteNav {
                 href: `${PAGES.medqlab}#modules`,
               },
               {
+                text: tr('Inventory', 'Inventaris'),
+                desc: tr('Reagents, purchasing and maintenance', 'Reagen, pembelian, dan pemeliharaan'),
+                href: `${PAGES.medqlab}#modules`,
+              },
+              {
+                text: tr('Dashboards and Reports', 'Dashboard dan Laporan'),
+                desc: tr('Volumes, turnaround and instrument use', 'Jumlah tes, waktu, dan penggunaan alat'),
+                href: `${PAGES.medqlab}#modules`,
+              },
+              {
+                text: tr('Queue and Kiosk', 'Antrean dan Kios'),
+                desc: tr('Self-service check-in for patients', 'Check-in mandiri untuk pasien'),
+                href: `${PAGES.medqlab}#modules`,
+              },
+              {
                 text: tr('Mobile Apps', 'Aplikasi Mobile'),
                 desc: tr('For doctors, analysts and patients', 'Untuk dokter, analis, dan pasien'),
                 href: `${PAGES.medqlab}#mobile`,
@@ -196,12 +213,12 @@ export function getNav(lang: Lang): SiteNav {
               {
                 text: 'MedQLink',
                 desc: tr('Instrument data into the lab system', 'Data alat ke sistem laboratorium'),
-                href: PAGES.developers,
+                href: PAGES.medqlink,
               },
               {
                 text: 'MedQBlood',
                 desc: tr('Blood bank software', 'Software bank darah'),
-                href: anchor(lang, 'products'),
+                href: PAGES.medqblood,
               },
             ],
           },
@@ -246,12 +263,12 @@ export function getNav(lang: Lang): SiteNav {
               {
                 text: tr('Blood Banks', 'Bank Darah'),
                 desc: tr('Donors, stock and compatibility checks', 'Donor, stok, dan uji kecocokan'),
-                href: anchor(lang, 'products'),
+                href: PAGES.medqblood,
               },
               {
                 text: tr('Instrument Integration', 'Integrasi Alat'),
                 desc: tr('MedQLink and instrument interfaces', 'MedQLink dan antarmuka alat'),
-                href: PAGES.developers,
+                href: PAGES.medqlink,
               },
               {
                 text: 'SATUSEHAT',

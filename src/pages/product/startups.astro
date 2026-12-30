@@ -52,8 +52,8 @@ const slides = [
     logo: p.logo,
     name: p.name,
     text: p.text ?? `Ask us about ${p.name}.`,
-    href: p.href ?? ask(p.name),
-    external: true,
+    href: PAGES[p.logo],
+    external: false,
     pic: 'art',
   })),
 ];

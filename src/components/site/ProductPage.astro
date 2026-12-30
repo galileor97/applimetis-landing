@@ -1,0 +1,385 @@
+---
+// Page layout shared by the MedQBlood and MedQLink product pages. It follows the look of the MedQLab page.
+import { Icon } from 'astro-icon/components';
+import Image from '~/components/common/Image.astro';
+import SitePage from '~/layouts/SitePage.astro';
+import Photo from '~/components/site/Photo.astro';
+import Faq from '~/components/site/Faq.astro';
+import CtaBand from '~/components/site/CtaBand.astro';
+import { CONTENT } from '~/site/content';
+
+interface Entry {
+  name: string;
+  text: string;
+}
+
+export interface Props {
+  meta: { title: string; description: string };
+  /** File name of the product logo in assets/images/products. */
+  logo: string;
+  name: string;
+  title: string;
+  lead: string;
+  /** WhatsApp link used by every button on the page. */
+  ask: string;
+  askLabel: string;
+  intro: { title: string; text: string[]; photo: string };
+  facts?: Array<{ value: string; text: string }>;
+  steps: { title: string; text: string; items: Entry[] };
+  features: { title: string; text: string; items: Array<Entry & { icon: string }> };
+  faq: Array<{ q: string; a: string }>;
+  related: Array<{ name: string; text: string; href: string; link: string }>;
+}
+
+const { meta, logo, name, title, lead, ask, askLabel, intro, facts, steps, features, faq, related } = Astro.props;
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+
+<SitePage title={meta.title} description={meta.description}>
+  <section class="pp-hero">
+    <div class="wrap pp-hero-inner">
+      <Image src={`~/assets/images/products/${logo}.png`} alt={name} height={40} layout="none" class="pp-logo" />
+      <h1 class="pp-h1">{title}</h1>
+      <p class="pp-lead">{lead}</p>
+      <a href={ask} {...ext} class="b b-go">{askLabel}</a>
+    </div>
+  </section>
+
+  <section class="pp-sec">
+    <div class="wrap pp-split">
+      <div class="pp-copy">
+        <h2 class="pp-h2">{intro.title}</h2>
+        {intro.text.map((p) => <p>{p}</p>)}
+        {
+          facts && (
+            <dl class="pp-facts">
+              {facts.map((f) => (
+                <div>
+                  <dt>{f.value}</dt>
+                  <dd>{f.text}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+      </div>
+      <div class="art pp-art" aria-hidden="true">
+        <Photo name={intro.photo} sizes="(min-width: 768px) 50vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="pp-sec pp-dark on-dark">
+    <div class="wrap">
+      <h2 class="pp-h2">{steps.title}</h2>
+      <p class="pp-sub">{steps.text}</p>
+      <ol class="pp-steps" style={`--steps: ${steps.items.length}`}>
+        {
+          steps.items.map((s, i) => (
+            <li>
+              <span class="pp-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h3 class="pp-step-name">{s.name}</h3>
+              <p class="pp-step-text">{s.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="features" class="pp-sec">
+    <div class="wrap">
+      <h2 class="pp-h2">{features.title}</h2>
+      <p class="pp-sub">{features.text}</p>
+      <ul class="pp-grid">
+        {
+          features.items.map((f) => (
+            <li class="pp-card">
+              <Icon name={f.icon} class="pp-icon" />
+              <div>
+                <h3 class="pp-card-name">{f.name}</h3>
+                <p class="pp-card-text">{f.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="pp-sec pp-soft">
+    <div class="wrap">
+      <Faq title="Frequently Asked Questions" items={faq} size="large" openFirst />
+    </div>
+  </section>
+
+  <section class="pp-sec">
+    <div class="wrap">
+      <h2 class="pp-h2">Works with</h2>
+      <ul class="pp-related">
+        {
+          related.map((r) => (
+            <li>
+              <h3 class="pp-rel-name">{r.name}</h3>
+              <p>{r.text}</p>
+              <a href={r.href} class="arrow-link">
+                {r.link}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand
+    outerSection={false}
+    title={`Want to see ${name}?`}
+    primary={{ text: CONTENT.en.ui.whatsapp, href: ask, external: true }}
+  />
+</SitePage>
+
+<style>
+  .pp-hero,
+  .pp-soft {
+    background: var(--aw-color-bg-soft);
+  }
+  .pp-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 360px;
+    padding: 64px 0;
+  }
+  .pp-hero-inner :global(.pp-logo) {
+    width: auto;
+    height: 32px;
+    margin-bottom: 32px;
+  }
+  .pp-h1 {
+    max-width: 760px;
+    font-size: 40px;
+    line-height: 1.2;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--aw-color-primary);
+  }
+  .pp-lead {
+    max-width: 656px;
+    margin: 20px 0 32px;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .pp-sec {
+    padding: 64px 0;
+  }
+  .pp-h2 {
+    max-width: 656px;
+    font-size: 28px;
+    line-height: 1.25;
+    font-weight: 400;
+    color: var(--aw-color-primary);
+  }
+  .pp-sub {
+    max-width: 656px;
+    margin-top: 20px;
+  }
+  .pp-split {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  .pp-copy {
+    display: grid;
+    gap: 16px;
+  }
+  .pp-copy .pp-h2 {
+    margin-bottom: 8px;
+  }
+  .pp-art {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 4px;
+  }
+  .pp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(18 39 109 / 14%);
+  }
+  .pp-facts dt {
+    font-size: 40px;
+    line-height: 48px;
+    color: var(--aw-color-link);
+  }
+  .pp-facts dd {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .pp-dark {
+    background: var(--aw-color-bg-deep);
+    color: #fff;
+  }
+  .pp-dark .pp-h2 {
+    color: #fff;
+  }
+  .pp-steps {
+    display: grid;
+    gap: 0;
+    margin-top: 40px;
+  }
+  .pp-steps li {
+    position: relative;
+    padding: 0 0 28px 56px;
+  }
+  .pp-steps li:last-child {
+    padding-bottom: 0;
+  }
+  /* Line that joins one step to the next */
+  .pp-steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    left: 15px;
+    width: 2px;
+    background: var(--aw-color-line-on-dark);
+  }
+  .pp-num {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--aw-color-brand-sky);
+    color: var(--aw-color-bg-deep);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .pp-step-name {
+    font-size: 18px;
+    line-height: 32px;
+    font-weight: 500;
+  }
+  .pp-step-text {
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-on-dark-muted);
+  }
+
+  .pp-grid {
+    display: grid;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pp-card {
+    display: flex;
+    gap: 20px;
+    padding: 24px;
+    border: 1px solid rgb(18 39 109 / 12%);
+    border-radius: 4px;
+  }
+  .pp-card :global(.pp-icon) {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    color: var(--aw-color-link);
+    stroke-width: 1.4;
+  }
+  .pp-card-name {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--aw-color-primary);
+  }
+  .pp-card-text {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--aw-color-text-muted);
+  }
+
+  .pp-related {
+    display: grid;
+    gap: 40px 52px;
+    margin-top: 40px;
+  }
+  .pp-related li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid rgb(18 39 109 / 14%);
+  }
+  .pp-rel-name {
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--aw-color-primary);
+  }
+
+  @media (width >= 40rem) {
+    .pp-h2 {
+      font-size: 40px;
+      line-height: 1.2;
+    }
+    .pp-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 48rem) {
+    .pp-hero-inner {
+      min-height: 420px;
+    }
+    .pp-h1 {
+      font-size: 52px;
+    }
+    .pp-lead {
+      font-size: 24px;
+    }
+    .pp-split {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+    .pp-related {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (width >= 64rem) {
+    .pp-sec {
+      padding: 96px 0;
+    }
+    .pp-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+  /* Steps run left to right once every one of them fits in a single row */
+  @media (width >= 75rem) {
+    .pp-steps {
+      grid-template-columns: repeat(var(--steps), 1fr);
+      margin-top: 56px;
+    }
+    .pp-steps li,
+    .pp-steps li:last-child {
+      padding: 52px 20px 0 0;
+    }
+    .pp-steps li:not(:last-child)::before {
+      top: 15px;
+      right: 0;
+      bottom: auto;
+      left: 32px;
+      width: auto;
+      height: 2px;
+    }
+  }
+</style>

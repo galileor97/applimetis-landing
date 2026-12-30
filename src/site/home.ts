@@ -63,7 +63,6 @@ export function getHome(lang: Lang): HomeContent {
   const colon = lang === 'zh' ? '：' : ': ';
   const sentences = (...parts: string[]) => parts.join(lang === 'zh' ? '' : ' ');
   const groups = t.medqlab.groups;
-  const ask = (product: string) => whatsappUrl(t.productMessage(product));
 
   const storyLink = tr('Ask for a MedQLab presentation', 'Minta presentasi MedQLab');
   const demo = whatsappUrl(
@@ -109,8 +108,8 @@ export function getHome(lang: Lang): HomeContent {
           tab: groups[0].title,
           title: groups[0].title,
           text: tr(
-            'Worklist, quality control and specimen monitoring: one list from sample to result, with QC checked before results are released.',
-            'Worklist, quality control, dan pemantauan spesimen: satu daftar dari sampel ke hasil, dengan QC diperiksa sebelum hasil dirilis.'
+            'One list from sample to result. Barcodes track each specimen, and QC, instrument flags and earlier results are checked before release.',
+            'Satu daftar dari sampel ke hasil. Barcode melacak setiap spesimen, dan QC, flag alat, serta hasil sebelumnya diperiksa sebelum rilis.'
           ),
           button: tr('See the modules', 'Lihat modul'),
           href: `${PAGES.medqlab}#modules`,
@@ -120,8 +119,8 @@ export function getHome(lang: Lang): HomeContent {
           tab: groups[1].title,
           title: groups[1].title,
           text: tr(
-            'Microbiology, anatomical pathology and blood bank work moves onto electronic worksheets, detailed reports and donor records.',
-            'Mikrobiologi, patologi anatomi, dan bank darah berpindah ke lembar kerja elektronik, laporan rinci, dan catatan donor.'
+            'Microbiology with CLSI interpretation and WHONET reports, anatomical pathology with dictated reports, and blood bank records from donor to transfusion.',
+            'Mikrobiologi dengan interpretasi CLSI dan laporan WHONET, patologi anatomi dengan laporan yang didiktekan, dan catatan bank darah dari donor hingga transfusi.'
           ),
           button: tr('See the modules', 'Lihat modul'),
           href: `${PAGES.medqlab}#modules`,
@@ -131,8 +130,8 @@ export function getHome(lang: Lang): HomeContent {
           tab: groups[2].title,
           title: groups[2].title,
           text: tr(
-            'Billing for every way patients pay, test names mapped to LOINC for SATUSEHAT, and permissions set by role and division.',
-            'Billing untuk semua cara bayar, nama tes dipetakan ke LOINC untuk SATUSEHAT, dan hak akses sesuai peran dan divisi.'
+            'Queue kiosks, billing, reagent stock, dashboards and SATUSEHAT reporting. Approved results go out by email or WhatsApp.',
+            'Kios antrean, billing, stok reagen, dashboard, dan pelaporan SATUSEHAT. Hasil yang disetujui dikirim lewat email atau WhatsApp.'
           ),
           button: tr('See the modules', 'Lihat modul'),
           href: `${PAGES.medqlab}#modules`,
@@ -151,7 +150,7 @@ export function getHome(lang: Lang): HomeContent {
           title: tr('Instrument data that keeps flowing', 'Data alat yang terus mengalir'),
           text: t.family.items[0].text ?? '',
           button: tr('Explore MedQLink', 'Jelajahi MedQLink'),
-          href: PAGES.developers,
+          href: PAGES.medqlink,
           image: 'laptop',
         },
         {
@@ -169,8 +168,8 @@ export function getHome(lang: Lang): HomeContent {
           logo: p.logo,
           name: p.name,
           text: p.text ?? tr('Ask us about {name}.', 'Tanyakan tentang {name}.', { name: p.name }),
-          href: p.href ?? ask(p.name),
-          external: true,
+          href: PAGES[p.logo],
+          external: false,
         })),
       ],
     },
@@ -214,8 +213,8 @@ export function getHome(lang: Lang): HomeContent {
         {
           logo: 'rs-pelabuhan-jakarta',
           name: 'RS Pelabuhan Jakarta',
-          stat: String(groups.flatMap((g) => g.items).length),
-          statText: tr('modules in one laboratory system', 'modul dalam satu sistem laboratorium'),
+          stat: '200+',
+          statText: tr('device types MedQLab can connect to', 'jenis alat yang dapat terhubung ke MedQLab'),
           text: tr(
             'The worklist, quality control, billing and SATUSEHAT reporting all work from the same patient and sample records.',
             'Worklist, kontrol mutu, billing, dan pelaporan SATUSEHAT memakai data pasien dan sampel yang sama.'
@@ -312,8 +311,16 @@ export function getHome(lang: Lang): HomeContent {
           a: sentences(t.medqlab.mobile.text, ...t.medqlab.mobile.roles.map((r) => `${r.name}${colon}${r.text}`)),
         },
         {
-          q: tr('Does MedQLab connect to SATUSEHAT?', 'Apakah MedQLab terhubung ke SATUSEHAT?'),
-          a: groups[2].items[1].text,
+          q: tr('Which systems does MedQLab connect to?', 'MedQLab terhubung ke sistem apa saja?'),
+          a: t.medqlab.integrations,
+        },
+        {
+          q: tr('Can MedQLab run on our own servers?', 'Bisakah MedQLab berjalan di server kami sendiri?'),
+          a: t.medqlab.hosting,
+        },
+        {
+          q: tr('What support do we get after go-live?', 'Dukungan apa yang kami dapat setelah go-live?'),
+          a: t.medqlab.support,
         },
         {
           q: tr('How do lab instruments send their data?', 'Bagaimana alat laboratorium mengirim datanya?'),
