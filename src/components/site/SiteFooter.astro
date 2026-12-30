@@ -1,7 +1,7 @@
 ---
 import logo from '~/assets/images/brand/medqaps-logo-tagline-white.svg';
 import type { Lang } from '~/site/content';
-import { COMPANY } from '~/site/content';
+import { COMPANY, LANGUAGES } from '~/site/content';
 import { getNav, homeHref } from '~/site/nav';
 
 export interface Props {
@@ -11,7 +11,6 @@ export interface Props {
 const { lang } = Astro.props;
 const nav = getNav(lang);
 const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
-const other = lang === 'en' ? '/id' : '/';
 const year = new Date().getFullYear();
 ---
 
@@ -89,9 +88,17 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="wrap foot-legal">
-    <p>© {year} {COMPANY.legalName}. {nav.footer.rights} {lang === 'en' ? 'MedQLab, MedQLink and MedQBlood are products of MedQAps.' : 'MedQLab, MedQLink, dan MedQBlood adalah produk MedQAps.'}</p>
+    <p>© {year} {COMPANY.legalName}. {nav.footer.rights} {nav.footer.products}</p>
     <ul>
-      <li><a href={other} hreflang={lang === 'en' ? 'id' : 'en'} class="font-bold">{nav.footer.language}</a></li>
+      {
+        LANGUAGES.filter((l) => l.code !== lang).map((l) => (
+          <li>
+            <a href={l.path} hreflang={l.tag} lang={l.tag} class="font-bold">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
       <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
       <li><a href="https://medqlab.id/" target="_blank" rel="noopener noreferrer">medqlab.id</a></li>
     </ul>

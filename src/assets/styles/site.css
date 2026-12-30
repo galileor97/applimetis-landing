@@ -296,3 +296,36 @@ body {
 .no-bar::-webkit-scrollbar {
   display: none;
 }
+
+/* Vietnamese: DM Sans and DM Mono lack its accented letters, and stacked accents need taller lines */
+html:lang(vi) {
+  --aw-font-sans: 'Be Vietnam Pro';
+  --aw-font-heading: 'Be Vietnam Pro';
+  --aw-font-mono: 'Be Vietnam Pro';
+}
+html:lang(vi) :is(.t-display, .t-display-xl, .t-h2) {
+  line-height: 1.25;
+}
+
+/* The language name "Tiếng Việt" also appears on pages set in DM Sans */
+a:lang(vi) {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+/* Chinese: DM Sans for Latin letters, then the reader's own Chinese system font */
+html:lang(zh) {
+  --aw-font-sans: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC';
+  --aw-font-heading: var(--aw-font-sans);
+  --aw-font-mono: var(--aw-font-sans);
+}
+html:lang(zh) :is(.t-display, .t-display-xl, .t-h2) {
+  letter-spacing: 0;
+}
+html:lang(zh) .hero-accent {
+  white-space: nowrap;
+}
+
+/* Keeps a single word or character from standing alone on the last line */
+html:is(:lang(vi), :lang(zh)) :is(.t-display, .t-display-xl, .t-h2, .t-h3, .about-title, .strip-label) {
+  text-wrap: balance;
+}

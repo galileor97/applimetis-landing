@@ -1,7 +1,7 @@
 ---
 import logo from '~/assets/images/brand/medqaps-logo.svg';
 import type { Lang } from '~/site/content';
-import { COMPANY } from '~/site/content';
+import { COMPANY, LANGUAGES } from '~/site/content';
 import { getNav, homeHref, anchorHref } from '~/site/nav';
 
 export interface Props {
@@ -14,10 +14,6 @@ const ui = nav.ui;
 const home = homeHref(lang);
 const chatHref = ui.chatHref;
 const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
-const languages = [
-  { code: 'en', label: 'English', href: '/' },
-  { code: 'id', label: 'Indonesia', href: '/id' },
-];
 ---
 
 <site-header>
@@ -58,12 +54,12 @@ const languages = [
           </button>
           <ul class="lang-menu" data-lang-menu hidden>
             {
-              languages.map((l) => (
+              LANGUAGES.map((l) => (
                 <li>
                   <a
-                    href={l.href}
-                    hreflang={l.code}
-                    lang={l.code}
+                    href={l.path}
+                    hreflang={l.tag}
+                    lang={l.tag}
                     class:list={['lang-item', { current: l.code === lang }]}
                     aria-current={l.code === lang ? 'true' : undefined}
                   >
@@ -305,7 +301,7 @@ const languages = [
     top: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
-    width: 130px;
+    min-width: 130px;
     background: #fff;
     box-shadow: 0 8px 24px rgb(18 39 109 / 16%);
     z-index: 60;
@@ -317,6 +313,7 @@ const languages = [
     height: 48px;
     padding: 0 16px;
     font-size: 16px;
+    white-space: nowrap;
     color: var(--aw-color-primary);
   }
   .lang-item:hover {
@@ -329,6 +326,7 @@ const languages = [
   .lang-code {
     font-family: var(--aw-font-mono), monospace;
     font-size: 12px;
+    flex: none;
     width: 24px;
     text-align: center;
     border: 1px solid currentColor;
@@ -388,6 +386,10 @@ const languages = [
     }
     .top-btn {
       padding: 0 8px;
+    }
+    /* Vietnamese menu names are longer */
+    :global(html:lang(vi)) .top-btn {
+      font-size: 14px;
     }
   }
 

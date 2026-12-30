@@ -1,6 +1,6 @@
 # MedQAps website
 
-The company site for PT. MedQAps Global Teknologi, covering its three products: MedQLab, MedQLink and MedQBlood. It is a static site in English and Indonesian, built with Astro and Tailwind CSS.
+The company site for PT. MedQAps Global Teknologi, covering its three products: MedQLab, MedQLink and MedQBlood. It is a static site in English, Indonesian, Vietnamese and Simplified Chinese, built with Astro and Tailwind CSS.
 
 ## Run it locally
 
@@ -11,9 +11,9 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:4321 for English, or http://localhost:4321/id for Indonesian.
+Then open http://localhost:4321 for English, or add `/id` (Indonesian), `/vi` (Vietnamese) or `/zh` (Chinese).
 
-Pages: `/` (English), `/id` (Indonesian), `/developers`, `/hospital-leaders`, `/product/startups` (custom software) and `/product/medqlab`. Addresses come from the file names in `src/pages/`; if you rename one, update the list in `src/site/nav.ts` too.
+Pages: `/` (English), `/id` (Indonesian), `/vi` (Vietnamese), `/zh` (Simplified Chinese), and in English only `/developers`, `/hospital-leaders`, `/product/startups` (custom software) and `/product/medqlab`. Addresses come from the file names in `src/pages/`; if you rename one, update the list in `src/site/nav.ts` too.
 
 ## Build it
 
@@ -37,3 +37,7 @@ Before pushing, run `npm run check` (types, lint and formatting). `npm run fix` 
 ## Credits
 
 Built on the [AstroWind](https://github.com/arthelokyo/astrowind) template, used under the MIT license in [LICENSE.md](./LICENSE.md).
+
+## Languages
+
+English and Indonesian text is in `src/site/content.ts`, `home.ts` and `nav.ts`. Vietnamese and Chinese are in `content.vi.ts`, `content.zh.ts` and `translations.ts`. `translations.ts` is keyed by the English text: if you change an English phrase in `home.ts` or `nav.ts`, change its key there too, or the build stops and names the missing phrase.

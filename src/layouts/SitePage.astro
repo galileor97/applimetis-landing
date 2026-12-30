@@ -2,7 +2,9 @@
 import Layout from '~/layouts/Layout.astro';
 import SiteHeader from '~/components/site/SiteHeader.astro';
 import SiteFooter from '~/components/site/SiteFooter.astro';
+import { languageOf } from '~/site/content';
 import type { Lang } from '~/site/content';
+import { translator } from '~/site/translations';
 
 export interface Props {
   lang?: Lang;
@@ -18,16 +20,16 @@ const { lang = 'en', title, description } = Astro.props;
     title,
     description,
     ignoreTitleTemplate: true,
-    openGraph: { locale: lang === 'id' ? 'id_ID' : 'en_US' },
+    openGraph: { locale: languageOf(lang).locale },
   }}
-  lang={lang}
+  lang={languageOf(lang).tag}
 >
   <Fragment slot="head"><slot name="head" /></Fragment>
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:fixed focus:z-[70] focus:top-2 focus:left-2 focus:bg-white focus:p-3"
   >
-    {lang === 'id' ? 'Langsung ke konten' : 'Skip to main content'}
+    {translator(lang)('Skip to main content', 'Langsung ke konten')}
   </a>
   <SiteHeader lang={lang} />
   <main id="main" class="flex-1">

@@ -1,5 +1,6 @@
-import { COMPANY, whatsappUrl } from './content';
+import { COMPANY, languageOf, whatsappUrl } from './content';
 import type { Lang } from './content';
+import { translator } from './translations';
 
 /** Page addresses. The four audience pages keep the addresses of the layout they follow. */
 export const PAGES = {
@@ -43,88 +44,90 @@ export interface SiteNav {
     chatHref: string;
   };
   footer: {
-    language: string;
+    products: string;
     rights: string;
     hours: string;
   };
 }
 
-const home = (lang: Lang) => (lang === 'id' ? '/id' : '/');
-const anchor = (lang: Lang, id: string) => `${lang === 'id' ? '/id' : '/'}#${id}`;
+const home = (lang: Lang) => languageOf(lang).path;
+const anchor = (lang: Lang, id: string) => `${home(lang)}#${id}`;
 
 export function getNav(lang: Lang): SiteNav {
-  const en = lang === 'en';
+  const tr = translator(lang);
   const chat = whatsappUrl(
-    en
-      ? 'Hello MedQAps, I would like to know more about your products and services.'
-      : 'Halo MedQAps, saya ingin mengetahui lebih lanjut tentang produk dan layanan Anda.'
+    tr(
+      'Hello MedQAps, I would like to know more about your products and services.',
+      'Halo MedQAps, saya ingin mengetahui lebih lanjut tentang produk dan layanan Anda.'
+    )
   );
   const demo = whatsappUrl(
-    en
-      ? 'Hello MedQAps, I would like a MedQLab presentation.'
-      : 'Halo MedQAps, saya ingin presentasi MedQLab.'
+    tr('Hello MedQAps, I would like a MedQLab presentation.', 'Halo MedQAps, saya ingin presentasi MedQLab.')
   );
 
   return {
     ui: {
-      contact: en ? 'Contact Us' : 'Kontak',
+      contact: tr('Contact Us', 'Kontak'),
       email: 'Email',
-      cta: en ? 'Chat on WhatsApp' : 'Chat via WhatsApp',
-      ready: en ? 'Ready to get started?' : 'Siap memulai?',
-      demo: en ? 'Ask for a MedQLab demo' : 'Minta demo MedQLab',
-      language: en ? 'Switch language. Current Language - English' : 'Switch language. Current Language - Indonesia',
-      openMenu: en ? 'Open menu' : 'Buka menu',
-      closeMenu: en ? 'Close menu' : 'Tutup menu',
-      home: en ? 'MedQAps home' : 'Beranda MedQAps',
+      cta: tr('Chat on WhatsApp', 'Chat via WhatsApp'),
+      ready: tr('Ready to get started?', 'Siap memulai?'),
+      demo: tr('Ask for a MedQLab demo', 'Minta demo MedQLab'),
+      language: tr('Switch language. Current Language - English', 'Switch language. Current Language - Indonesia'),
+      openMenu: tr('Open menu', 'Buka menu'),
+      closeMenu: tr('Close menu', 'Tutup menu'),
+      home: tr('MedQAps home', 'Beranda MedQAps'),
       chatHref: chat,
     },
     footer: {
-      language: en ? 'Baca dalam Bahasa Indonesia' : 'Read in English',
-      rights: en ? 'All rights reserved.' : 'Hak cipta dilindungi.',
-      hours: en ? 'Monday to Friday, 08:00 to 17:00' : 'Senin sampai Jumat, 08.00 sampai 17.00',
+      products: tr(
+        'MedQLab, MedQLink and MedQBlood are products of MedQAps.',
+        'MedQLab, MedQLink, dan MedQBlood adalah produk MedQAps.'
+      ),
+      rights: tr('All rights reserved.', 'Hak cipta dilindungi.'),
+      hours: tr('Monday to Friday, 08:00 to 17:00', 'Senin sampai Jumat, 08.00 sampai 17.00'),
     },
     menus: [
       {
-        text: en ? 'Why MedQAps' : 'Mengapa MedQAps',
+        text: tr('Why MedQAps', 'Mengapa MedQAps'),
         groups: [
           {
-            title: en ? 'Discover' : 'Jelajahi',
+            title: tr('Discover', 'Jelajahi'),
             span: 3,
             items: [
-              { text: en ? 'For Developers' : 'Untuk Developer', href: PAGES.developers },
-              { text: en ? 'For Hospital Leaders' : 'Untuk Pimpinan RS', href: PAGES.leaders },
-              { text: en ? 'For Startups' : 'Untuk Startup', href: PAGES.startups },
-              { text: en ? 'MedQLab Platform' : 'Platform MedQLab', href: PAGES.medqlab },
+              { text: tr('For Developers', 'Untuk Developer'), href: PAGES.developers },
+              { text: tr('For Hospital Leaders', 'Untuk Pimpinan RS'), href: PAGES.leaders },
+              { text: tr('For Startups', 'Untuk Startup'), href: PAGES.startups },
+              { text: tr('MedQLab Platform', 'Platform MedQLab'), href: PAGES.medqlab },
             ],
           },
           {
-            title: en ? 'Customers' : 'Pelanggan',
+            title: tr('Customers', 'Pelanggan'),
             span: 3,
-            items: [{ text: en ? 'Our Clients' : 'Klien Kami', href: anchor(lang, 'clients') }],
+            items: [{ text: tr('Our Clients', 'Klien Kami'), href: anchor(lang, 'clients') }],
           },
           {
-            title: en ? 'Company' : 'Perusahaan',
+            title: tr('Company', 'Perusahaan'),
             span: 6,
             cols: 2,
             items: [
               {
-                text: en ? 'About MedQAps' : 'Tentang MedQAps',
-                desc: en ? 'The software company behind MedQ' : 'Perusahaan software di balik MedQ',
+                text: tr('About MedQAps', 'Tentang MedQAps'),
+                desc: tr('The software company behind MedQ', 'Perusahaan software di balik MedQ'),
                 href: anchor(lang, 'about'),
               },
               {
-                text: en ? 'Custom Software' : 'Software Khusus',
-                desc: en ? 'Web, mobile and integration projects' : 'Proyek web, mobile, dan integrasi',
+                text: tr('Custom Software', 'Software Khusus'),
+                desc: tr('Web, mobile and integration projects', 'Proyek web, mobile, dan integrasi'),
                 href: anchor(lang, 'services'),
               },
               {
-                text: en ? 'Vision and Mission' : 'Visi dan Misi',
-                desc: en ? 'What we work towards' : 'Tujuan kami',
+                text: tr('Vision and Mission', 'Visi dan Misi'),
+                desc: tr('What we work towards', 'Tujuan kami'),
                 href: anchor(lang, 'about'),
               },
               {
-                text: en ? 'Contact' : 'Kontak',
-                desc: en ? 'WhatsApp, email and our office' : 'WhatsApp, email, dan kantor kami',
+                text: tr('Contact', 'Kontak'),
+                desc: tr('WhatsApp, email and our office', 'WhatsApp, email, dan kantor kami'),
                 href: anchor(lang, 'contact'),
               },
             ],
@@ -132,7 +135,7 @@ export function getNav(lang: Lang): SiteNav {
         ],
       },
       {
-        text: en ? 'Product' : 'Produk',
+        text: tr('Product', 'Produk'),
         groups: [
           {
             title: 'MedQLab',
@@ -140,81 +143,81 @@ export function getNav(lang: Lang): SiteNav {
             cols: 2,
             items: [
               {
-                text: en ? 'Platform Overview' : 'Ringkasan Platform',
-                desc: en ? 'Laboratory information system' : 'Sistem informasi laboratorium',
+                text: tr('Platform Overview', 'Ringkasan Platform'),
+                desc: tr('Laboratory information system', 'Sistem informasi laboratorium'),
                 href: PAGES.medqlab,
               },
               {
-                text: 'Worklist',
-                desc: en ? 'One list from sample to result' : 'Satu daftar dari sampel ke hasil',
+                text: tr('Worklist', 'Worklist'),
+                desc: tr('One list from sample to result', 'Satu daftar dari sampel ke hasil'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
-                text: 'Quality Control',
-                desc: en ? 'Westgard Rules and Six Sigma' : 'Westgard Rules dan Six Sigma',
+                text: tr('Quality Control', 'Quality Control'),
+                desc: tr('Westgard Rules and Six Sigma', 'Westgard Rules dan Six Sigma'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
-                text: en ? 'Microbiology' : 'Mikrobiologi',
-                desc: en ? 'Electronic worksheets and approval' : 'Lembar kerja elektronik dan persetujuan',
+                text: tr('Microbiology', 'Mikrobiologi'),
+                desc: tr('Electronic worksheets and approval', 'Lembar kerja elektronik dan persetujuan'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
-                text: en ? 'Anatomical Pathology' : 'Patologi Anatomi',
-                desc: en ? 'Detailed reports and turnaround times' : 'Laporan rinci dan waktu penyelesaian',
+                text: tr('Anatomical Pathology', 'Patologi Anatomi'),
+                desc: tr('Detailed reports and turnaround times', 'Laporan rinci dan waktu penyelesaian'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
-                text: en ? 'Blood Bank' : 'Bank Darah',
-                desc: en ? 'For UTDRS and BDRS units' : 'Untuk UTDRS dan BDRS',
+                text: tr('Blood Bank', 'Bank Darah'),
+                desc: tr('For UTDRS and BDRS units', 'Untuk UTDRS dan BDRS'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
-                text: 'Billing',
-                desc: en ? 'Cash, card, insurance and QRIS' : 'Tunai, kartu, asuransi, dan QRIS',
+                text: tr('Billing', 'Billing'),
+                desc: tr('Cash, card, insurance and QRIS', 'Tunai, kartu, asuransi, dan QRIS'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
                 text: 'LOINC & SATUSEHAT',
-                desc: en ? 'Results sent to the Ministry of Health' : 'Hasil dikirim ke Kementerian Kesehatan',
+                desc: tr('Results sent to the Ministry of Health', 'Hasil dikirim ke Kementerian Kesehatan'),
                 href: `${PAGES.medqlab}#modules`,
               },
               {
-                text: en ? 'Mobile Apps' : 'Aplikasi Mobile',
-                desc: en ? 'For doctors, analysts and patients' : 'Untuk dokter, analis, dan pasien',
+                text: tr('Mobile Apps', 'Aplikasi Mobile'),
+                desc: tr('For doctors, analysts and patients', 'Untuk dokter, analis, dan pasien'),
                 href: `${PAGES.medqlab}#mobile`,
               },
             ],
           },
           {
-            title: en ? 'MedQ Family' : 'Keluarga MedQ',
+            title: tr('MedQ Family', 'Keluarga MedQ'),
             span: 3,
             items: [
               {
                 text: 'MedQLink',
-                desc: en ? 'Instrument data into the lab system' : 'Data alat ke sistem laboratorium',
+                desc: tr('Instrument data into the lab system', 'Data alat ke sistem laboratorium'),
                 href: PAGES.developers,
               },
               {
                 text: 'MedQBlood',
-                desc: en ? 'Blood bank software' : 'Software bank darah',
+                desc: tr('Blood bank software', 'Software bank darah'),
                 href: anchor(lang, 'products'),
               },
             ],
           },
           {
-            title: en ? 'Learn More' : 'Selengkapnya',
+            title: tr('Learn More', 'Selengkapnya'),
             span: 3,
             items: [
               {
                 text: 'medqlab.id',
-                desc: en ? 'The MedQLab website' : 'Situs web MedQLab',
+                desc: tr('The MedQLab website', 'Situs web MedQLab'),
                 href: 'https://medqlab.id/',
                 external: true,
               },
               {
-                text: en ? 'MedQLab Brochure' : 'Brosur MedQLab',
-                desc: en ? 'Every module on a few pages' : 'Semua modul dalam beberapa halaman',
+                text: tr('MedQLab Brochure', 'Brosur MedQLab'),
+                desc: tr('Every module on a few pages', 'Semua modul dalam beberapa halaman'),
                 href: COMPANY.brochureUrl,
                 external: true,
               },
@@ -223,84 +226,84 @@ export function getNav(lang: Lang): SiteNav {
         ],
       },
       {
-        text: en ? 'Solutions' : 'Solusi',
+        text: tr('Solutions', 'Solusi'),
         groups: [
           {
-            title: en ? 'For Labs and Hospitals' : 'Untuk Lab dan RS',
+            title: tr('For Labs and Hospitals', 'Untuk Lab dan RS'),
             span: 6,
             cols: 2,
             items: [
               {
-                text: en ? 'Hospital Laboratories' : 'Laboratorium Rumah Sakit',
-                desc: en ? 'Public, regional and university hospitals' : 'RS umum, daerah, dan universitas',
+                text: tr('Hospital Laboratories', 'Laboratorium Rumah Sakit'),
+                desc: tr('Public, regional and university hospitals', 'RS umum, daerah, dan universitas'),
                 href: PAGES.leaders,
               },
               {
-                text: en ? 'Clinical Laboratories' : 'Laboratorium Klinik',
-                desc: en ? 'Private labs and clinics' : 'Lab swasta dan klinik',
+                text: tr('Clinical Laboratories', 'Laboratorium Klinik'),
+                desc: tr('Private labs and clinics', 'Lab swasta dan klinik'),
                 href: PAGES.medqlab,
               },
               {
-                text: en ? 'Blood Banks' : 'Bank Darah',
-                desc: en ? 'Donors, stock and compatibility checks' : 'Donor, stok, dan uji kecocokan',
+                text: tr('Blood Banks', 'Bank Darah'),
+                desc: tr('Donors, stock and compatibility checks', 'Donor, stok, dan uji kecocokan'),
                 href: anchor(lang, 'products'),
               },
               {
-                text: en ? 'Instrument Integration' : 'Integrasi Alat',
-                desc: en ? 'MedQLink and instrument interfaces' : 'MedQLink dan antarmuka alat',
+                text: tr('Instrument Integration', 'Integrasi Alat'),
+                desc: tr('MedQLink and instrument interfaces', 'MedQLink dan antarmuka alat'),
                 href: PAGES.developers,
               },
               {
                 text: 'SATUSEHAT',
-                desc: en ? 'Reporting to the national platform' : 'Pelaporan ke platform nasional',
+                desc: tr('Reporting to the national platform', 'Pelaporan ke platform nasional'),
                 href: `${PAGES.medqlab}#modules`,
               },
             ],
           },
           {
-            title: en ? 'Custom Software' : 'Software Khusus',
+            title: tr('Custom Software', 'Software Khusus'),
             span: 6,
             cols: 2,
             items: [
-              { text: en ? 'Web Development' : 'Pengembangan Web', href: `${PAGES.startups}#services` },
-              { text: en ? 'Android Development' : 'Pengembangan Android', href: `${PAGES.startups}#services` },
-              { text: en ? 'iOS Development' : 'Pengembangan iOS', href: `${PAGES.startups}#services` },
-              { text: en ? 'Web Design' : 'Desain Web', href: `${PAGES.startups}#services` },
-              { text: en ? 'IT Consulting' : 'Konsultasi IT', href: `${PAGES.startups}#services` },
-              { text: en ? 'Hardware Development' : 'Pengembangan Hardware', href: `${PAGES.startups}#services` },
+              { text: tr('Web Development', 'Pengembangan Web'), href: `${PAGES.startups}#services` },
+              { text: tr('Android Development', 'Pengembangan Android'), href: `${PAGES.startups}#services` },
+              { text: tr('iOS Development', 'Pengembangan iOS'), href: `${PAGES.startups}#services` },
+              { text: tr('Web Design', 'Desain Web'), href: `${PAGES.startups}#services` },
+              { text: tr('IT Consulting', 'Konsultasi IT'), href: `${PAGES.startups}#services` },
+              { text: tr('Hardware Development', 'Pengembangan Hardware'), href: `${PAGES.startups}#services` },
             ],
           },
         ],
       },
       {
-        text: en ? 'Resources' : 'Sumber',
+        text: tr('Resources', 'Sumber'),
         groups: [
           {
-            title: en ? 'Learn' : 'Pelajari',
+            title: tr('Learn', 'Pelajari'),
             span: 4,
             items: [
               {
-                text: en ? 'MedQLab Brochure' : 'Brosur MedQLab',
-                desc: en ? 'Modules, apps and integrations' : 'Modul, aplikasi, dan integrasi',
+                text: tr('MedQLab Brochure', 'Brosur MedQLab'),
+                desc: tr('Modules, apps and integrations', 'Modul, aplikasi, dan integrasi'),
                 href: COMPANY.brochureUrl,
                 external: true,
               },
               {
                 text: 'medqlab.id',
-                desc: en ? 'Product news and details' : 'Berita dan detail produk',
+                desc: tr('Product news and details', 'Berita dan detail produk'),
                 href: 'https://medqlab.id/',
                 external: true,
               },
             ],
           },
           {
-            title: en ? 'Support' : 'Bantuan',
+            title: tr('Support', 'Bantuan'),
             span: 4,
             items: [
               { text: 'WhatsApp', desc: COMPANY.whatsappDisplay, href: chat, external: true },
               { text: 'Email', desc: COMPANY.email, href: `mailto:${COMPANY.email}` },
               {
-                text: en ? 'Our Office' : 'Kantor Kami',
+                text: tr('Our Office', 'Kantor Kami'),
                 desc: 'Tangerang, Banten',
                 href: COMPANY.mapUrl,
                 external: true,
@@ -308,12 +311,12 @@ export function getNav(lang: Lang): SiteNav {
             ],
           },
           {
-            title: en ? 'Questions' : 'Pertanyaan',
+            title: tr('Questions', 'Pertanyaan'),
             span: 4,
             items: [
               {
-                text: en ? 'Frequently Asked Questions' : 'Pertanyaan Umum',
-                desc: en ? 'MedQLab, services and support' : 'MedQLab, layanan, dan bantuan',
+                text: tr('Frequently Asked Questions', 'Pertanyaan Umum'),
+                desc: tr('MedQLab, services and support', 'MedQLab, layanan, dan bantuan'),
                 href: anchor(lang, 'faq'),
               },
             ],
@@ -321,29 +324,27 @@ export function getNav(lang: Lang): SiteNav {
         ],
       },
       {
-        text: en ? 'About' : 'Tentang',
+        text: tr('About', 'Tentang'),
         groups: [
           {
-            title: en ? 'Company' : 'Perusahaan',
+            title: tr('Company', 'Perusahaan'),
             span: 4,
             items: [
-              { text: en ? 'Who We Are' : 'Siapa Kami', href: anchor(lang, 'about') },
-              { text: en ? 'Vision and Mission' : 'Visi dan Misi', href: anchor(lang, 'about') },
-              { text: en ? 'Contact Us' : 'Hubungi Kami', href: anchor(lang, 'contact') },
+              { text: tr('Who We Are', 'Siapa Kami'), href: anchor(lang, 'about') },
+              { text: tr('Vision and Mission', 'Visi dan Misi'), href: anchor(lang, 'about') },
+              { text: tr('Contact Us', 'Hubungi Kami'), href: anchor(lang, 'contact') },
             ],
           },
           {
-            title: en ? 'Office' : 'Kantor',
+            title: tr('Office', 'Kantor'),
             span: 4,
-            items: [
-              { text: COMPANY.address[0], href: COMPANY.mapUrl, external: true, desc: COMPANY.address[1] },
-            ],
+            items: [{ text: COMPANY.address[0], href: COMPANY.mapUrl, external: true, desc: COMPANY.address[1] }],
           },
           {
-            title: en ? 'Get in Touch' : 'Hubungi',
+            title: tr('Get in Touch', 'Hubungi'),
             span: 4,
             items: [
-              { text: en ? 'Ask for a demo' : 'Minta demo', href: demo, external: true },
+              { text: tr('Ask for a demo', 'Minta demo'), href: demo, external: true },
               { text: COMPANY.email, href: `mailto:${COMPANY.email}` },
             ],
           },
@@ -357,7 +358,8 @@ export const homeHref = home;
 export const anchorHref = anchor;
 export const demoUrl = (lang: Lang) =>
   whatsappUrl(
-    lang === 'en'
-      ? 'Hello MedQAps, I would like a MedQLab presentation.'
-      : 'Halo MedQAps, saya ingin presentasi MedQLab.'
+    translator(lang)(
+      'Hello MedQAps, I would like a MedQLab presentation.',
+      'Halo MedQAps, saya ingin presentasi MedQLab.'
+    )
   );

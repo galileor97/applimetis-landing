@@ -1,4 +1,17 @@
-export type Lang = 'en' | 'id';
+import { vi } from './content.vi';
+import { zh } from './content.zh';
+
+export type Lang = 'en' | 'id' | 'vi' | 'zh';
+
+/** Every language of the home page. `tag` is the code browsers and search engines read. */
+export const LANGUAGES: Array<{ code: Lang; tag: string; locale: string; label: string; path: string }> = [
+  { code: 'en', tag: 'en', locale: 'en_US', label: 'English', path: '/' },
+  { code: 'id', tag: 'id', locale: 'id_ID', label: 'Indonesia', path: '/id' },
+  { code: 'vi', tag: 'vi', locale: 'vi_VN', label: 'Tiếng Việt', path: '/vi' },
+  { code: 'zh', tag: 'zh-Hans', locale: 'zh_CN', label: '简体中文', path: '/zh' },
+];
+
+export const languageOf = (lang: Lang) => LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
 export const COMPANY = {
   legalName: 'PT. MedQAps Global Teknologi',
@@ -415,4 +428,4 @@ const id: SiteContent = {
   },
 };
 
-export const CONTENT: Record<Lang, SiteContent> = { en, id };
+export const CONTENT: Record<Lang, SiteContent> = { en, id, vi, zh };
