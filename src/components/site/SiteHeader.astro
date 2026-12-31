@@ -79,7 +79,14 @@ const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopen
               <a href={chatHref} target="_blank" rel="noopener noreferrer" class="b b-go head-cta">{ui.cta}</a>
             </li>
           </ul>
-          <button type="button" class="burger" data-burger aria-expanded="false" aria-controls="mobile-menu">
+          <button
+            type="button"
+            class="burger"
+            data-burger
+            data-close={ui.closeMenu}
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
             <span class="sr-only" data-burger-label>{ui.openMenu}</span>
             <span class="burger-lines" aria-hidden="true"></span>
           </button>
@@ -573,7 +580,8 @@ const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopen
       const burger = this.querySelector<HTMLButtonElement>('[data-burger]');
       const burgerLabel = this.querySelector<HTMLElement>('[data-burger-label]');
       const mobile = this.querySelector<HTMLElement>('[data-mobile]');
-      const openText = burger?.dataset.open ?? burgerLabel?.textContent ?? 'Open menu';
+      const openText = burgerLabel?.textContent ?? '';
+      const closeText = burger?.dataset.close ?? '';
       let hoverTimer: number | undefined;
 
       const openMenu = (index: number | null) => {
@@ -590,7 +598,7 @@ const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopen
         if (!burger || !mobile) return;
         mobile.hidden = !open;
         burger.setAttribute('aria-expanded', String(open));
-        if (burgerLabel) burgerLabel.textContent = open ? 'Close menu' : openText;
+        if (burgerLabel) burgerLabel.textContent = open ? closeText : openText;
         document.documentElement.style.overflow = open ? 'hidden' : '';
       };
 
@@ -638,6 +646,18 @@ const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopen
           burger.focus();
         }
       };
+      // Changing language keeps the reader at the section they are in. Every language uses the same section ids.
+      // Runs in the capture phase, before Astro's router reads the address.
+      const onLanguage = (e: MouseEvent) => {
+        const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[hreflang]');
+        if (!link) return;
+        const current = Array.from(document.querySelectorAll('main section[id], main #faq'))
+          .filter((section) => section.getBoundingClientRect().top <= window.innerHeight / 3)
+          .pop();
+        link.hash = current?.id ?? '';
+      };
+      document.addEventListener('click', onLanguage, true);
+      this.cleanup.push(() => document.removeEventListener('click', onLanguage, true));
       document.addEventListener('click', onDoc);
       document.addEventListener('keydown', onKey);
       this.cleanup.push(() => document.removeEventListener('click', onDoc));
