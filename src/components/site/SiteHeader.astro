@@ -651,7 +651,7 @@ const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopen
       const onLanguage = (e: MouseEvent) => {
         const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[hreflang]');
         if (!link) return;
-        const current = Array.from(document.querySelectorAll('main section[id], main #faq'))
+        const current = Array.from(document.querySelectorAll('main section[id]'))
           .filter((section) => section.getBoundingClientRect().top <= window.innerHeight / 3)
           .pop();
         link.hash = current?.id ?? '';
