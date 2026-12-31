@@ -1,0 +1,118 @@
+---
+// Facts come from the inventory, dashboard and queue slides of the MedQLab 2026 presentation.
+import ProductPage from '~/components/site/ProductPage.astro';
+import { demoUrl, PAGES } from '~/site/nav';
+---
+
+<ProductPage
+  meta={{
+    title: 'Inventory, dashboards and queue in MedQLab | MedQAps',
+    description:
+      'MedQLab for lab managers: reagent stock and purchasing, instrument maintenance, cost per test, dashboards by branch, and self-service kiosks for patients.',
+  }}
+  logo="medqlab"
+  name="MedQLab"
+  title="Run the laboratory, not only the tests"
+  lead="Stock, costs, reports and the patient queue in one system."
+  ask={demoUrl('en')}
+  askLabel="Ask for a demo"
+  intro={{
+    title: 'Know what you have and what it costs',
+    text: [
+      'MedQLab records the materials, tools and reagents the lab uses: how many are left, in which unit, where they are stored and whether they are available.',
+      'It also works out the cost per reportable result (CPRR), so managers can see what each test uses.',
+    ],
+    photo: 'sample-tubes',
+  }}
+  steps={{
+    title: 'From request to use',
+    text: 'Purchasing and stock are linked, so staff can follow each item.',
+    items: [
+      { name: 'Purchase request', text: 'Staff ask for what they need.' },
+      { name: 'Quotation (RFQ)', text: 'Suppliers are asked for a price.' },
+      { name: 'Purchase order', text: 'The order is placed and tracked.' },
+      { name: 'Transfer', text: 'Materials move to the place that needs them.' },
+      { name: 'Use', text: 'Quantities used go into the cost reports.' },
+    ],
+  }}
+  features={{
+    title: 'For managers, staff and patients',
+    text: 'Three parts of daily work outside the test itself.',
+    items: [
+      {
+        icon: 'tabler:package',
+        name: 'Stock',
+        text: 'Quantity, unit, storage location and availability of every item.',
+      },
+      {
+        icon: 'tabler:tool',
+        name: 'Instrument maintenance',
+        text: 'Plan preventive work and record repairs.',
+      },
+      {
+        icon: 'tabler:report-money',
+        name: 'Cost reports',
+        text: 'Cost per reportable result and cost of goods (HPP).',
+      },
+      {
+        icon: 'tabler:target',
+        name: 'Results against targets',
+        text: 'Compare the number of tests with the target for the month.',
+      },
+      {
+        icon: 'tabler:map-pin',
+        name: 'Branches and areas',
+        text: 'Compare locations on charts and a map.',
+      },
+      {
+        icon: 'tabler:file-export',
+        name: 'Custom reports',
+        text: 'Filter by test, department or branch, then export the report.',
+      },
+      {
+        icon: 'tabler:device-desktop',
+        name: 'Self-service kiosk',
+        text: 'Patients register, check in and print a queue ticket themselves.',
+      },
+      {
+        icon: 'tabler:ticket',
+        name: 'Queue screens',
+        text: 'Patients see their place in the queue and whether their test is finished.',
+      },
+      {
+        icon: 'tabler:list-check',
+        name: 'Queue dashboard',
+        text: 'Staff see what is waiting, from check-in to result verification.',
+      },
+    ],
+  }}
+  faq={[
+    {
+      q: 'What is CPRR?',
+      a: 'Cost per reportable result: the cost of the reagents and materials used to produce one result that goes to a patient.',
+    },
+    {
+      q: 'Can we compare branches?',
+      a: 'Yes. Dashboards show test volumes, turnaround times and instrument use by branch and department.',
+    },
+    {
+      q: 'Can new patients register at the kiosk?',
+      a: 'Yes. They can register, check in, print a ticket and follow the queue.',
+    },
+  ]}
+  ctaTitle="Want to see lab operations in MedQLab?"
+  related={[
+    {
+      name: 'MedQLab',
+      text: 'The laboratory information system these parts belong to.',
+      href: PAGES.medqlab,
+      link: 'Explore MedQLab',
+    },
+    {
+      name: 'For hospital leaders',
+      text: 'What MedQLab changes for the people who run the hospital.',
+      href: PAGES.leaders,
+      link: 'See the overview',
+    },
+  ]}
+/>

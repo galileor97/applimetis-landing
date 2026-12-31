@@ -1,5 +1,6 @@
 ---
-// Page layout shared by the MedQBlood and MedQLink product pages. It follows the look of the MedQLab page.
+// Page layout shared by the MedQBlood and MedQLink pages and the pages about parts of MedQLab.
+// It follows the look of the MedQLab page.
 import { Icon } from 'astro-icon/components';
 import Image from '~/components/common/Image.astro';
 import SitePage from '~/layouts/SitePage.astro';
@@ -17,6 +18,7 @@ export interface Props {
   meta: { title: string; description: string };
   /** File name of the product logo in assets/images/products. */
   logo: string;
+  /** Product the logo belongs to. */
   name: string;
   title: string;
   lead: string;
@@ -28,10 +30,13 @@ export interface Props {
   steps: { title: string; text: string; items: Entry[] };
   features: { title: string; text: string; items: Array<Entry & { icon: string }> };
   faq: Array<{ q: string; a: string }>;
+  /** Question above the last button. */
+  ctaTitle?: string;
   related: Array<{ name: string; text: string; href: string; link: string }>;
 }
 
-const { meta, logo, name, title, lead, ask, askLabel, intro, facts, steps, features, faq, related } = Astro.props;
+const { meta, logo, name, title, lead, ask, askLabel, intro, facts, steps, features, faq, related, ctaTitle } =
+  Astro.props;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
@@ -136,7 +141,7 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
   <CtaBand
     outerSection={false}
-    title={`Want to see ${name}?`}
+    title={ctaTitle ?? `Want to see ${name}?`}
     primary={{ text: CONTENT.en.ui.whatsapp, href: ask, external: true }}
   />
 </SitePage>

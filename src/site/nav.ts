@@ -8,6 +8,10 @@ export const PAGES = {
   leaders: '/hospital-leaders',
   startups: '/product/startups',
   medqlab: '/product/medqlab',
+  clinical: '/product/clinical-pathology',
+  microbiology: '/product/microbiology',
+  anatomical: '/product/anatomical-pathology',
+  operations: '/product/lab-operations',
   medqlink: '/product/medqlink',
   medqblood: '/product/medqblood',
 };
@@ -152,27 +156,27 @@ export function getNav(lang: Lang): SiteNav {
               {
                 text: tr('Worklist', 'Worklist'),
                 desc: tr('One list from sample to result', 'Satu daftar dari sampel ke hasil'),
-                href: `${PAGES.medqlab}#modules`,
+                href: `${PAGES.clinical}#process`,
               },
               {
                 text: tr('Quality Control', 'Quality Control'),
                 desc: tr('Westgard Rules and Six Sigma', 'Westgard Rules dan Six Sigma'),
-                href: `${PAGES.medqlab}#modules`,
+                href: `${PAGES.clinical}#features`,
               },
               {
                 text: tr('Microbiology', 'Mikrobiologi'),
                 desc: tr('Electronic worksheets and approval', 'Lembar kerja elektronik dan persetujuan'),
-                href: `${PAGES.medqlab}#modules`,
+                href: PAGES.microbiology,
               },
               {
                 text: tr('Anatomical Pathology', 'Patologi Anatomi'),
                 desc: tr('Detailed reports and turnaround times', 'Laporan rinci dan waktu penyelesaian'),
-                href: `${PAGES.medqlab}#modules`,
+                href: PAGES.anatomical,
               },
               {
                 text: tr('Blood Bank', 'Bank Darah'),
                 desc: tr('For UTDRS and BDRS units', 'Untuk UTDRS dan BDRS'),
-                href: `${PAGES.medqlab}#modules`,
+                href: PAGES.medqblood,
               },
               {
                 text: tr('Billing', 'Billing'),
@@ -187,17 +191,17 @@ export function getNav(lang: Lang): SiteNav {
               {
                 text: tr('Inventory', 'Inventaris'),
                 desc: tr('Reagents, purchasing and maintenance', 'Reagen, pembelian, dan pemeliharaan'),
-                href: `${PAGES.medqlab}#modules`,
+                href: `${PAGES.operations}#features`,
               },
               {
                 text: tr('Dashboards and Reports', 'Dashboard dan Laporan'),
                 desc: tr('Volumes, turnaround and instrument use', 'Jumlah tes, waktu, dan penggunaan alat'),
-                href: `${PAGES.medqlab}#modules`,
+                href: `${PAGES.operations}#features`,
               },
               {
                 text: tr('Queue and Kiosk', 'Antrean dan Kios'),
                 desc: tr('Self-service check-in for patients', 'Check-in mandiri untuk pasien'),
-                href: `${PAGES.medqlab}#modules`,
+                href: `${PAGES.operations}#features`,
               },
               {
                 text: tr('Mobile Apps', 'Aplikasi Mobile'),
@@ -226,6 +230,11 @@ export function getNav(lang: Lang): SiteNav {
             title: tr('Learn More', 'Selengkapnya'),
             span: 3,
             items: [
+              {
+                text: tr('Security and Compliance', 'Keamanan dan Kepatuhan'),
+                desc: tr('ISO 27001 and laboratory rules', 'ISO 27001 dan aturan laboratorium'),
+                href: `${PAGES.medqlab}#security`,
+              },
               {
                 text: 'medqlab.id',
                 desc: tr('The MedQLab website', 'Situs web MedQLab'),

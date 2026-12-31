@@ -222,6 +222,8 @@ const PHRASES: Record<string, { vi: string; zh: string }> = {
   },
 
   // From the MedQLab 2026 presentation
+  'Security and Compliance': { vi: 'Bảo mật và tuân thủ', zh: '安全与合规' },
+  'ISO 27001 and laboratory rules': { vi: 'ISO 27001 và quy định phòng xét nghiệm', zh: 'ISO 27001 与实验室法规' },
   'One list from sample to result. Barcodes track each specimen, and QC, instrument flags and earlier results are checked before release.':
     {
       vi: 'Một danh sách từ mẫu đến kết quả. Mã vạch theo dõi từng mẫu; QC, cờ cảnh báo của thiết bị và kết quả trước đó được kiểm tra trước khi trả kết quả.',

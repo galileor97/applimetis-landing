@@ -1,0 +1,118 @@
+---
+// Facts come from the pathology anatomy and voice reporting slides of the MedQLab 2026 presentation.
+import ProductPage from '~/components/site/ProductPage.astro';
+import { demoUrl, PAGES } from '~/site/nav';
+---
+
+<ProductPage
+  meta={{
+    title: 'Anatomical pathology in MedQLab | MedQAps',
+    description:
+      'MedQLab for anatomical pathology: specimen, block and slide tracking, structured reports, voice to text, antibody mapping and turnaround time.',
+  }}
+  logo="medqlab"
+  name="MedQLab"
+  title="Anatomical pathology, down to every block and slide"
+  lead="Follow the tissue from the gross room to the signed report."
+  ask={demoUrl('en')}
+  askLabel="Ask for a demo"
+  intro={{
+    title: 'Five laboratories, one record',
+    text: [
+      'Histopathology, cytology, histochemistry, immunopathology and molecular pathology work in the same system, and frozen sections have their own list.',
+      'Analysts and doctors share access according to their role, and turnaround time is shown for every specimen.',
+    ],
+    photo: 'sample-track',
+  }}
+  steps={{
+    title: 'From tissue to report',
+    text: 'The dashboard shows which cases are waiting, in progress, finished or late.',
+    items: [
+      { name: 'Specimen receipt', text: 'The specimen is received and identified.' },
+      { name: 'Gross room', text: 'Tissue is described, cut and placed in blocks.' },
+      { name: 'Laboratory', text: 'Slides are prepared and stained in the right lab.' },
+      { name: 'Doctor review', text: 'Findings and diagnosis are entered.' },
+      { name: 'Report', text: 'The result is printed or sent.' },
+    ],
+  }}
+  features={{
+    title: 'What the pathology team works with',
+    text: 'Structured entry where it helps, and free text or voice where it does not.',
+    items: [
+      {
+        icon: 'tabler:stack-2',
+        name: 'Specimens, blocks and slides',
+        text: 'Track each one, and enter macroscopic findings for a block, a slide or the whole specimen.',
+      },
+      {
+        icon: 'tabler:printer',
+        name: 'Slide and block printers',
+        text: 'Works with the printers that label slides and blocks.',
+      },
+      {
+        icon: 'tabler:microphone',
+        name: 'Voice to text',
+        text: 'Pathologists speak, and the report is written. The software knows medical terms.',
+      },
+      {
+        icon: 'tabler:template',
+        name: 'Report templates',
+        text: 'Set up templates for each division and change them when needed.',
+      },
+      {
+        icon: 'tabler:list-details',
+        name: 'Topology and morphology',
+        text: 'Separate fields for the site, tumour and non-tumour findings, and the diagnosis.',
+      },
+      {
+        icon: 'tabler:dna-2',
+        name: 'Antibody mapping',
+        text: 'Records antibody tests for molecular pathology.',
+      },
+      {
+        icon: 'tabler:plug-connected',
+        name: 'IHC instruments',
+        text: 'Receives data from immunohistochemistry instruments.',
+      },
+      {
+        icon: 'tabler:clipboard-list',
+        name: 'Supplies and staff',
+        text: 'Records the supplies used and who did each step.',
+      },
+      {
+        icon: 'tabler:upload',
+        name: 'Extra files',
+        text: 'Upload supporting documents to the case.',
+      },
+    ],
+  }}
+  faq={[
+    {
+      q: 'Which laboratories are covered?',
+      a: 'Histopathology, cytology, histochemistry, immunopathology and molecular pathology, with frozen sections.',
+    },
+    {
+      q: 'Can pathologists dictate their reports?',
+      a: 'Yes. Speech is turned into text in the report form, where the pathologist can check and correct it.',
+    },
+    {
+      q: 'Can we order more tests on the same specimen?',
+      a: 'Yes. A follow-up section covers further work on specimens, blocks and additional examinations.',
+    },
+  ]}
+  ctaTitle="Want to see anatomical pathology in MedQLab?"
+  related={[
+    {
+      name: 'Microbiology',
+      text: 'Cultures, isolates and antibiotic susceptibility.',
+      href: PAGES.microbiology,
+      link: 'See microbiology',
+    },
+    {
+      name: 'Lab operations',
+      text: 'Inventory, dashboards, and the patient queue.',
+      href: PAGES.operations,
+      link: 'See lab operations',
+    },
+  ]}
+/>

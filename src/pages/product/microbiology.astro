@@ -1,0 +1,102 @@
+---
+// Facts come from the microbiology and decision support slides of the MedQLab 2026 presentation.
+import ProductPage from '~/components/site/ProductPage.astro';
+import { demoUrl, PAGES } from '~/site/nav';
+---
+
+<ProductPage
+  meta={{
+    title: 'Microbiology in MedQLab | MedQAps',
+    description:
+      'MedQLab for microbiology: phased culture results, several isolates in one worksheet, MIC and disk diffusion, CLSI interpretation and WHONET reports.',
+  }}
+  logo="medqlab"
+  name="MedQLab"
+  title="Microbiology results, reported as they develop"
+  lead="Follow a culture from the first reading to the final report."
+  ask={demoUrl('en')}
+  askLabel="Ask for a demo"
+  intro={{
+    title: 'Made for work that takes days',
+    text: [
+      'A culture does not finish in one step. MedQLab lets the lab report progress in phases, for example every 24 hours, so doctors do not have to wait for the final result to know what is happening.',
+      'Preliminary and final results stay in the same record.',
+    ],
+    photo: 'analysts',
+  }}
+  steps={{
+    title: 'From culture to final report',
+    text: 'The worksheet stays open while the culture grows.',
+    items: [
+      { name: 'Record growth', text: 'Enter each reading, for example every 24 hours.' },
+      { name: 'Report preliminary results', text: 'Share what is known so far.' },
+      { name: 'Test antibiotics', text: 'Record results for every isolate.' },
+      { name: 'Approve the final result', text: 'Staff verify, validate and release it.' },
+    ],
+  }}
+  features={{
+    title: 'What the worksheet covers',
+    text: 'Isolates, antibiotics and interpretation are kept together.',
+    items: [
+      {
+        icon: 'tabler:microscope',
+        name: 'Several isolates',
+        text: 'Record and compare more than one isolate from the same specimen.',
+      },
+      {
+        icon: 'tabler:pill',
+        name: 'MIC and disk diffusion',
+        text: 'Use either method, or both, for antibiotic susceptibility.',
+      },
+      {
+        icon: 'tabler:clipboard-check',
+        name: 'CLSI interpretation',
+        text: 'Antibiotic results are interpreted using CLSI guidelines.',
+      },
+      {
+        icon: 'tabler:plug-connected',
+        name: 'Instrument connection',
+        text: 'Results arrive automatically from microbiology instruments.',
+      },
+      {
+        icon: 'tabler:file-export',
+        name: 'WHONET reports',
+        text: 'Produce reports for WHONET from the results already in the system.',
+      },
+      {
+        icon: 'tabler:clipboard-text',
+        name: 'Decision support',
+        text: 'Points out unusual organisms, resistance and possible contamination, and suggests follow-up tests.',
+      },
+    ],
+  }}
+  faq={[
+    {
+      q: 'Can we send a result before the culture is finished?',
+      a: 'Yes. Results can be reported in phases, such as every 24 hours, and the final result follows in the same record.',
+    },
+    {
+      q: 'Can one specimen have more than one isolate?',
+      a: 'Yes. Each isolate has its own antibiotic results, shown side by side in one worksheet.',
+    },
+    {
+      q: 'Does decision support replace the microbiologist?',
+      a: 'No. It points out what may need attention and suggests tests. Laboratory staff review the suggestions and decide.',
+    },
+  ]}
+  ctaTitle="Want to see microbiology in MedQLab?"
+  related={[
+    {
+      name: 'Clinical pathology',
+      text: 'The main worklist, automatic verification and quality control.',
+      href: PAGES.clinical,
+      link: 'See clinical pathology',
+    },
+    {
+      name: 'Anatomical pathology',
+      text: 'From the gross room to the signed report.',
+      href: PAGES.anatomical,
+      link: 'See anatomical pathology',
+    },
+  ]}
+/>

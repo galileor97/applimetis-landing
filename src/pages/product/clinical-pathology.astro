@@ -1,0 +1,119 @@
+---
+// Facts come from the clinical pathology and verification slides of the MedQLab 2026 presentation.
+import ProductPage from '~/components/site/ProductPage.astro';
+import { demoUrl, PAGES } from '~/site/nav';
+---
+
+<ProductPage
+  meta={{
+    title: 'Clinical pathology in MedQLab | MedQAps',
+    description:
+      'MedQLab for clinical pathology: barcode tracking, instrument results, automatic verification with delta check and RCV, quality control and referral results.',
+  }}
+  logo="medqlab"
+  name="MedQLab"
+  title="Clinical pathology, from collection to finished result"
+  lead="One worklist for routine, urgent and critical samples."
+  ask={demoUrl('en')}
+  askLabel="Ask for a demo"
+  intro={{
+    title: 'Everything about a sample on one screen',
+    text: [
+      'Staff open a patient and see new results, earlier results, instrument flags and scattergrams together. Turnaround time counts in real time beside each sample.',
+      'Filters separate routine, urgent (cito) and critical samples, so the ones that cannot wait are easy to find.',
+    ],
+    photo: 'tube-rack',
+  }}
+  steps={{
+    title: 'The path of every sample',
+    text: 'Each step is recorded with its time, so the lab can see where a sample is.',
+    items: [
+      { name: 'Registration', text: 'Orders arrive from the hospital system.' },
+      { name: 'Collect', text: 'Staff print the barcode and record the time of collection.' },
+      { name: 'Receive', text: 'Specimens are received one by one or in bulk.' },
+      { name: 'Process', text: 'Samples go to an instrument or to manual testing.' },
+      { name: 'Worklist', text: 'Results are verified and validated.' },
+      { name: 'Finished', text: 'The approved result is printed or sent.' },
+    ],
+  }}
+  features={{
+    title: 'Checks before a result goes out',
+    text: 'Automatic verification looks at the sample, the instrument and the patient’s earlier results.',
+    items: [
+      {
+        icon: 'tabler:test-pipe',
+        name: 'Before testing',
+        text: 'Checks that the specimen is still stable and that quality control is within limits.',
+      },
+      {
+        icon: 'tabler:chart-line',
+        name: 'During testing',
+        text: 'Checks that the result is within the instrument’s linear range, and reads its flags.',
+      },
+      {
+        icon: 'tabler:checks',
+        name: 'After testing',
+        text: 'Compares the result with the last one, using delta check and reference change value (RCV).',
+      },
+      {
+        icon: 'tabler:bell',
+        name: 'Notifications',
+        text: 'Alerts staff at each step, for critical results and for turnaround time.',
+      },
+      {
+        icon: 'tabler:repeat',
+        name: 'Repeat tests',
+        text: 'Keeps re-run and duplicate results beside the first one.',
+      },
+      {
+        icon: 'tabler:file-import',
+        name: 'Referral results',
+        text: 'Type in or upload results from referral labs, with records and letters for each referral.',
+      },
+      {
+        icon: 'tabler:barcode-off',
+        name: 'Rejected specimens',
+        text: 'Records the reason and tells staff that a new specimen is needed.',
+      },
+      {
+        icon: 'tabler:chart-dots',
+        name: 'Quality control',
+        text: 'Internal and external QC with Levey-Jennings charts, Westgard Rules and Six Sigma.',
+      },
+      {
+        icon: 'tabler:history',
+        name: 'Audit trail',
+        text: 'Shows who collected, entered, validated, changed or cancelled something, and when.',
+      },
+    ],
+  }}
+  faq={[
+    {
+      q: 'What does delta check compare?',
+      a: 'It compares a patient’s new result with the one before it. A large change can point to a mixed-up sample or a real change in the patient, so staff know which results to look at.',
+    },
+    {
+      q: 'Can we add results from another laboratory?',
+      a: 'Yes. Staff can type in the result or upload the document from the referral lab, and it stays with the patient’s other results.',
+    },
+    {
+      q: 'What happens when a specimen is rejected?',
+      a: 'Staff record the reason, and the system tells them that the patient needs a new specimen.',
+    },
+  ]}
+  ctaTitle="Want to see clinical pathology in MedQLab?"
+  related={[
+    {
+      name: 'Microbiology',
+      text: 'Cultures, isolates and antibiotic susceptibility.',
+      href: PAGES.microbiology,
+      link: 'See microbiology',
+    },
+    {
+      name: 'MedQLink',
+      text: 'Moves results from laboratory instruments into MedQLab.',
+      href: PAGES.medqlink,
+      link: 'Explore MedQLink',
+    },
+  ]}
+/>
