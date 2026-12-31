@@ -1,10 +1,16 @@
 ---
 // Facts come from the inventory, dashboard and queue slides of the MedQLab 2026 presentation.
 import ProductPage from '~/components/site/ProductPage.astro';
-import { demoUrl, PAGES } from '~/site/nav';
+import { demoUrl, pagesFor } from '~/site/nav';
+import { languagePaths } from '~/site/pageText';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
 ---
 
 <ProductPage
+  lang={lang}
   meta={{
     title: 'Inventory, dashboards and queue in MedQLab | MedQAps',
     description:
@@ -14,7 +20,7 @@ import { demoUrl, PAGES } from '~/site/nav';
   name="MedQLab"
   title="Run the laboratory, not only the tests"
   lead="Stock, costs, reports and the patient queue in one system."
-  ask={demoUrl('en')}
+  ask={demoUrl(lang)}
   askLabel="Ask for a demo"
   intro={{
     title: 'Know what you have and what it costs',

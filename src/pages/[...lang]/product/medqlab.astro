@@ -8,12 +8,18 @@ import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import CtaBand from '~/components/site/CtaBand.astro';
 import { COMPANY, CONTENT } from '~/site/content';
-import { PAGES, demoUrl } from '~/site/nav';
+import { demoUrl, pagesFor } from '~/site/nav';
+import { joiner, languagePaths, pageText } from '~/site/pageText';
 
-const t = CONTENT.en;
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
+const p = pageText(lang);
+const join = joiner(lang);
+const t = CONTENT[lang];
 const m = t.medqlab;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const demo = demoUrl('en');
+const demo = demoUrl(lang);
 
 const modules: Array<{ icon: string; href?: string; name: string; text: string }> = [
   { icon: 'tabler:list-check', href: PAGES.clinical, ...m.groups[0].items[0] },
@@ -38,49 +44,85 @@ const standards = [
   {
     icon: 'tabler:shield-lock',
     name: 'ISO/IEC 27001:2022',
-    text: 'International standard for information security management systems',
+    text: p('International standard for information security management systems'),
   },
   {
     icon: 'tabler:microscope',
     name: 'ISO 15189',
-    text: 'International standard for medical laboratories, supported in the MedQLab workflow',
+    text: p('International standard for medical laboratories, supported in the MedQLab workflow'),
   },
-  { icon: 'tabler:user-shield', name: 'UU PDP', text: 'Indonesia’s personal data protection law' },
-  { icon: 'tabler:building-bank', name: 'PP 28/2024', text: 'Government regulation that implements Indonesia’s health law' },
-  { icon: 'tabler:test-pipe', name: 'PMK 43/2013', text: 'Ministry of Health regulation on good clinical laboratory practice' },
-  { icon: 'tabler:building-hospital', name: 'PMK 411/2010', text: 'Ministry of Health regulation on clinical laboratories' },
-  { icon: 'tabler:file-certificate', name: 'PMK 24/2022', text: 'Ministry of Health regulation on medical records' },
+  { icon: 'tabler:user-shield', name: 'UU PDP', text: p('Indonesia’s personal data protection law') },
+  {
+    icon: 'tabler:building-bank',
+    name: 'PP 28/2024',
+    text: p('Government regulation that implements Indonesia’s health law'),
+  },
+  {
+    icon: 'tabler:test-pipe',
+    name: 'PMK 43/2013',
+    text: p('Ministry of Health regulation on good clinical laboratory practice'),
+  },
+  {
+    icon: 'tabler:building-hospital',
+    name: 'PMK 411/2010',
+    text: p('Ministry of Health regulation on clinical laboratories'),
+  },
+  { icon: 'tabler:file-certificate', name: 'PMK 24/2022', text: p('Ministry of Health regulation on medical records') },
 ];
 
+const inlineLink = (href: string, text: string) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer" class="lh-inline">${text}</a>`;
+const madeBy = p('It is made by MedQAps in Indonesia. See more on {site} or open the {brochure}.', {
+  site: inlineLink('https://medqlab.id/', 'medqlab.id'),
+  brochure: inlineLink(COMPANY.brochureUrl, p('MedQLab brochure')),
+});
+
 const faq = [
-  { q: 'What is MedQLab?', a: `${m.title}. ${m.text}` },
+  { q: p('What is MedQLab?'), a: join.sentences(m.title + join.stop, m.text) },
   {
-    q: 'Which laboratories use MedQLab?',
-    a: `${t.clients.text} More than 90 clients in over 20 cities run their laboratory on it.`,
+    q: p('Which laboratories use MedQLab?'),
+    a: join.sentences(t.clients.text, p('More than 90 clients in over 20 cities run their laboratory on it.')),
   },
-  { q: 'Which modules does MedQLab include?', a: modules.map((x) => x.name).join(', ') + '.' },
-  { q: 'Can doctors and patients see results on their phones?', a: `${m.mobile.text} ${m.mobile.roles.map((r) => `${r.name}: ${r.text}`).join(' ')}` },
-  { q: 'How does MedQLab connect to lab instruments?', a: t.family.items[0].text ?? '' },
-  { q: 'Which systems does MedQLab connect to?', a: `${m.integrations} DICOM, SNOMED CT and digital signatures are supported too.` },
-  { q: 'Can MedQLab run on our own servers?', a: m.hosting },
-  { q: 'What support do we get after go-live?', a: `${m.support} We also give you documentation and train the people who will train your staff. The helpdesk answers Monday to Friday, 08:00 to 17:00 (UTC+7).` },
+  { q: p('Which modules does MedQLab include?'), a: join.list(modules.map((x) => x.name)) },
   {
-    q: 'How do I get a MedQLab presentation?',
-    a: `${t.contact.text} Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}.`,
+    q: p('Can doctors and patients see results on their phones?'),
+    a: join.sentences(m.mobile.text, ...m.mobile.roles.map((r) => join.pair(r.name, r.text))),
+  },
+  { q: p('How does MedQLab connect to lab instruments?'), a: t.family.items[0].text ?? '' },
+  {
+    q: p('Which systems does MedQLab connect to?'),
+    a: join.sentences(m.integrations, p('DICOM, SNOMED CT and digital signatures are supported too.')),
+  },
+  { q: p('Can MedQLab run on our own servers?'), a: m.hosting },
+  {
+    q: p('What support do we get after go-live?'),
+    a: join.sentences(
+      m.support,
+      p(
+        'We also give you documentation and train the people who will train your staff. The helpdesk answers Monday to Friday, 08:00 to 17:00 (UTC+7).'
+      )
+    ),
+  },
+  {
+    q: p('How do I get a MedQLab presentation?'),
+    a: join.sentences(t.contact.text, p('Chat with us on WhatsApp at {whatsapp} or email {email}.')),
   },
 ];
 ---
 
 <SitePage
-  title="MedQLab laboratory information system | MedQAps"
-  description="MedQLab follows a sample from order to approved result, with modules for every part of the laboratory and mobile apps for doctors, analysts and patients."
+  lang={lang}
+  title={p('MedQLab laboratory information system | MedQAps')}
+  description={p(
+    'MedQLab follows a sample from order to approved result, with modules for every part of the laboratory and mobile apps for doctors, analysts and patients.'
+  )}
 >
   <!-- Hero -->
   <section class="lh-hero">
     <div class="wrap lh-hero-inner">
-      <h1 class="lh-h1">MedQLab Laboratory Information System</h1>
-      <p class="lh-lead">From order to approved result</p>
-      <a href={demo} {...ext} class="b b-go">Ask for a demo</a>
+      <h1 class="lh-h1">{p('MedQLab Laboratory Information System')}</h1>
+      <p class="lh-lead">{p('From order to approved result')}</p>
+      <a href={demo} {...ext} class="b b-go">{p('Ask for a demo')}</a>
       <span class="lh-dot d1" aria-hidden="true"></span>
       <span class="lh-dot d2" aria-hidden="true"></span>
       <span class="lh-dot d3" aria-hidden="true"></span>
@@ -93,13 +135,7 @@ const faq = [
       <div class="lh-copy">
         <h2 class="lh-h2">{m.title}</h2>
         <p>{m.text}</p>
-        <p>
-          It is made by MedQAps in Indonesia. See more on <a
-            href="https://medqlab.id/"
-            {...ext}
-            class="lh-inline">medqlab.id</a
-          > or open the <a href={COMPANY.brochureUrl} {...ext} class="lh-inline">MedQLab brochure</a>.
-        </p>
+        <p set:html={madeBy} />
       </div>
       <div class="lh-figure">
         <Image
@@ -131,12 +167,18 @@ const faq = [
         />
       </div>
       <div class="lh-copy">
-        <h3 class="lh-h3">One system for the whole laboratory</h3>
+        <h3 class="lh-h3">{p('One system for the whole laboratory')}</h3>
         <p>
           {m.groups[0].items[0].text}
           {m.groups[0].items[1].text}
         </p>
-        <p>Specialist sections such as microbiology, anatomical pathology and the blood bank work in the same system.</p>
+        <p>
+          {
+            p(
+              'Specialist sections such as microbiology, anatomical pathology and the blood bank work in the same system.'
+            )
+          }
+        </p>
       </div>
     </div>
   </section>
@@ -146,7 +188,7 @@ const faq = [
       <div class="lh-copy">
         <h3 class="lh-h3">{m.mobile.title}</h3>
         <p>{m.mobile.text}</p>
-        <p>The QC app shows control charts and sends an alert when something needs attention.</p>
+        <p>{p('The QC app shows control charts and sends an alert when something needs attention.')}</p>
         <dl class="lh-roles">
           {
             m.mobile.roles.map((r) => (
@@ -179,10 +221,10 @@ const faq = [
         </div>
       </div>
       <div class="lh-copy">
-        <h3 class="lh-h3">Connected to instruments and SATUSEHAT</h3>
+        <h3 class="lh-h3">{p('Connected to instruments and SATUSEHAT')}</h3>
         <p>{t.family.items[0].text}</p>
         <p>{m.integrations}</p>
-        <p>DICOM, SNOMED CT and digital signatures are supported too.</p>
+        <p>{p('DICOM, SNOMED CT and digital signatures are supported too.')}</p>
       </div>
     </div>
   </section>
@@ -190,10 +232,13 @@ const faq = [
   <!-- Modules -->
   <section id="modules" class="lh-modules">
     <div class="wrap">
-      <h2 class="lh-h2 max-w-[656px]">MedQLab for every part of the laboratory</h2>
+      <h2 class="lh-h2 max-w-[656px]">{p('MedQLab for every part of the laboratory')}</h2>
       <p class="mt-8 max-w-[656px]">
-        Each module works on the same patient and sample records, so results move from the bench to billing and
-        reporting without being typed twice. Select a module to read more.
+        {
+          p(
+            'Each module works on the same patient and sample records, so results move from the bench to billing and reporting without being typed twice. Select a module to read more.'
+          )
+        }
       </p>
       <ul class="lh-grid">
         {
@@ -220,7 +265,7 @@ const faq = [
   <!-- Security and compliance badges -->
   <section id="security" class="lh-security">
     <div class="wrap">
-      <h2 class="lh-h2">Security and compliance</h2>
+      <h2 class="lh-h2">{p('Security and compliance')}</h2>
       <ul class="lh-standards">
         {
           standards.map((b) => (
@@ -235,9 +280,9 @@ const faq = [
         }
       </ul>
       <p class="lh-standards-note">
-        MedQLab also comes with encrypted data, 24/7 monitoring, source code handover and no vendor lock-in.
+        {p('MedQLab also comes with encrypted data, 24/7 monitoring, source code handover and no vendor lock-in.')}
       </p>
-      <p class="lh-standards-small">ISO/IEC 27001:2022 certificate held by PT Applimetis Parama Solusi.</p>
+      <p class="lh-standards-small">{p('ISO/IEC 27001:2022 certificate held by PT Applimetis Parama Solusi.')}</p>
     </div>
   </section>
 
@@ -258,10 +303,10 @@ const faq = [
           />
         </div>
         <div class="lh-story-copy">
-          <p class="tag">Our clients</p>
+          <p class="tag">{p('Our clients')}</p>
           <h2 class="lh-h2">{t.clients.title}</h2>
           <p>{t.clients.text}</p>
-          <a href={demo} {...ext} class="arrow-link">Ask for a presentation</a>
+          <a href={demo} {...ext} class="arrow-link">{p('Ask for a presentation')}</a>
         </div>
       </div>
       <ClientGrid class="mt-16" />
@@ -271,32 +316,32 @@ const faq = [
   <!-- Related -->
   <section class="lh-related">
     <div class="wrap">
-      <h2 class="lh-h2">Related content</h2>
+      <h2 class="lh-h2">{p('Related content')}</h2>
       <div class="lh-rel-grid">
         <div>
           <h3 class="lh-rel-title">MedQLab</h3>
           <ul>
             <li><a href="https://medqlab.id/" {...ext} class="arrow-link">medqlab.id</a></li>
-            <li><a href={COMPANY.brochureUrl} {...ext} class="arrow-link">MedQLab brochure</a></li>
-            <li><a href="#modules" class="arrow-link">All MedQLab modules</a></li>
-            <li><a href="#security" class="arrow-link">Security and compliance</a></li>
+            <li><a href={COMPANY.brochureUrl} {...ext} class="arrow-link">{p('MedQLab brochure')}</a></li>
+            <li><a href="#modules" class="arrow-link">{p('All MedQLab modules')}</a></li>
+            <li><a href="#security" class="arrow-link">{p('Security and compliance')}</a></li>
           </ul>
         </div>
         <div>
-          <h3 class="lh-rel-title">More MedQ products</h3>
+          <h3 class="lh-rel-title">{p('More MedQ products')}</h3>
           <ul>
-            <li><a href={PAGES.medqlink} class="arrow-link">MedQLink for instrument data</a></li>
+            <li><a href={PAGES.medqlink} class="arrow-link">{p('MedQLink for instrument data')}</a></li>
             <li>
-              <a href={PAGES.medqblood} class="arrow-link">MedQBlood for blood banks</a>
+              <a href={PAGES.medqblood} class="arrow-link">{p('MedQBlood for blood banks')}</a>
             </li>
           </ul>
         </div>
         <div>
           <h3 class="lh-rel-title">MedQAps</h3>
           <ul>
-            <li><a href={PAGES.leaders} class="arrow-link">For hospital leaders</a></li>
-            <li><a href={PAGES.developers} class="arrow-link">For developers</a></li>
-            <li><a href={PAGES.startups} class="arrow-link">Custom software for startups</a></li>
+            <li><a href={PAGES.leaders} class="arrow-link">{p('For hospital leaders')}</a></li>
+            <li><a href={PAGES.developers} class="arrow-link">{p('For developers')}</a></li>
+            <li><a href={PAGES.startups} class="arrow-link">{p('Custom software for startups')}</a></li>
           </ul>
         </div>
       </div>
@@ -306,11 +351,23 @@ const faq = [
   <!-- Questions -->
   <div class="lh-faq">
     <div class="wrap">
-      <Faq title="Frequently Asked Questions" items={faq} size="large" openFirst headingClass="lh-faq-title" />
+      <Faq
+        expandLabel={p('Expand All')}
+        collapseLabel={p('Collapse All')}
+        title={p('Frequently Asked Questions')}
+        items={faq}
+        size="large"
+        openFirst
+        headingClass="lh-faq-title"
+      />
     </div>
   </div>
 
-  <CtaBand outerSection={false} title="Ready to get started?" primary={{ text: t.ui.whatsapp, href: demo, external: true }} />
+  <CtaBand
+    outerSection={false}
+    title={p('Ready to get started?')}
+    primary={{ text: t.ui.whatsapp, href: demo, external: true }}
+  />
 </SitePage>
 
 <style>
@@ -425,7 +482,7 @@ const faq = [
       line-height: 36px;
     }
   }
-  .lh-inline {
+  .lh-copy :global(.lh-inline) {
     color: var(--aw-color-link);
     text-decoration: underline;
   }

@@ -12,7 +12,7 @@ export interface Props {
 const { eyebrow, title, text, align = 'center', as: Tag = 'h2', size = 'h2', class: className = '' } = Astro.props;
 ---
 
-<section class:list={["sh", `sh-${align}`, className]}>
+<section class:list={['sh', `sh-${align}`, className]}>
   {eyebrow && <p class="eyebrow">{eyebrow}</p>}
   <Tag class:list={['sh-title', size === 'h2' ? 't-h2' : 'sh-small']}>{title}</Tag>
   {text && <p class="sh-text">{text}</p>}

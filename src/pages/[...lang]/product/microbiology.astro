@@ -1,10 +1,16 @@
 ---
 // Facts come from the microbiology and decision support slides of the MedQLab 2026 presentation.
 import ProductPage from '~/components/site/ProductPage.astro';
-import { demoUrl, PAGES } from '~/site/nav';
+import { demoUrl, pagesFor } from '~/site/nav';
+import { languagePaths } from '~/site/pageText';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
 ---
 
 <ProductPage
+  lang={lang}
   meta={{
     title: 'Microbiology in MedQLab | MedQAps',
     description:
@@ -14,7 +20,7 @@ import { demoUrl, PAGES } from '~/site/nav';
   name="MedQLab"
   title="Microbiology results, reported as they develop"
   lead="Follow a culture from the first reading to the final report."
-  ask={demoUrl('en')}
+  ask={demoUrl(lang)}
   askLabel="Ask for a demo"
   intro={{
     title: 'Made for work that takes days',

@@ -1,8 +1,8 @@
 ---
 import logo from '~/assets/images/brand/medqaps-logo.svg';
 import type { Lang } from '~/site/content';
-import { COMPANY, LANGUAGES } from '~/site/content';
-import { getNav, homeHref, anchorHref } from '~/site/nav';
+import { COMPANY, CONTENT, LANGUAGES } from '~/site/content';
+import { getNav, homeHref, anchorHref, samePageIn } from '~/site/nav';
 
 export interface Props {
   lang: Lang;
@@ -18,72 +18,73 @@ const ext = (external?: boolean) => (external ? { target: '_blank', rel: 'noopen
 
 <site-header>
   <header class="site-head" data-head>
-    <nav class="head-nav" aria-label="Main">
-    <div class="head-row">
-      <a href={home} class="logo" aria-label={ui.home}>
-        <img src={logo.src} alt="" width="150" height="32" class="logo-img" />
-      </a>
+    <nav class="head-nav" aria-label={CONTENT[lang].ui.mainNav}>
+      <div class="head-row">
+        <a href={home} class="logo" aria-label={ui.home}>
+          <img src={logo.src} alt="" width="150" height="32" class="logo-img" />
+        </a>
 
-      <div class="desk-nav">
-        <ul>
-          {
-            nav.menus.map((menu, i) => (
-              <li>
-                <button
-                  type="button"
-                  class="top-btn"
-                  data-menu-btn={i}
-                  aria-expanded="false"
-                  aria-controls={`mega-${i}`}
-                >
-                  {menu.text}
-                </button>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-
-      <div class="head-tools">
-        <div class="lang">
-          <button type="button" class="icon-btn" data-lang-btn aria-expanded="false" aria-label={ui.language}>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"
-              ><circle cx="12" cy="12" r="9"></circle><path
-                d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg
-            >
-          </button>
-          <ul class="lang-menu" data-lang-menu hidden>
+        <div class="desk-nav">
+          <ul>
             {
-              LANGUAGES.map((l) => (
+              nav.menus.map((menu, i) => (
                 <li>
-                  <a
-                    href={l.path}
-                    hreflang={l.tag}
-                    lang={l.tag}
-                    class:list={['lang-item', { current: l.code === lang }]}
-                    aria-current={l.code === lang ? 'true' : undefined}
+                  <button
+                    type="button"
+                    class="top-btn"
+                    data-menu-btn={i}
+                    aria-expanded="false"
+                    aria-controls={`mega-${i}`}
                   >
-                    <span class="lang-code">{l.code.toUpperCase()}</span>
-                    {l.label}
-                  </a>
+                    {menu.text}
+                  </button>
                 </li>
               ))
             }
           </ul>
         </div>
-        <a href={`mailto:${COMPANY.email}`} class="head-link email-link">{ui.email}</a>
-        <ul class="head-actions">
-          <li><a href={anchorHref(lang, 'contact')} class="head-link">{ui.contact}</a></li>
-          <li>
-            <a href={chatHref} target="_blank" rel="noopener noreferrer" class="b b-go head-cta">{ui.cta}</a>
-          </li>
-        </ul>
-        <button type="button" class="burger" data-burger aria-expanded="false" aria-controls="mobile-menu">
-          <span class="sr-only" data-burger-label>{ui.openMenu}</span>
-          <span class="burger-lines" aria-hidden="true"></span>
-        </button>
+
+        <div class="head-tools">
+          <div class="lang">
+            <button type="button" class="icon-btn" data-lang-btn aria-expanded="false" aria-label={ui.language}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"
+                ><circle cx="12" cy="12" r="9"></circle><path
+                  d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"
+                ></path></svg
+              >
+            </button>
+            <ul class="lang-menu" data-lang-menu hidden>
+              {
+                LANGUAGES.map((l) => (
+                  <li>
+                    <a
+                      href={samePageIn(l.code, Astro.url.pathname)}
+                      hreflang={l.tag}
+                      lang={l.tag}
+                      class:list={['lang-item', { current: l.code === lang }]}
+                      aria-current={l.code === lang ? 'true' : undefined}
+                    >
+                      <span class="lang-code">{l.code.toUpperCase()}</span>
+                      {l.label}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <a href={`mailto:${COMPANY.email}`} class="head-link email-link">{ui.email}</a>
+          <ul class="head-actions">
+            <li><a href={anchorHref(lang, 'contact')} class="head-link">{ui.contact}</a></li>
+            <li>
+              <a href={chatHref} target="_blank" rel="noopener noreferrer" class="b b-go head-cta">{ui.cta}</a>
+            </li>
+          </ul>
+          <button type="button" class="burger" data-burger aria-expanded="false" aria-controls="mobile-menu">
+            <span class="sr-only" data-burger-label>{ui.openMenu}</span>
+            <span class="burger-lines" aria-hidden="true"></span>
+          </button>
+        </div>
       </div>
-    </div>
     </nav>
 
     {

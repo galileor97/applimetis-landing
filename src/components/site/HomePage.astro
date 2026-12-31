@@ -8,10 +8,10 @@ import Faq from '~/components/site/Faq.astro';
 import PlatformTabs from '~/components/site/PlatformTabs.astro';
 import ProductIcon from '~/components/site/ProductIcon.astro';
 import MedqlabScene from '~/components/site/MedqlabScene.astro';
-import { COMPANY, CONTENT, LANGUAGES, whatsappUrl } from '~/site/content';
+import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
 import type { Lang } from '~/site/content';
 import { getHome } from '~/site/home';
-import { PAGES } from '~/site/nav';
+import { pagesFor } from '~/site/nav';
 import { getCanonical } from '~/utils/permalinks';
 
 export interface Props {
@@ -19,6 +19,7 @@ export interface Props {
 }
 
 const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
 const t = CONTENT[lang];
 const h = getHome(lang);
 const chat = whatsappUrl(t.whatsappMessage);
@@ -37,8 +38,6 @@ const schema = {
 
 <SitePage lang={lang} title={t.meta.title} description={t.meta.description}>
   <Fragment slot="head">
-    {LANGUAGES.map((l) => <link rel="alternate" hreflang={l.tag} href={getCanonical(l.path)} />)}
-    <link rel="alternate" hreflang="x-default" href={getCanonical('/')} />
     <StructuredData schema={schema} />
   </Fragment>
 

@@ -1,18 +1,31 @@
 ---
+// DM Sans has no Vietnamese letters, so /vi pages use Be Vietnam Pro (set in site.css). Other pages do not download it.
+import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+import '@fontsource/be-vietnam-pro/vietnamese-700.css';
+import '@fontsource/be-vietnam-pro/latin-400.css';
+import '@fontsource/be-vietnam-pro/latin-500.css';
+import '@fontsource/be-vietnam-pro/latin-600.css';
+import '@fontsource/be-vietnam-pro/latin-700.css';
 import Layout from '~/layouts/Layout.astro';
 import SiteHeader from '~/components/site/SiteHeader.astro';
 import SiteFooter from '~/components/site/SiteFooter.astro';
-import { languageOf } from '~/site/content';
+import { LANGUAGES, languageOf } from '~/site/content';
 import type { Lang } from '~/site/content';
+import { samePageIn } from '~/site/nav';
 import { translator } from '~/site/translations';
+import { getCanonical } from '~/utils/permalinks';
 
 export interface Props {
   lang?: Lang;
   title: string;
   description: string;
+  /** For "page not found" pages: search engines should skip them, and they have no address to link to. */
+  notFound?: boolean;
 }
 
-const { lang = 'en', title, description } = Astro.props;
+const { lang = 'en', title, description, notFound = false } = Astro.props;
 ---
 
 <Layout
@@ -20,11 +33,25 @@ const { lang = 'en', title, description } = Astro.props;
     title,
     description,
     ignoreTitleTemplate: true,
+    ...(notFound && { robots: { index: false, follow: true } }),
     openGraph: { locale: languageOf(lang).locale },
   }}
   lang={languageOf(lang).tag}
 >
-  <Fragment slot="head"><slot name="head" /></Fragment>
+  <Fragment slot="head">
+    {
+      !notFound &&
+        LANGUAGES.map((l) => (
+          <link rel="alternate" hreflang={l.tag} href={getCanonical(samePageIn(l.code, Astro.url.pathname))} />
+        ))
+    }
+    {
+      !notFound && (
+        <link rel="alternate" hreflang="x-default" href={getCanonical(samePageIn('en', Astro.url.pathname))} />
+      )
+    }
+    <slot name="head" />
+  </Fragment>
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:fixed focus:z-[70] focus:top-2 focus:left-2 focus:bg-white focus:p-3"

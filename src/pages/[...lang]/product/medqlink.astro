@@ -1,13 +1,19 @@
 ---
 // Kept short on purpose: add supported instruments and installation details once MedQAps provides them.
 import ProductPage from '~/components/site/ProductPage.astro';
-import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
-import { PAGES } from '~/site/nav';
+import { CONTENT, whatsappUrl } from '~/site/content';
+import { pagesFor } from '~/site/nav';
+import { languagePaths } from '~/site/pageText';
 
-const ask = whatsappUrl(CONTENT.en.productMessage('MedQLink'));
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
+
+const ask = whatsappUrl(CONTENT[lang].productMessage('MedQLink'));
 ---
 
 <ProductPage
+  lang={lang}
   meta={{
     title: 'MedQLink: laboratory instrument integration | MedQAps',
     description:
@@ -18,7 +24,6 @@ const ask = whatsappUrl(CONTENT.en.productMessage('MedQLink'));
   title="Instrument results, straight into the lab system"
   lead="MedQLink connects laboratory instruments to MedQLab."
   ask={ask}
-  askLabel="Ask about MedQLink"
   intro={{
     title: 'No more copying results by hand',
     text: [
@@ -79,7 +84,7 @@ const ask = whatsappUrl(CONTENT.en.productMessage('MedQLink'));
     },
     {
       q: 'How do we start?',
-      a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email} with a list of your instruments.`,
+      a: `Chat with us on WhatsApp at {whatsapp} or email {email} with a list of your instruments.`,
     },
   ]}
   related={[

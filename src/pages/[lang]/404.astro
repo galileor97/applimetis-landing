@@ -1,0 +1,11 @@
+---
+// Built as /id/404.html, /vi/404.html and /zh/404.html (see astro.config.ts).
+// Cloudflare Pages shows the closest 404.html to the address that was not found.
+import NotFoundPage from '~/components/site/NotFoundPage.astro';
+import { languagePaths } from '~/site/pageText';
+
+export const getStaticPaths = () => languagePaths().filter(({ params }) => params.lang);
+const { lang } = Astro.props;
+---
+
+<NotFoundPage lang={lang} />

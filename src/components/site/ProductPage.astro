@@ -8,13 +8,17 @@ import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import CtaBand from '~/components/site/CtaBand.astro';
 import { CONTENT } from '~/site/content';
+import type { Lang } from '~/site/content';
+import { pageText } from '~/site/pageText';
 
 interface Entry {
   name: string;
   text: string;
 }
 
+/** All texts are given in English and translated here with pageText(). */
 export interface Props {
+  lang: Lang;
   meta: { title: string; description: string };
   /** File name of the product logo in assets/images/products. */
   logo: string;
@@ -24,7 +28,8 @@ export interface Props {
   lead: string;
   /** WhatsApp link used by every button on the page. */
   ask: string;
-  askLabel: string;
+  /** Leave out for "Ask about <name>". */
+  askLabel?: string;
   intro: { title: string; text: string[]; photo: string };
   facts?: Array<{ value: string; text: string }>;
   steps: { title: string; text: string; items: Entry[] };
@@ -35,33 +40,34 @@ export interface Props {
   related: Array<{ name: string; text: string; href: string; link: string }>;
 }
 
-const { meta, logo, name, title, lead, ask, askLabel, intro, facts, steps, features, faq, related, ctaTitle } =
+const { lang, meta, logo, name, title, lead, ask, askLabel, intro, facts, steps, features, faq, related, ctaTitle } =
   Astro.props;
+const p = pageText(lang);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 
-<SitePage title={meta.title} description={meta.description}>
+<SitePage lang={lang} title={p(meta.title)} description={p(meta.description)}>
   <section class="pp-hero">
     <div class="wrap pp-hero-inner">
       <Image src={`~/assets/images/products/${logo}.png`} alt={name} height={40} layout="none" class="pp-logo" />
-      <h1 class="pp-h1">{title}</h1>
-      <p class="pp-lead">{lead}</p>
-      <a href={ask} {...ext} class="b b-go">{askLabel}</a>
+      <h1 class="pp-h1">{p(title)}</h1>
+      <p class="pp-lead">{p(lead)}</p>
+      <a href={ask} {...ext} class="b b-go">{askLabel ? p(askLabel) : p('Ask about {name}', { name })}</a>
     </div>
   </section>
 
   <section class="pp-sec">
     <div class="wrap pp-split">
       <div class="pp-copy">
-        <h2 class="pp-h2">{intro.title}</h2>
-        {intro.text.map((p) => <p>{p}</p>)}
+        <h2 class="pp-h2">{p(intro.title)}</h2>
+        {intro.text.map((text) => <p>{p(text)}</p>)}
         {
           facts && (
             <dl class="pp-facts">
               {facts.map((f) => (
                 <div>
                   <dt>{f.value}</dt>
-                  <dd>{f.text}</dd>
+                  <dd>{p(f.text)}</dd>
                 </div>
               ))}
             </dl>
@@ -76,8 +82,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
   <section id="process" class="pp-sec pp-dark on-dark">
     <div class="wrap">
-      <h2 class="pp-h2">{steps.title}</h2>
-      <p class="pp-sub">{steps.text}</p>
+      <h2 class="pp-h2">{p(steps.title)}</h2>
+      <p class="pp-sub">{p(steps.text)}</p>
       <ol class="pp-steps" style={`--steps: ${steps.items.length}`}>
         {
           steps.items.map((s, i) => (
@@ -85,8 +91,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
               <span class="pp-num" aria-hidden="true">
                 {i + 1}
               </span>
-              <h3 class="pp-step-name">{s.name}</h3>
-              <p class="pp-step-text">{s.text}</p>
+              <h3 class="pp-step-name">{p(s.name)}</h3>
+              <p class="pp-step-text">{p(s.text)}</p>
             </li>
           ))
         }
@@ -96,16 +102,16 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
   <section id="features" class="pp-sec">
     <div class="wrap">
-      <h2 class="pp-h2">{features.title}</h2>
-      <p class="pp-sub">{features.text}</p>
+      <h2 class="pp-h2">{p(features.title)}</h2>
+      <p class="pp-sub">{p(features.text)}</p>
       <ul class="pp-grid">
         {
           features.items.map((f) => (
             <li class="pp-card">
               <Icon name={f.icon} class="pp-icon" />
               <div>
-                <h3 class="pp-card-name">{f.name}</h3>
-                <p class="pp-card-text">{f.text}</p>
+                <h3 class="pp-card-name">{p(f.name)}</h3>
+                <p class="pp-card-text">{p(f.text)}</p>
               </div>
             </li>
           ))
@@ -116,21 +122,28 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
   <section class="pp-sec pp-soft">
     <div class="wrap">
-      <Faq title="Frequently Asked Questions" items={faq} size="large" openFirst />
+      <Faq
+        title={p('Frequently Asked Questions')}
+        items={faq.map((x) => ({ q: p(x.q), a: p(x.a) }))}
+        expandLabel={p('Expand All')}
+        collapseLabel={p('Collapse All')}
+        size="large"
+        openFirst
+      />
     </div>
   </section>
 
   <section class="pp-sec">
     <div class="wrap">
-      <h2 class="pp-h2">Works with</h2>
+      <h2 class="pp-h2">{p('Works with')}</h2>
       <ul class="pp-related">
         {
           related.map((r) => (
             <li>
-              <h3 class="pp-rel-name">{r.name}</h3>
-              <p>{r.text}</p>
+              <h3 class="pp-rel-name">{p(r.name)}</h3>
+              <p>{p(r.text)}</p>
               <a href={r.href} class="arrow-link">
-                {r.link}
+                {p(r.link)}
               </a>
             </li>
           ))
@@ -141,8 +154,8 @@ const ext = { target: '_blank', rel: 'noopener noreferrer' };
 
   <CtaBand
     outerSection={false}
-    title={ctaTitle ?? `Want to see ${name}?`}
-    primary={{ text: CONTENT.en.ui.whatsapp, href: ask, external: true }}
+    title={ctaTitle ? p(ctaTitle) : p('Want to see {name}?', { name })}
+    primary={{ text: CONTENT[lang].ui.whatsapp, href: ask, external: true }}
   />
 </SitePage>
 

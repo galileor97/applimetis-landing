@@ -1,6 +1,6 @@
 import { COMPANY, CONTENT, whatsappUrl } from './content';
 import type { Lang } from './content';
-import { PAGES } from './nav';
+import { pagesFor } from './nav';
 import { HERO, translator } from './translations';
 import type { ClientStory } from '~/components/site/ClientTabs.astro';
 import type { SceneText } from '~/components/site/MedqlabScene.astro';
@@ -58,6 +58,7 @@ export interface HomeContent {
 export function getHome(lang: Lang): HomeContent {
   const t = CONTENT[lang];
   const tr = translator(lang);
+  const PAGES = pagesFor(lang);
   /** Chinese uses full-width punctuation and no spaces between sentences. */
   const stop = lang === 'zh' ? '。' : '.';
   const colon = lang === 'zh' ? '：' : ': ';

@@ -1,0 +1,47 @@
+---
+import SitePage from '~/layouts/SitePage.astro';
+import type { Lang } from '~/site/content';
+import { homeHref, pagesFor } from '~/site/nav';
+import { pageText } from '~/site/pageText';
+
+export interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = pageText(lang);
+---
+
+<SitePage
+  lang={lang}
+  title={p('Page not found | MedQAps')}
+  description={p('The address may be wrong, or the page may have moved.')}
+  notFound
+>
+  <section class="wrap nf">
+    <p class="eyebrow">404</p>
+    <h1 class="t-display text-primary">{p('We couldn’t find this page')}</h1>
+    <p class="nf-text">{p('The address may be wrong, or the page may have moved.')}</p>
+    <div class="nf-actions">
+      <a href={homeHref(lang)} class="b b-go">{p('Go to the home page')}</a>
+      <a href={pagesFor(lang).medqlab} class="b b-ink">{p('Explore MedQLab')}</a>
+    </div>
+  </section>
+</SitePage>
+
+<style>
+  .nf {
+    padding-block: 96px 128px;
+  }
+  .nf-text {
+    margin-top: 24px;
+    font-size: 20px;
+    line-height: 1.5;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 32px;
+  }
+</style>

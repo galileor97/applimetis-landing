@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -23,6 +24,19 @@ const hasExternalScripts = false;
 const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroIntegration)[] = []) =>
   hasExternalScripts ? (Array.isArray(items) ? items.map((item) => item()) : [items()]) : [];
 
+// Astro writes /vi/404 as vi/404/index.html, but Cloudflare Pages looks for vi/404.html.
+const translatedNotFoundPages: AstroIntegration = {
+  name: 'translated-not-found-pages',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      for (const lang of ['id', 'vi', 'zh']) {
+        fs.renameSync(new URL(`${lang}/404/index.html`, dir), new URL(`${lang}/404.html`, dir));
+        fs.rmdirSync(new URL(`${lang}/404`, dir));
+      }
+    },
+  },
+};
+
 export default defineConfig({
   output: 'static',
 
@@ -37,7 +51,8 @@ export default defineConfig({
   // Layout.astro) and named in CustomStyles.astro.
 
   integrations: [
-    sitemap(),
+    sitemap({ filter: (page) => !/\/404\/?$/.test(page) }),
+    translatedNotFoundPages,
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.

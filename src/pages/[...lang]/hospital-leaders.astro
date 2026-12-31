@@ -11,61 +11,72 @@ import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import { COMPANY, CONTENT } from '~/site/content';
 import { getHome } from '~/site/home';
-import { PAGES, demoUrl } from '~/site/nav';
+import { demoUrl, pagesFor } from '~/site/nav';
+import { joiner, languagePaths, pageText } from '~/site/pageText';
 
-const t = CONTENT.en;
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
+const p = pageText(lang);
+const join = joiner(lang);
+const t = CONTENT[lang];
 const m = t.medqlab;
-const home = getHome('en');
+const home = getHome(lang);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const demo = demoUrl('en');
+const demo = demoUrl(lang);
 
 const values = [
-  { icon: 'tabler:device-mobile', text: 'Results reach doctors on their phones' },
-  { icon: 'tabler:chart-dots', text: 'Quality control checked before release' },
-  { icon: 'tabler:world-upload', text: 'Reporting to SATUSEHAT built in' },
+  { icon: 'tabler:device-mobile', text: p('Results reach doctors on their phones') },
+  { icon: 'tabler:chart-dots', text: p('Quality control checked before release') },
+  { icon: 'tabler:world-upload', text: p('Reporting to SATUSEHAT built in') },
 ];
 
 const featured = [
-  { tag: 'Module', title: m.groups[2].items[0].name, text: m.groups[2].items[0].text, photo: 'hospital-corridor' },
-  { tag: 'Module', title: m.groups[1].items[1].name, text: m.groups[1].items[1].text, photo: 'sample-tubes' },
-  { tag: 'Module', title: m.groups[2].items[2].name, text: m.groups[2].items[2].text, photo: 'analysts' },
+  { tag: p('Module'), title: m.groups[2].items[0].name, text: m.groups[2].items[0].text, photo: 'hospital-corridor' },
+  { tag: p('Module'), title: m.groups[1].items[1].name, text: m.groups[1].items[1].text, photo: 'sample-tubes' },
+  { tag: p('Module'), title: m.groups[2].items[2].name, text: m.groups[2].items[2].text, photo: 'analysts' },
 ];
 
-const spotlight = home.platform.products.map((p, i) => ({
-  tag: 'Product',
-  title: p.name,
-  text: p.text,
-  href: p.href,
-  external: p.external,
+const spotlight = home.platform.products.map((item, i) => ({
+  tag: p('Product'),
+  title: item.name,
+  text: item.text,
+  href: item.href,
+  external: item.external,
   photo: ['sample-track', 'analyzer', 'blood-bag'][i],
 }));
 
 const faq = [
-  { q: 'What does MedQLab change for our laboratory?', a: m.text },
-  { q: 'Which hospitals already use MedQLab?', a: t.clients.text },
-  { q: 'Can doctors see results without coming to the lab?', a: m.mobile.text },
-  { q: 'How does MedQLab handle quality control?', a: m.groups[0].items[1].text },
-  { q: 'Does MedQLab report to the Ministry of Health?', a: m.groups[2].items[1].text },
-  { q: 'Who can see what in the system?', a: m.groups[2].items[2].text },
+  { q: p('What does MedQLab change for our laboratory?'), a: m.text },
+  { q: p('Which hospitals already use MedQLab?'), a: t.clients.text },
+  { q: p('Can doctors see results without coming to the lab?'), a: m.mobile.text },
+  { q: p('How does MedQLab handle quality control?'), a: m.groups[0].items[1].text },
+  { q: p('Does MedQLab report to the Ministry of Health?'), a: m.groups[2].items[1].text },
+  { q: p('Who can see what in the system?'), a: m.groups[2].items[2].text },
   {
-    q: 'How do we get started?',
-    a: `${t.contact.text} Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}.`,
+    q: p('How do we get started?'),
+    a: join.sentences(t.contact.text, p('Chat with us on WhatsApp at {whatsapp} or email {email}.')),
   },
 ];
 ---
 
 <SitePage
-  title="For hospital leaders: MedQLab for your laboratory | MedQAps"
-  description="How hospital and laboratory leaders use MedQLab: one system from order to approved result, quality control, billing and reporting to SATUSEHAT."
+  lang={lang}
+  title={p('For hospital leaders: MedQLab for your laboratory | MedQAps')}
+  description={p(
+    'How hospital and laboratory leaders use MedQLab: one system from order to approved result, quality control, billing and reporting to SATUSEHAT.'
+  )}
 >
   <section class="ex-hero on-dark">
     <section class="wrap ex-hero-grid">
       <div class="ex-hero-copy">
-        <h1 class="t-display">Run your hospital laboratory on one system</h1>
-        <p class="ex-lead">Learn how hospital leaders use MedQLab to turn laboratory work into trusted, timely results.</p>
+        <h1 class="t-display">{p('Run your hospital laboratory on one system')}</h1>
+        <p class="ex-lead">
+          {p('Learn how hospital leaders use MedQLab to turn laboratory work into trusted, timely results.')}
+        </p>
         <div class="ex-actions">
-          <a href={demo} {...ext} class="b b-go">Talk to our team</a>
-          <a href="#clients" class="b ex-b-white">See who uses MedQLab</a>
+          <a href={demo} {...ext} class="b b-go">{p('Talk to our team')}</a>
+          <a href="#clients" class="b ex-b-white">{p('See who uses MedQLab')}</a>
         </div>
       </div>
       <div class="ex-hero-pic">
@@ -85,20 +96,23 @@ const faq = [
   </section>
 
   <InPageNav
+    label={p('On this page')}
     dark
     links={[
-      { text: 'Business Impact', href: '#impact' },
-      { text: 'Featured Modules', href: '#featured' },
-      { text: 'Client Stories', href: '#clients' },
-      { text: 'Brochure', href: '#brochure' },
-      { text: 'Spotlight', href: '#spotlight' },
-      { text: 'FAQ', href: '#faq' },
+      { text: p('Business Impact'), href: '#impact' },
+      { text: p('Featured Modules'), href: '#featured' },
+      { text: p('Client Stories'), href: '#clients' },
+      { text: p('Brochure'), href: '#brochure' },
+      { text: p('Spotlight'), href: '#spotlight' },
+      { text: p('FAQ'), href: '#faq' },
     ]}
   />
 
   <section id="impact" class="ex-sec ex-mid on-dark">
     <div class="wrap">
-      <section><h2 class="ex-big">Your lab, your records, your control: software that serves the whole hospital</h2></section>
+      <section>
+        <h2 class="ex-big">{p('Your lab, your records, your control: software that serves the whole hospital')}</h2>
+      </section>
       <ul class="ex-values">
         {
           values.map((v) => (
@@ -116,7 +130,7 @@ const faq = [
 
   <section id="featured" class="ex-sec-b ex-mid on-dark">
     <div class="wrap">
-      <SecHead eyebrow="Featured modules" title="What leaders ask MedQLab to do" />
+      <SecHead eyebrow={p('Featured modules')} title={p('What leaders ask MedQLab to do')} />
       <ul class="ex-three">
         {
           featured.map((f) => (
@@ -126,7 +140,7 @@ const faq = [
                 tag={f.tag}
                 title={f.title}
                 text={f.text}
-                link="See the modules"
+                link={p('See the modules')}
                 href={`${PAGES.medqlab}#modules`}
                 frame="white"
               />
@@ -139,12 +153,12 @@ const faq = [
 
   <section id="clients" class="ex-sec ex-deep on-dark">
     <div class="wrap">
-      <SecHead eyebrow="Client stories" title="Learn how hospitals and labs are putting MedQLab to work" />
+      <SecHead eyebrow={p('Client stories')} title={p('Learn how hospitals and labs are putting MedQLab to work')} />
       <div class="mt-16 ex-tabs">
-        <ClientTabs items={home.impact.stories.slice(0, 4)} id="exec-stories" />
+        <ClientTabs pauseLabel={p('Pause')} items={home.impact.stories.slice(0, 4)} id="exec-stories" />
       </div>
       <div class="flex justify-center mt-12">
-        <a href={`${PAGES.medqlab}#clients`} class="b b-go">See all our clients</a>
+        <a href={`${PAGES.medqlab}#clients`} class="b b-go">{p('See all our clients')}</a>
       </div>
     </div>
   </section>
@@ -164,13 +178,13 @@ const faq = [
             layout="none"
             class="ex-insight-logo"
           />
-          The MedQLab Brochure
+          {p('The MedQLab Brochure')}
         </p>
       </div>
       <div class="ex-insight-copy">
-        <h2 class="ex-insight-title">Everything your laboratory team needs to know</h2>
-        <p>The brochure covers every MedQLab module, the mobile apps and how instruments connect.</p>
-        <a href={COMPANY.brochureUrl} {...ext} class="b b-go">Open the brochure</a>
+        <h2 class="ex-insight-title">{p('Everything your laboratory team needs to know')}</h2>
+        <p>{p('The brochure covers every MedQLab module, the mobile apps and how instruments connect.')}</p>
+        <a href={COMPANY.brochureUrl} {...ext} class="b b-go">{p('Open the brochure')}</a>
       </div>
     </div>
   </section>
@@ -183,7 +197,7 @@ const faq = [
 
   <section id="spotlight" class="ex-sec-b ex-mid on-dark">
     <div class="wrap">
-      <section><h2 class="t-h2 text-center">In the spotlight</h2></section>
+      <section><h2 class="t-h2 text-center">{p('In the spotlight')}</h2></section>
       <ul class="ex-three">
         {
           spotlight.map((s) => (
@@ -193,7 +207,7 @@ const faq = [
                 tag={s.tag}
                 title={s.title}
                 text={s.text}
-                link={s.external ? `Ask about ${s.title}` : 'Read more'}
+                link={s.external ? `${t.ui.askProduct} ${s.title}` : p('Read more')}
                 href={s.href}
                 external={s.external}
                 frame="white"
@@ -208,7 +222,7 @@ const faq = [
   <section class="ex-sec-80 ex-deep on-dark">
     <section class="wrap ex-contact">
       <div>
-        <h2 class="t-h2">Contact the MedQAps team</h2>
+        <h2 class="t-h2">{p('Contact the MedQAps team')}</h2>
         <p class="mt-6 text-white/85 max-w-[520px]">{t.contact.text}</p>
       </div>
       <dl class="ex-contact-list">
@@ -237,7 +251,9 @@ const faq = [
   <section id="faq" class="ex-sec-80 ex-deep on-dark">
     <div class="wrap">
       <Faq
-        title="Questions hospital leaders ask us most"
+        expandLabel={p('Expand All')}
+        collapseLabel={p('Collapse All')}
+        title={p('Questions hospital leaders ask us most')}
         items={faq}
         dark
         size="medium"

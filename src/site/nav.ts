@@ -2,8 +2,8 @@ import { COMPANY, languageOf, whatsappUrl } from './content';
 import type { Lang } from './content';
 import { translator } from './translations';
 
-/** Page addresses. The four audience pages keep the addresses of the layout they follow. */
-export const PAGES = {
+/** Page addresses in English. The files are in src/pages/[...lang]. */
+const PATHS = {
   developers: '/developers',
   leaders: '/hospital-leaders',
   startups: '/product/startups',
@@ -14,6 +14,19 @@ export const PAGES = {
   operations: '/product/lab-operations',
   medqlink: '/product/medqlink',
   medqblood: '/product/medqblood',
+};
+
+/** Page addresses in one language: English has no prefix, the others start with /id, /vi or /zh. */
+export const pagesFor = (lang: Lang) => {
+  const prefix = lang === 'en' ? '' : languageOf(lang).path;
+  return Object.fromEntries(Object.entries(PATHS).map(([key, path]) => [key, prefix + path])) as typeof PATHS;
+};
+
+/** The same page in another language, or that language's home page when there is no such page. */
+export const samePageIn = (lang: Lang, pathname: string) => {
+  const path = pathname.replace(/\/$/, '').replace(/^\/(id|vi|zh)(?=\/|$)/, '');
+  const known = Object.values(PATHS).includes(path);
+  return known ? (lang === 'en' ? '' : languageOf(lang).path) + path : languageOf(lang).path;
 };
 
 export interface MenuItem {
@@ -61,6 +74,7 @@ const anchor = (lang: Lang, id: string) => `${home(lang)}#${id}`;
 
 export function getNav(lang: Lang): SiteNav {
   const tr = translator(lang);
+  const PAGES = pagesFor(lang);
   const chat = whatsappUrl(
     tr(
       'Hello MedQAps, I would like to know more about your products and services.',

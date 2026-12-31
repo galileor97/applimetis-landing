@@ -14,106 +14,120 @@ import Faq from '~/components/site/Faq.astro';
 import CtaBand from '~/components/site/CtaBand.astro';
 import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
 import { getHome } from '~/site/home';
-import { PAGES } from '~/site/nav';
+import { pagesFor } from '~/site/nav';
+import { joiner, languagePaths, pageText } from '~/site/pageText';
 
-const t = CONTENT.en;
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
+const p = pageText(lang);
+const join = joiner(lang);
+const t = CONTENT[lang];
 const m = t.medqlab;
-const home = getHome('en');
+const home = getHome(lang);
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const talk = whatsappUrl('Hello MedQAps, I would like to talk about an integration project.');
+const talk = whatsappUrl(p('Hello MedQAps, I would like to talk about an integration project.'));
 
 const overview = [
   {
     icon: 'tabler:plug-connected',
     name: 'MedQLink',
     text: t.family.items[0].text,
-    link: 'Explore MedQLink',
+    link: p('Explore MedQLink'),
     href: PAGES.medqlink,
   },
   {
     icon: 'tabler:world-upload',
-    name: 'LOINC and SATUSEHAT',
-    text: `${m.groups[2].items[1].text} Billing and access control sit in the same system.`,
-    link: 'See the modules',
+    name: p('LOINC and SATUSEHAT'),
+    text: join.sentences(m.groups[2].items[1].text, p('Billing and access control sit in the same system.')),
+    link: p('See the modules'),
     href: `${PAGES.medqlab}#modules`,
   },
   {
     icon: 'tabler:code',
-    name: 'Custom integration',
-    text: 'We design, build and connect software to the systems you already have, from web platforms to mobile apps.',
-    link: 'Talk to our team',
+    name: p('Custom integration'),
+    text: p(
+      'We design, build and connect software to the systems you already have, from web platforms to mobile apps.'
+    ),
+    link: p('Talk to our team'),
     href: talk,
   },
 ];
 
 const useCases = [
   {
-    tab: 'Hospital laboratories',
-    title: 'Hospital laboratories',
-    text: 'Public, regional and university hospitals run their laboratory on MedQLab, with instruments, billing and reporting in one place.',
+    tab: p('Hospital laboratories'),
+    title: p('Hospital laboratories'),
+    text: p(
+      'Public, regional and university hospitals run their laboratory on MedQLab, with instruments, billing and reporting in one place.'
+    ),
     points: [m.groups[0].items[0].text, m.groups[0].items[1].text, m.groups[2].items[0].text],
     image: 'worklist',
   },
   {
-    tab: 'Specialist sections',
+    tab: p('Specialist sections'),
     title: m.groups[1].title,
-    text: 'Microbiology, anatomical pathology and blood bank units work in electronic worksheets instead of paper.',
-    points: m.groups[1].items.map((i) => `${i.name}: ${i.text}`),
+    text: p('Microbiology, anatomical pathology and blood bank units work in electronic worksheets instead of paper.'),
+    points: m.groups[1].items.map((i) => join.pair(i.name, i.text)),
     image: 'laptop',
   },
   {
-    tab: 'Mobile results',
+    tab: p('Mobile results'),
     title: m.mobile.title,
     text: m.mobile.text,
-    points: m.mobile.roles.map((r) => `${r.name}: ${r.text}`),
+    points: m.mobile.roles.map((r) => join.pair(r.name, r.text)),
     image: 'mobile',
   },
   {
-    tab: 'Blood banks',
-    title: 'MedQBlood for blood banks',
+    tab: p('Blood banks'),
+    title: p('MedQBlood for blood banks'),
     text: t.family.items[1].text ?? '',
-    points: ['Donors and inventory', 'Transfusion requests', 'Compatibility checks'],
+    points: [p('Donors and inventory'), p('Transfusion requests'), p('Compatibility checks')],
     image: 'art',
   },
 ];
 
 const faq = [
-  { q: 'How does MedQLink move instrument data into MedQLab?', a: t.family.items[0].text ?? '' },
-  { q: 'Can MedQLab send results to SATUSEHAT?', a: m.groups[2].items[1].text },
-  { q: 'Can you connect MedQLab to our hospital system?', a: t.services.text },
-  { q: 'Do you build mobile apps as well?', a: `${t.services.items[1].text} ${t.services.items[2].text}` },
+  { q: p('How does MedQLink move instrument data into MedQLab?'), a: t.family.items[0].text ?? '' },
+  { q: p('Can MedQLab send results to SATUSEHAT?'), a: m.groups[2].items[1].text },
+  { q: p('Can you connect MedQLab to our hospital system?'), a: t.services.text },
+  { q: p('Do you build mobile apps as well?'), a: join.sentences(t.services.items[1].text, t.services.items[2].text) },
   {
-    q: 'How do we start an integration project?',
-    a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}, and tell us which systems you need to connect.`,
+    q: p('How do we start an integration project?'),
+    a: p('Chat with us on WhatsApp at {whatsapp} or email {email}, and tell us which systems you need to connect.'),
   },
 ];
 ---
 
 <SitePage
-  title="For developers: connect instruments and systems to MedQLab | MedQAps"
-  description="MedQLink moves instrument data into MedQLab, results map to LOINC for SATUSEHAT, and MedQAps builds custom integrations for hospitals and labs."
+  lang={lang}
+  title={p('For developers: connect instruments and systems to MedQLab | MedQAps')}
+  description={p(
+    'MedQLink moves instrument data into MedQLab, results map to LOINC for SATUSEHAT, and MedQAps builds custom integrations for hospitals and labs.'
+  )}
 >
   <section class="dv-hero on-dark">
     <section class="dv-hero-pad">
       <div class="dv-hero-inner">
-        <p class="eyebrow">Integration and development</p>
-        <h1 class="t-display-xl dv-h1">Connect instruments and systems to MedQLab</h1>
+        <p class="eyebrow">{p('Integration and development')}</p>
+        <h1 class="t-display-xl dv-h1">{p('Connect instruments and systems to MedQLab')}</h1>
         <p class="dv-lead">
-          Instrument data, national reporting and your own systems, connected by the team that builds MedQLab.
+          {p('Instrument data, national reporting and your own systems, connected by the team that builds MedQLab.')}
         </p>
-        <a href={talk} {...ext} class="b b-go">Talk to our team</a>
+        <a href={talk} {...ext} class="b b-go">{p('Talk to our team')}</a>
       </div>
     </section>
   </section>
 
   <InPageNav
+    label={p('On this page')}
     links={[
-      { text: 'Overview', href: '#overview' },
-      { text: 'Ecosystem', href: '#ecosystem' },
-      { text: 'Use Cases', href: '#use-cases' },
-      { text: 'Services', href: '#services' },
-      { text: 'Clients', href: '#clients' },
-      { text: 'Resources', href: '#resources' },
+      { text: p('Overview'), href: '#overview' },
+      { text: p('Ecosystem'), href: '#ecosystem' },
+      { text: p('Use Cases'), href: '#use-cases' },
+      { text: p('Services'), href: '#services' },
+      { text: p('Clients'), href: '#clients' },
+      { text: p('Resources'), href: '#resources' },
     ]}
   />
 
@@ -121,9 +135,11 @@ const faq = [
     <div class="wrap">
       <a href={PAGES.medqlink} class="dv-banner on-dark">
         <div class="dv-banner-copy">
-          <h2 class="dv-banner-title">MedQLink keeps instrument data flowing</h2>
-          <p class="dv-banner-text">Results keep moving into the lab system even when the server has problems.</p>
-          <span class="b b-go dv-banner-btn">Explore MedQLink</span>
+          <h2 class="dv-banner-title">{p('MedQLink keeps instrument data flowing')}</h2>
+          <p class="dv-banner-text">
+            {p('Results keep moving into the lab system even when the server has problems.')}
+          </p>
+          <span class="b b-go dv-banner-btn">{p('Explore MedQLink')}</span>
         </div>
         <div class="art dv-banner-art" aria-hidden="true">
           <Photo name="analyzer" sizes="(min-width: 768px) 520px, 100vw" />
@@ -135,9 +151,11 @@ const faq = [
   <section id="overview" class="dv-sec bg-white">
     <div class="wrap">
       <SecHead
-        eyebrow="Overview"
-        title="Build lab integrations with speed and confidence"
-        text="MedQLab, MedQLink and our development team give hospitals one place for laboratory data, from the instrument to the doctor's phone."
+        eyebrow={p('Overview')}
+        title={p('Build lab integrations with speed and confidence')}
+        text={p(
+          "MedQLab, MedQLink and our development team give hospitals one place for laboratory data, from the instrument to the doctor's phone."
+        )}
       />
       <ul class="dv-three">
         {
@@ -153,34 +171,34 @@ const faq = [
           ))
         }
       </ul>
-      <div class="dv-flow on-dark" aria-label="How laboratory data moves">
+      <div class="dv-flow on-dark" aria-label={p('How laboratory data moves')}>
         <p class="dv-flow-brand">
           <img src={mark.src} alt="" width="22" height="22" />
           MedQAps
         </p>
         <ol class="dv-flow-steps">
           <li class="dv-step">
-            <span class="tag">Connect</span>
-            <span class="dv-step-name">Lab instruments</span>
-            <span class="dv-step-sub">700+ connected</span>
+            <span class="tag">{p('Connect')}</span>
+            <span class="dv-step-name">{p('Lab instruments')}</span>
+            <span class="dv-step-sub">{p('700+ connected')}</span>
           </li>
           <li class="dv-arrow" aria-hidden="true">→</li>
           <li class="dv-step dv-step-hi">
-            <span class="tag">Integrate</span>
+            <span class="tag">{p('Integrate')}</span>
             <span class="dv-step-name">MedQLink</span>
-            <span class="dv-step-sub">Keeps running when the server has problems</span>
+            <span class="dv-step-sub">{p('Keeps running when the server has problems')}</span>
           </li>
           <li class="dv-arrow" aria-hidden="true">→</li>
           <li class="dv-step">
-            <span class="tag">Work</span>
+            <span class="tag">{p('Work')}</span>
             <span class="dv-step-name">MedQLab</span>
-            <span class="dv-step-sub">Worklist, QC, billing</span>
+            <span class="dv-step-sub">{p('Worklist, QC, billing')}</span>
           </li>
           <li class="dv-arrow" aria-hidden="true">→</li>
           <li class="dv-step">
-            <span class="tag">Deliver</span>
-            <span class="dv-step-name">Phones and SATUSEHAT</span>
-            <span class="dv-step-sub">Doctors, patients and the Ministry of Health</span>
+            <span class="tag">{p('Deliver')}</span>
+            <span class="dv-step-name">{p('Phones and SATUSEHAT')}</span>
+            <span class="dv-step-sub">{p('Doctors, patients and the Ministry of Health')}</span>
           </li>
         </ol>
       </div>
@@ -190,20 +208,22 @@ const faq = [
   <section id="ecosystem" class="dv-sec bg-soft">
     <div class="wrap">
       <SecHead
-        eyebrow="Ecosystem"
-        title="Works where hospitals and labs already are"
-        text="MedQLab runs in public hospitals, university hospitals and private laboratories across Indonesia."
+        eyebrow={p('Ecosystem')}
+        title={p('Works where hospitals and labs already are')}
+        text={p('MedQLab runs in public hospitals, university hospitals and private laboratories across Indonesia.')}
       />
     </div>
-    <div class="dv-marquee"><LogoMarquee label="Our clients" dark={false} asSection={false} /></div>
+    <div class="dv-marquee">
+      <LogoMarquee pauseLabel={p('Pause')} label={p('Our clients')} dark={false} asSection={false} />
+    </div>
     <div class="wrap dv-two">
       <a href={talk} {...ext} class="dv-dark-card on-dark">
-        <span class="dv-dark-title">Build with the systems you have</span>
+        <span class="dv-dark-title">{p('Build with the systems you have')}</span>
         <span class="dv-dark-text">{t.services.text}</span>
         <span class="dv-dark-arrow" aria-hidden="true">→</span>
       </a>
       <a href={`${PAGES.medqlab}#modules`} class="dv-dark-card on-dark">
-        <span class="dv-dark-title">One record from sample to result</span>
+        <span class="dv-dark-title">{p('One record from sample to result')}</span>
         <span class="dv-dark-text">{m.text}</span>
         <span class="dv-dark-arrow" aria-hidden="true">→</span>
       </a>
@@ -212,7 +232,7 @@ const faq = [
 
   <section id="use-cases" class="dv-sec bg-white">
     <div class="wrap">
-      <SecHead eyebrow="Use cases" title="Build lab software to fit how your hospital works" />
+      <SecHead eyebrow={p('Use cases')} title={p('Build lab software to fit how your hospital works')} />
       <dev-tabs class="block">
         <div class="dv-pills" role="tablist">
           {
@@ -289,17 +309,17 @@ const faq = [
 
   <section id="services" class="dv-sec bg-soft">
     <div class="wrap">
-      <SecHead title="What we build" />
+      <SecHead title={p('What we build')} />
       <ul class="dv-four">
         {
           home.services.items.map((s) => (
             <li>
               <ArtCard
                 photo={s.photo}
-                tag="Service"
+                tag={p('Service')}
                 title={s.title}
                 text={s.text}
-                link="Learn more"
+                link={p('Learn more')}
                 href={whatsappUrl(t.productMessage(s.title))}
                 external
                 frame="white"
@@ -313,24 +333,24 @@ const faq = [
 
   <section id="clients" class="dv-sec bg-tint">
     <div class="wrap">
-      <h2 class="t-h2 dv-left-title">Client stories</h2>
+      <h2 class="t-h2 dv-left-title">{p('Client stories')}</h2>
       <div class="mt-12">
-        <ClientTabs items={home.impact.stories} id="dev-stories" />
+        <ClientTabs pauseLabel={p('Pause')} items={home.impact.stories} id="dev-stories" />
       </div>
     </div>
   </section>
 
   <section id="resources" class="dv-sec bg-soft">
     <div class="wrap">
-      <SecHead title="Resources" />
+      <SecHead title={p('Resources')} />
       <ul class="dv-four">
         <li>
           <ArtCard
             photo="sample-tubes"
-            tag="Brochure"
-            title="MedQLab brochure"
-            text="Every module, app and integration in one document."
-            link="Open"
+            tag={p('Brochure')}
+            title={p('MedQLab brochure')}
+            text={p('Every module, app and integration in one document.')}
+            link={p('Open')}
             href={COMPANY.brochureUrl}
             external
             frame="white"
@@ -339,10 +359,10 @@ const faq = [
         <li>
           <ArtCard
             photo="tube-rack"
-            tag="Website"
+            tag={p('Website')}
             title="medqlab.id"
-            text="Product news and details from the MedQLab team."
-            link="Visit"
+            text={p('Product news and details from the MedQLab team.')}
+            link={p('Visit')}
             href="https://medqlab.id/"
             external
             frame="white"
@@ -351,10 +371,10 @@ const faq = [
         <li>
           <ArtCard
             photo="blood-bag"
-            tag="Product"
+            tag={p('Product')}
             title="MedQBlood"
-            text="Blood bank software for UTDRS and BDRS units."
-            link="Explore MedQBlood"
+            text={p('Blood bank software for UTDRS and BDRS units.')}
+            link={p('Explore MedQBlood')}
             href={PAGES.medqblood}
             frame="white"
           />
@@ -362,10 +382,10 @@ const faq = [
         <li>
           <ArtCard
             photo="sample-track"
-            tag="Product"
-            title="The MedQLab platform"
+            tag={p('Product')}
+            title={p('The MedQLab platform')}
             text={m.title}
-            link="Read more"
+            link={p('Read more')}
             href={PAGES.medqlab}
             frame="white"
           />
@@ -376,15 +396,15 @@ const faq = [
 
   <section class="dv-sec bg-white">
     <div class="wrap">
-      <Faq title="FAQ" items={faq} size="medium" />
+      <Faq expandLabel={p('Expand All')} collapseLabel={p('Collapse All')} title={p('FAQ')} items={faq} size="medium" />
     </div>
   </section>
 
   <CtaBand
-    title="Start your integration project today"
-    text="Tell us which instruments and systems you need to connect, and we will plan it with you."
+    title={p('Start your integration project today')}
+    text={p('Tell us which instruments and systems you need to connect, and we will plan it with you.')}
     primary={{ text: t.ui.whatsapp, href: talk, external: true }}
-    secondary={{ text: 'Email us', href: `mailto:${COMPANY.email}` }}
+    secondary={{ text: p('Email us'), href: `mailto:${COMPANY.email}` }}
   />
 </SitePage>
 

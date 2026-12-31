@@ -1,10 +1,16 @@
 ---
 // Facts come from the pathology anatomy and voice reporting slides of the MedQLab 2026 presentation.
 import ProductPage from '~/components/site/ProductPage.astro';
-import { demoUrl, PAGES } from '~/site/nav';
+import { demoUrl, pagesFor } from '~/site/nav';
+import { languagePaths } from '~/site/pageText';
+
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
 ---
 
 <ProductPage
+  lang={lang}
   meta={{
     title: 'Anatomical pathology in MedQLab | MedQAps',
     description:
@@ -14,7 +20,7 @@ import { demoUrl, PAGES } from '~/site/nav';
   name="MedQLab"
   title="Anatomical pathology, down to every block and slide"
   lead="Follow the tissue from the gross room to the signed report."
-  ask={demoUrl('en')}
+  ask={demoUrl(lang)}
   askLabel="Ask for a demo"
   intro={{
     title: 'Five laboratories, one record',

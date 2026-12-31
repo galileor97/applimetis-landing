@@ -2,7 +2,7 @@
 import logo from '~/assets/images/brand/medqaps-logo-tagline-white.svg';
 import type { Lang } from '~/site/content';
 import { COMPANY, LANGUAGES } from '~/site/content';
-import { getNav, homeHref } from '~/site/nav';
+import { getNav, homeHref, samePageIn } from '~/site/nav';
 
 export interface Props {
   lang: Lang;
@@ -93,7 +93,7 @@ const year = new Date().getFullYear();
       {
         LANGUAGES.filter((l) => l.code !== lang).map((l) => (
           <li>
-            <a href={l.path} hreflang={l.tag} lang={l.tag} class="font-bold">
+            <a href={samePageIn(l.code, Astro.url.pathname)} hreflang={l.tag} lang={l.tag} class="font-bold">
               {l.label}
             </a>
           </li>

@@ -9,86 +9,106 @@ import ArtCard from '~/components/site/ArtCard.astro';
 import Photo from '~/components/site/Photo.astro';
 import Faq from '~/components/site/Faq.astro';
 import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
-import { PAGES } from '~/site/nav';
+import { anchorHref, pagesFor } from '~/site/nav';
+import { joiner, languagePaths, pageText } from '~/site/pageText';
 import { getHome } from '~/site/home';
 
-const t = CONTENT.en;
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
+const p = pageText(lang);
+const join = joiner(lang);
+const t = CONTENT[lang];
 const s = t.services.items;
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
-const talk = whatsappUrl('Hello MedQAps, I would like to talk about building software for my business.');
+const talk = whatsappUrl(p('Hello MedQAps, I would like to talk about building software for my business.'));
 const ask = (name: string) => whatsappUrl(t.productMessage(name));
 
 const pillars = [
   {
-    title: 'Build and launch on the web',
+    title: p('Build and launch on the web'),
     photo: 'code',
     items: [s[0], s[3]],
   },
   {
-    title: 'Reach people on their phones',
+    title: p('Reach people on their phones'),
     photo: 'phone-app',
     items: [s[1], s[2]],
   },
   {
-    title: 'Run reliably from day one',
+    title: p('Run reliably from day one'),
     photo: 'network',
     items: [s[4], s[5]],
   },
 ];
 
 const steps = [
-  { tag: 'Step 1', title: 'Bring us your idea', text: 'An idea, an internal process or a product you are already developing.' },
-  { tag: 'Step 2', title: 'We design it', text: 'Planned around your brand and the way you work.' },
-  { tag: 'Step 3', title: 'We build it', text: 'Web applications, Android and iOS apps, and the hardware they need.' },
-  { tag: 'Step 4', title: 'We connect it', text: 'Linked to the systems you already have.' },
+  {
+    tag: p('Step 1'),
+    title: p('Bring us your idea'),
+    text: p('An idea, an internal process or a product you are already developing.'),
+  },
+  { tag: p('Step 2'), title: p('We design it'), text: p('Planned around your brand and the way you work.') },
+  {
+    tag: p('Step 3'),
+    title: p('We build it'),
+    text: p('Web applications, Android and iOS apps, and the hardware they need.'),
+  },
+  { tag: p('Step 4'), title: p('We connect it'), text: p('Linked to the systems you already have.') },
 ];
 
-const products = getHome('en').platform.products;
-const serviceCards = getHome('en').services.items.map((x) => ({ tag: 'Service', title: x.title, text: x.text }));
+const products = getHome(lang).platform.products;
+const serviceCards = getHome(lang).services.items.map((x) => ({ tag: p('Service'), title: x.title, text: x.text }));
 const workCards = [...steps, ...serviceCards];
 const slides = [
   { logo: 'medqlab', name: 'MedQLab', text: t.medqlab.text, href: PAGES.medqlab, external: false, pic: 'worklist' },
-  ...t.family.items.map((p) => ({
-    logo: p.logo,
-    name: p.name,
-    text: p.text ?? `Ask us about ${p.name}.`,
-    href: PAGES[p.logo],
+  ...t.family.items.map((item) => ({
+    logo: item.logo,
+    name: item.name,
+    text: item.text ?? '',
+    href: PAGES[item.logo],
     external: false,
     pic: 'art',
   })),
 ];
 
 const faq = [
-  { q: 'What kind of software does MedQAps build?', a: t.services.text },
-  { q: 'Who are your customers?', a: t.about.text[1] },
-  { q: 'Can you build both the web app and the mobile apps?', a: `${s[0].text} ${s[1].text} ${s[2].text}` },
-  { q: 'Do you also help with IT problems we already have?', a: s[4].text },
-  { q: 'What have you built before?', a: 'Our own products: MedQLab, MedQLink and MedQBlood.' },
+  { q: p('What kind of software does MedQAps build?'), a: t.services.text },
+  { q: p('Who are your customers?'), a: t.about.text[1] },
+  { q: p('Can you build both the web app and the mobile apps?'), a: join.sentences(s[0].text, s[1].text, s[2].text) },
+  { q: p('Do you also help with IT problems we already have?'), a: s[4].text },
+  { q: p('What have you built before?'), a: p('Our own products: MedQLab, MedQLink and MedQBlood.') },
   {
-    q: 'How do we start?',
-    a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}. ${t.contact.hours}: ${t.contact.hoursValue}.`,
+    q: p('How do we start?'),
+    a: join.sentences(
+      p('Chat with us on WhatsApp at {whatsapp} or email {email}.'),
+      join.pair(t.contact.hours, t.contact.hoursValue) + join.stop
+    ),
   },
 ];
 ---
 
 <SitePage
-  title="Custom software for startups and businesses | MedQAps"
-  description="MedQAps designs, builds and connects web applications, Android and iOS apps and hardware for startups and growing businesses in Indonesia."
+  lang={lang}
+  title={p('Custom software for startups and businesses | MedQAps')}
+  description={p(
+    'MedQAps designs, builds and connects web applications, Android and iOS apps and hardware for startups and growing businesses in Indonesia.'
+  )}
 >
   <section class="su-hero">
     <div class="wrap su-hero-grid">
       <div class="su-hero-copy">
-        <h1 class="t-display text-primary">MedQAps for Startups</h1>
+        <h1 class="t-display text-primary">{p('MedQAps for Startups')}</h1>
         <p class="su-lead">
           {t.services.text}
         </p>
-        <a href={talk} {...ext} class="b b-go self-start">Talk to us</a>
+        <a href={talk} {...ext} class="b b-go self-start">{p('Talk to us')}</a>
       </div>
       <div class="su-hero-pic">
         <div class="su-circle" aria-hidden="true"></div>
         <Image
           src="~/assets/images/products/medqlab-laptop-phone.png"
-          alt="Software built by MedQAps on a laptop and a phone"
+          alt={p('Software built by MedQAps on a laptop and a phone')}
           width={1600}
           height={1131}
           widths={[640, 1100]}
@@ -101,25 +121,25 @@ const faq = [
     </div>
   </section>
 
-  <div class="su-strip"><LogoMarquee label="Trusted by" dark={false} /></div>
+  <div class="su-strip"><LogoMarquee pauseLabel={p('Pause')} label={p('Trusted by')} dark={false} /></div>
 
   <section id="services" class="su-sec">
     <div class="wrap">
       <SecHead
-        eyebrow="Why MedQAps"
-        title="How MedQAps helps startups build and ship software"
-        text="One team for design, development and integration, from the first screen to the systems behind it."
+        eyebrow={p('Why MedQAps')}
+        title={p('How MedQAps helps startups build and ship software')}
+        text={p('One team for design, development and integration, from the first screen to the systems behind it.')}
       />
       <ul class="su-three">
         {
-          pillars.map((p) => (
+          pillars.map((pillar) => (
             <li class="su-pillar">
               <div class="art su-pillar-art" aria-hidden="true">
-                <Photo name={p.photo} />
+                <Photo name={pillar.photo} />
               </div>
-              <h3 class="su-pillar-title">{p.title}</h3>
+              <h3 class="su-pillar-title">{pillar.title}</h3>
               <dl class="su-pillar-list">
-                {p.items.map((it) => (
+                {pillar.items.map((it) => (
                   <div>
                     <dt>{it.name}</dt>
                     <dd>{it.text}</dd>
@@ -135,8 +155,10 @@ const faq = [
 
   <section class="su-sec-80 bg-soft">
     <div class="wrap">
-      <h2 class="t-h2 text-primary">How we work</h2>
-      <p class="mt-4 max-w-[640px]">From the first conversation to software that runs alongside your other systems.</p>
+      <h2 class="t-h2 text-primary">{p('How we work')}</h2>
+      <p class="mt-4 max-w-[640px]">
+        {p('From the first conversation to software that runs alongside your other systems.')}
+      </p>
       <ul class="su-steps">
         {
           workCards.map((st) => (
@@ -149,7 +171,7 @@ const faq = [
         }
       </ul>
       <section class="su-controls">
-        <a href={talk} {...ext} class="b b-go">Start a project</a>
+        <a href={talk} {...ext} class="b b-go">{p('Start a project')}</a>
       </section>
     </div>
   </section>
@@ -158,10 +180,10 @@ const faq = [
     <div class="wrap">
       <su-slides class="block">
         <div class="su-slides-head">
-          <h2 class="t-h2">Stand out with software tailored to your work</h2>
+          <h2 class="t-h2">{p('Stand out with software tailored to your work')}</h2>
           <div class="su-arrows">
-            <button type="button" class="su-arrow" data-prev aria-label="Previous product">←</button>
-            <button type="button" class="su-arrow su-arrow-go" data-next aria-label="Next product">→</button>
+            <button type="button" class="su-arrow" data-prev aria-label={p('Previous product')}>←</button>
+            <button type="button" class="su-arrow su-arrow-go" data-next aria-label={p('Next product')}>→</button>
           </div>
         </div>
         <div class="su-viewport">
@@ -177,7 +199,7 @@ const faq = [
                       layout="none"
                       class="su-story-logo"
                     />
-                    <p class="su-story-title">Built by our team: {sl.name}</p>
+                    <p class="su-story-title">{p('Built by our team: {name}', { name: sl.name })}</p>
                     <p class="su-story-text">{sl.text}</p>
                     <a
                       href={sl.href}
@@ -185,7 +207,7 @@ const faq = [
                       tabindex={i === 0 ? undefined : -1}
                       {...(sl.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     >
-                      {sl.external ? `Ask about ${sl.name}` : 'Read more'}
+                      {sl.external ? `${t.ui.askProduct} ${sl.name}` : p('Read more')}
                     </a>
                   </div>
                   <div class="su-story-pic">
@@ -222,10 +244,10 @@ const faq = [
     <div class="wrap">
       <section class="su-inner">
         <div class="su-acc-head">
-          <h2 class="t-h2 text-primary">Services</h2>
-          <a href={talk} {...ext} class="arrow-link">Ask about a project</a>
+          <h2 class="t-h2 text-primary">{p('Services')}</h2>
+          <a href={talk} {...ext} class="arrow-link">{p('Ask about a project')}</a>
         </div>
-        <p class="mt-6">Everything we take on, for products of every size.</p>
+        <p class="mt-6">{p('Everything we take on, for products of every size.')}</p>
       </section>
       <ul class="su-acc">
         {
@@ -246,9 +268,9 @@ const faq = [
   <section class="su-partners">
     <div class="wrap">
       <SecHead
-        eyebrow="About us"
-        title="A software partner that grows with you"
-        text="We are a growing software company specialising in custom development and application integration."
+        eyebrow={p('About us')}
+        title={p('A software partner that grows with you')}
+        text={p('We are a growing software company specialising in custom development and application integration.')}
       />
       <div class="su-rows">
         <div class="su-row">
@@ -258,7 +280,7 @@ const faq = [
           <div class="su-row-copy">
             <h3 class="su-row-title">{t.about.title}</h3>
             <p>{t.about.text[0]}</p>
-            <a href="/#about" class="b b-go self-start">Learn more</a>
+            <a href={anchorHref(lang, 'about')} class="b b-go self-start">{p('Learn more')}</a>
           </div>
         </div>
         <div class="su-row su-row-flip">
@@ -266,9 +288,9 @@ const faq = [
             <Photo name="hospital-corridor" sizes="(min-width: 1024px) 640px, 100vw" />
           </div>
           <div class="su-row-copy">
-            <h3 class="su-row-title">Who we work with</h3>
+            <h3 class="su-row-title">{p('Who we work with')}</h3>
             <p>{t.about.text[1]}</p>
-            <a href={talk} {...ext} class="b b-go self-start">Talk to us</a>
+            <a href={talk} {...ext} class="b b-go self-start">{p('Talk to us')}</a>
           </div>
         </div>
         <div class="su-row">
@@ -276,9 +298,16 @@ const faq = [
             <Photo name="sample-track" sizes="(min-width: 1024px) 640px, 100vw" />
           </div>
           <div class="su-row-copy">
-            <h3 class="su-row-title">{t.about.values[0].name} and {t.about.values[1].name.toLowerCase()}</h3>
-            <p>{t.about.values[0].text} {t.about.values[1].text}</p>
-            <a href="/#about" class="b b-go self-start">Read more</a>
+            <h3 class="su-row-title">
+              {
+                p('{first} and {second}', {
+                  first: t.about.values[0].name,
+                  second: t.about.values[1].name.toLowerCase(),
+                })
+              }
+            </h3>
+            <p>{join.sentences(t.about.values[0].text, t.about.values[1].text)}</p>
+            <a href={anchorHref(lang, 'about')} class="b b-go self-start">{p('Read more')}</a>
           </div>
         </div>
       </div>
@@ -287,26 +316,26 @@ const faq = [
 
   <section class="su-grid-sec">
     <div class="wrap">
-      <h2 class="su-grid-title">Hospitals and labs that run software we built</h2>
+      <h2 class="su-grid-title">{p('Hospitals and labs that run software we built')}</h2>
       <ClientGrid class="mt-12" />
     </div>
   </section>
 
   <section class="su-sec bg-soft">
     <div class="wrap">
-      <h2 class="t-h2 text-primary">Products we build and run</h2>
+      <h2 class="t-h2 text-primary">{p('Products we build and run')}</h2>
       <ul class="su-three-cards">
         {
-          products.map((p, i) => (
+          products.map((item, i) => (
             <li>
               <ArtCard
                 photo={['sample-track', 'analyzer', 'blood-bag'][i]}
-                tag="Product"
-                title={p.name}
-                text={p.text}
-                link={p.external ? `Ask about ${p.name}` : 'Read more'}
-                href={p.href}
-                external={p.external}
+                tag={p('Product')}
+                title={item.name}
+                text={item.text}
+                link={item.external ? `${t.ui.askProduct} ${item.name}` : p('Read more')}
+                href={item.href}
+                external={item.external}
                 frame="white"
               />
             </li>
@@ -318,27 +347,33 @@ const faq = [
 
   <section class="su-sec">
     <div class="wrap">
-      <SecHead eyebrow="Get in touch" title="Talk to the MedQAps team" />
+      <SecHead eyebrow={p('Get in touch')} title={p('Talk to the MedQAps team')} />
       <ul class="su-three-cards">
         <li>
           <ArtCard
             art="art-green"
             title="WhatsApp"
-            text={`Chat with us at ${COMPANY.whatsappDisplay}.`}
-            link="Chat now"
+            text={p('Chat with us at {whatsapp}.')}
+            link={p('Chat now')}
             href={talk}
             external
           />
         </li>
         <li>
-          <ArtCard art="art" title="Email" text={COMPANY.email} link="Send an email" href={`mailto:${COMPANY.email}`} />
+          <ArtCard
+            art="art"
+            title="Email"
+            text={COMPANY.email}
+            link={p('Send an email')}
+            href={`mailto:${COMPANY.email}`}
+          />
         </li>
         <li>
           <ArtCard
             art="art-blue"
-            title="Our office"
+            title={p('Our office')}
             text={COMPANY.address.join(', ')}
-            link="Open in Google Maps"
+            link={p('Open in Google Maps')}
             href={COMPANY.mapUrl}
             external
           />
@@ -349,7 +384,15 @@ const faq = [
 
   <section class="su-faq bg-soft">
     <div class="wrap">
-      <Faq title="Frequently Asked Questions" items={faq} size="large" openFirst headingClass="su-faq-title" />
+      <Faq
+        expandLabel={p('Expand All')}
+        collapseLabel={p('Collapse All')}
+        title={p('Frequently Asked Questions')}
+        items={faq}
+        size="large"
+        openFirst
+        headingClass="su-faq-title"
+      />
     </div>
   </section>
 </SitePage>

@@ -2,27 +2,28 @@
 export interface Props {
   links: Array<{ text: string; href: string }>;
   dark?: boolean;
+  label?: string;
 }
 
-const { links, dark = false } = Astro.props;
+const { links, dark = false, label = 'On this page' } = Astro.props;
 ---
 
 <in-page-nav>
-<section class:list={['ipn-band', dark ? 'ipn-dark' : 'ipn-light']}>
-  <nav class="ipn" aria-label="On this page" data-ipn>
-    <ul class="ipn-list no-bar">
-      {
-        links.map((l) => (
-          <li>
-            <a href={l.href} class="ipn-link">
-              {l.text}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-  </nav>
-</section>
+  <section class:list={['ipn-band', dark ? 'ipn-dark' : 'ipn-light']}>
+    <nav class="ipn" aria-label={label} data-ipn>
+      <ul class="ipn-list no-bar">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} class="ipn-link">
+                {l.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </section>
 </in-page-nav>
 
 <style>

@@ -1,13 +1,19 @@
 ---
 // Facts come from the blood bank slide of the MedQLab 2026 presentation, where the product is called MedQLife.
 import ProductPage from '~/components/site/ProductPage.astro';
-import { COMPANY, CONTENT, whatsappUrl } from '~/site/content';
-import { PAGES } from '~/site/nav';
+import { CONTENT, whatsappUrl } from '~/site/content';
+import { pagesFor } from '~/site/nav';
+import { languagePaths } from '~/site/pageText';
 
-const ask = whatsappUrl(CONTENT.en.productMessage('MedQBlood'));
+export const getStaticPaths = languagePaths;
+const { lang } = Astro.props;
+const PAGES = pagesFor(lang);
+
+const ask = whatsappUrl(CONTENT[lang].productMessage('MedQBlood'));
 ---
 
 <ProductPage
+  lang={lang}
   meta={{
     title: 'MedQBlood blood bank software | MedQAps',
     description:
@@ -18,7 +24,6 @@ const ask = whatsappUrl(CONTENT.en.productMessage('MedQBlood'));
   title="Blood bank software, from donor to transfusion"
   lead="One system for hospital transfusion units and blood banks."
   ask={ask}
-  askLabel="Ask about MedQBlood"
   intro={{
     title: 'Every blood product in one record',
     text: [
@@ -79,7 +84,7 @@ const ask = whatsappUrl(CONTENT.en.productMessage('MedQBlood'));
     },
     {
       q: 'How do we see MedQBlood working?',
-      a: `Chat with us on WhatsApp at ${COMPANY.whatsappDisplay} or email ${COMPANY.email}, and tell us how your blood bank works today.`,
+      a: `Chat with us on WhatsApp at {whatsapp} or email {email}, and tell us how your blood bank works today.`,
     },
   ]}
   related={[

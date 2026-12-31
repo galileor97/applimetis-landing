@@ -326,6 +326,6 @@ html:lang(zh) .hero-accent {
 }
 
 /* Keeps a single word or character from standing alone on the last line */
-html:is(:lang(vi), :lang(zh)) :is(.t-display, .t-display-xl, .t-h2, .t-h3, .about-title, .strip-label) {
+html:is(:lang(vi), :lang(zh)) :is(h1, h2, h3, .about-title, .strip-label) {
   text-wrap: balance;
 }

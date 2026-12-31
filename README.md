@@ -13,7 +13,11 @@ npm run dev
 
 Then open http://localhost:4321 for English, or add `/id` (Indonesian), `/vi` (Vietnamese) or `/zh` (Chinese).
 
-Pages: `/` (English), `/id` (Indonesian), `/vi` (Vietnamese), `/zh` (Simplified Chinese), and in English only `/developers`, `/hospital-leaders`, `/product/startups` (custom software), `/product/medqlab`, `/product/medqlink`, `/product/medqblood`, and the pages about parts of MedQLab: `/product/clinical-pathology`, `/product/microbiology`, `/product/anatomical-pathology` and `/product/lab-operations`. Addresses come from the file names in `src/pages/`; if you rename one, update the list in `src/site/nav.ts` too.
+Every page exists in all four languages. English has no prefix; the others start with `/id`, `/vi` or `/zh`, for example `/product/medqlab` and `/vi/product/medqlab`. The language menu keeps visitors on the page they are reading.
+
+The "page not found" page is translated too: `src/pages/404.astro` for English and `src/pages/[lang]/404.astro` for the others.
+
+Pages: the home page, `/developers`, `/hospital-leaders`, `/product/startups` (custom software), `/product/medqlab`, `/product/medqlink`, `/product/medqblood`, and the pages about parts of MedQLab: `/product/clinical-pathology`, `/product/microbiology`, `/product/anatomical-pathology` and `/product/lab-operations`. Apart from the home page, each is one file in `src/pages/[...lang]/` that serves all languages; if you rename one, update the list in `src/site/nav.ts` too.
 
 ## Build it
 
@@ -41,3 +45,5 @@ Built on the [AstroWind](https://github.com/arthelokyo/astrowind) template, used
 ## Languages
 
 English and Indonesian text is in `src/site/content.ts`, `home.ts` and `nav.ts`. Vietnamese and Chinese are in `content.vi.ts`, `content.zh.ts` and `translations.ts`. `translations.ts` is keyed by the English text: if you change an English phrase in `home.ts` or `nav.ts`, change its key there too, or the build stops and names the missing phrase.
+
+The other pages keep their English text in the page file. Their translations are in `src/site/pageText/`: `modules.ts` for MedQLink, MedQBlood and the MedQLab module pages, `pages.ts` for the rest. Each line is the English text followed by Indonesian, Vietnamese and Chinese. The same rule applies: change the English in both places.
